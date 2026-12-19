@@ -405,12 +405,16 @@ void BgTeamCoordinator::PlanCtf(TeamPlanContext& ctx)
         }
         uint32 const epoch = ctx.in_progress_ms / (3u * 60u * 1000u);
         int const n = int(free_idx.size());
-        int const n_mid = n >= 3 ? std::max(1, n * 3 / 10) : 0;
+        // Never one bot alone in a zone (playtest 0.1.43.2: lone bots died 1 v 3 in the middle and at the enemy graveyard): a zone gets two
+        // or nobody.
+        int const n_mid = n >= 4 ? std::max(2, n * 3 / 10) : 0;
         // Graveyard camping comes in waves, not all game: every third epoch (offset per match) the camp doubles, so players coming
         // back from the graveyard sometimes meet a wall and sometimes get out.
         bool const camp_wave = ((epoch + ctx.instance_id) % 3u) == 1u;
-        int const n_camp = n >= 4 ? std::max(1, n * (camp_wave ? 4 : 2) / 10) : 0;
-        int const n_own = n >= 5 ? 1 : 0;
+        int const n_camp = n >= 6 ? std::max(2, n * (camp_wave ? 4 : 2) / 10) : 0;
+        // Flag-room guard (guides: 1-2 defenders stay in the flag room, a hunter or a stealthed rogue, slow the enemy carrier and call
+        // its exit) instead of the old lone guard at our own graveyard: one from 5 free fighters, two from 8.
+        int const n_own = n >= 8 ? 2 : (n >= 5 ? 1 : 0);
         // Rotation: order the free bots by a hash that changes with the epoch, take the first slots for each zone.
         std::sort(free_idx.begin(), free_idx.end(), [&](int a, int b)
         {
@@ -428,8 +432,31 @@ void BgTeamCoordinator::PlanCtf(TeamPlanContext& ctx)
             AssignOrder(m.guid_low, BgOrder::AttackNode, z.x + ox, z.y + oy, z.z, ObjectGuid::Empty, squad, /*target_entry=*/0);
             m.assigned = true;
         };
-        Zone const zones[3] = { kMid, enemy_gy, own_gy };
-        int quota[3] = { n_mid, n_camp, n_own };
+        // The guard stands by our flag stand (the advice's own flag), or at our graveyard when the advice has none.
+        Zone const guard_post = PosSet(ctx.own_flag_x, ctx.own_flag_y) ? Zone{ ctx.own_flag_x, ctx.own_flag_y, ctx.own_flag_z } : own_gy;
+        Zone const zones[3] = { kMid, enemy_gy, guard_post };
+        // Guard picks first, by class: a bot already guarding, then hunter (traps, slows), rogue (stealth), mage (Frost Nova), the rest.
+        {
+            auto guard_rank = [&](int i)
+            {
+                Member const& m = ctx.members[i];
+                auto pv = orders_.find(m.guid_low);
+                if (pv != orders_.end() && pv->second.kind == BgOrder::AttackNode && pv->second.squad == 5) return 0;
+                switch (m.cls) { case 3: return 1; case 4: return 2; case 8: return 3; default: return 4; }
+            };
+            std::vector<int> cand = free_idx;
+            std::stable_sort(cand.begin(), cand.end(), [&](int a, int b) { return guard_rank(a) < guard_rank(b); });
+            for (int g = 0; g < n_own && g < int(cand.size()); ++g)
+            {
+                Member& m = ctx.members[cand[g]];
+                // Close to the stand (the room is small): +-3 y.
+                float const ox = float(int((m.guid_low * 7u) % 7u) - 3), oy = float(int((m.guid_low * 11u) % 7u) - 3);
+                AssignOrder(m.guid_low, BgOrder::AttackNode, guard_post.x + ox, guard_post.y + oy, guard_post.z, ObjectGuid::Empty, 5, 0);
+                m.assigned = true;
+            }
+            free_idx.erase(std::remove_if(free_idx.begin(), free_idx.end(), [&](int i) { return ctx.members[i].assigned; }), free_idx.end());
+        }
+        int quota[3] = { n_mid, n_camp, 0 };   // the guards are placed above
         // A bot keeps the zone it already holds while that zone still has room. The free list shrinks and grows as bots become
         // escorts or hunters, so the hash order alone moved a bot from the middle to the graveyard every few seconds.
         // A new rotation epoch reshuffles everyone (that is the point of the rotation); within an epoch nobody moves.

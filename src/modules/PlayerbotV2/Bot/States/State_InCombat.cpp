@@ -2057,7 +2057,8 @@ static bool HelpRunnerTick(BotAI& ai, BotSnapshotView const& s, GroupSnapshotVie
 // friendly town NPC or quest hub that is not behind them (else straight away from them). The flee is committed for
 // at least 3 s and ends once no attacker is within 25 y for 4 s (or after 30 s); then a 20 s cooldown applies, and
 // the rest (ooc eat / drink / bandage) takes over once combat drops. A bot already using a survival item this tick
-// waits for it. The mobs leash / evade on their own. Healers with mana and a single mob keep healing down to 15%.
+// waits for it. The mobs leash / evade on their own. Healers with mana and a single mob keep healing down to 15%. Players count as
+// mobs here when the bot cannot beat them (two or more, or one 3+ levels above; never in a duel).
 struct SoloFleeClock
 {
     bool   active = false;
@@ -2097,10 +2098,22 @@ bool SoloFleeTick(BotAI& ai, BotSnapshotView const& s, GroupSnapshotView const& 
     uint32 n = 0, n_melee = 0, n_immune = 0;
     int32 max_hp_pct = 0;
     bool any_player = false, any_near25 = false;
+    // A player the bot cannot beat is run from like a mob (never in a duel): two or more players on it, or one 3+ levels above it.
+    // Players do not leash, but the run goes toward the nearest town NPCs / guards and the escape tools buy the distance. Any other
+    // player fight is the PvP rules' business.
+    int n_player_attackers = 0;
+    bool strong_player = false;
+    for (NearbyUnit const& u : s.attackers())
+        if (u.hp > 0 && u.is_player)
+        {
+            ++n_player_attackers;
+            if (int(u.level) >= int(s.level()) + 3) strong_player = true;
+        }
+    bool const run_from_players = !s.duel_in_progress() && (n_player_attackers >= 2 || strong_player);
     for (NearbyUnit const& u : s.attackers())
     {
         if (u.hp <= 0) continue;
-        if (u.is_player) { any_player = true; continue; }
+        if (u.is_player && !run_from_players) { any_player = true; continue; }
         float const ddx = u.x - bx, ddy = u.y - by, d2 = ddx * ddx + ddy * ddy;
         ++n; cx += u.x; cy += u.y;
         if (u.damage_immune) ++n_immune;
@@ -2112,7 +2125,7 @@ bool SoloFleeTick(BotAI& ai, BotSnapshotView const& s, GroupSnapshotView const& 
     }
     for (NearbyUnit const& u : s.nearby_enemies())
     {
-        if (u.hp <= 0 || u.is_player || u.victim != s.guid()) continue;
+        if (u.hp <= 0 || (u.is_player && !run_from_players) || u.victim != s.guid()) continue;
         float const ddx = u.x - bx, ddy = u.y - by;
         if (ddx * ddx + ddy * ddy <= near25_d2) any_near25 = true;
     }
@@ -2888,6 +2901,7 @@ static void NoFightTick(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& e
 //   cast_fake        stop our own cast just before an enemy kick lands on it (the kick is wasted, our school stays open)
 //   kick_healer      interrupt an enemy player healing (any enemy in reach, not only the victim; the rotation already kicks the victim)
 //   kick_cc          interrupt an enemy player's cast on us or on a friend (Polymorph, Fear, a big nuke)
+//   slow_efc         (battleground) the class snare on the enemy flag carrier in reach
 //   drop_cc_victim   leave a victim held by a friendly crowd control (hitting it breaks the control) for the nearest enemy player
 //   kite             a ranged bot with an enemy player in melee on it: Frost Nova / Wing Clip it, then step back while it is slowed
 //   retreat          (battleground) under 40% with 3+ enemy players close and fewer than 2 friends: escape spell, then back to the team
@@ -2975,6 +2989,36 @@ uint32 PvpEscapeSpell(BotSnapshotView const& s)
     }
 }
 
+// The vanilla snares of a class, best first (rank 1 ids, the cast resolves the rank): `which` 0 = first choice, 1 = second.
+uint32 PvpSnareSpell(BotSnapshotView const& s, int which)
+{
+    switch (s.cls())
+    {
+        case CLASS_WARRIOR: return which == 0 ? 1715u : 0u;                       // Hamstring
+        case CLASS_HUNTER:  return which == 0 ? 5116u : kPvpWingClip;              // Concussive Shot, Wing Clip
+        case CLASS_MAGE:    return which == 0 ? kPvpFrostNova : 120u;              // Frost Nova, Cone of Cold (range-checked)
+        case CLASS_SHAMAN:  return which == 0 ? 8056u : 0u;                        // Frost Shock
+        case CLASS_DRUID:   return which == 0 ? 339u : 0u;                         // Entangling Roots
+        case CLASS_WARLOCK: return which == 0 ? 18223u : 0u;                       // Curse of Exhaustion (talent)
+        case CLASS_PALADIN: return which == 0 ? 853u : 0u;                         // Hammer of Justice
+        case CLASS_ROGUE:   return which == 0 ? 1776u : 0u;                        // Gouge
+        default:            return 0u;
+    }
+}
+
+bool PvpEfcSlowDue(BotSnapshotView const& s)
+{
+    static std::mutex mu;
+    static std::unordered_map<uint64, uint32> last;
+    uint32 const now = s.published_at_ms();
+    std::lock_guard<std::mutex> lock(mu);
+    if (last.size() > 4096) last.clear();
+    auto [it, fresh] = last.try_emplace(s.guid().GetCounter(), now);
+    if (!fresh && now - it->second < 3000u) return false;
+    it->second = now;
+    return true;
+}
+
 bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bool i_am_carrier)
 {
     if (!s.is_alive() || !PlayerFight(s))
@@ -3034,6 +3078,37 @@ bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bo
                         TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} {}: spell {} on {} casting {}", s.name(), healer ? "kick_healer" : "kick_cc",
                                     a.spell, t->guid.GetCounter(), t->casting_spell_id);
                     ai.set_last_rule_fired(healer ? "combat:pvp_kick_healer" : "combat:pvp_kick_cc");
+                    return true;
+                }
+            }
+        }
+    }
+
+    // (2b) Slow the enemy flag carrier (guides: slow and control the carrier until the team arrives; a free carrier outruns everyone).
+    // The class snare, in reach, on a carrier that is not slowed or held yet. One try per 3 s.
+    if (s.in_battleground() && !i_am_carrier)
+    {
+        ObjectGuid const efc = s.bg_enemy_flag_carrier();
+        NearbyUnit const* c = nullptr;
+        if (!efc.IsEmpty())
+            for (auto const& e : s.nearby_enemies())
+                if (e.guid == efc) { c = &e; break; }
+        if (c && c->hp > 0 && !c->snared && !c->is_cc_locked && c->in_los)
+        {
+            uint32 const snares[] = { PvpSnareSpell(s, 0), PvpSnareSpell(s, 1) };
+            for (uint32 sp : snares)
+            {
+                if (!sp || !s.knows_spell(sp) || !s.is_ready(sp)) continue;
+                // Frost Nova and Cone of Cold hit around / in front of the mage: 9 y, not a target range.
+                bool const close_aoe = sp == kPvpFrostNova || sp == 120u;
+                if (close_aoe ? PvpDist2(s, *c) > 9.0f * 9.0f : !s.in_spell_range(sp, *c)) continue;
+                if (!PvpEfcSlowDue(s)) break;
+                bool const self_centred = sp == kPvpFrostNova;
+                if (emit.cast(sp, self_centred ? ObjectGuid::Empty : c->guid))
+                {
+                    if (PvpLogDue(s, 7))
+                        TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} slow_efc: spell {} on the enemy carrier {}", s.name(), sp, c->guid.GetCounter());
+                    ai.set_last_rule_fired("combat:pvp_slow_efc");
                     return true;
                 }
             }

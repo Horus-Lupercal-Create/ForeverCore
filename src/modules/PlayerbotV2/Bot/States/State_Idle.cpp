@@ -7710,6 +7710,81 @@ static void BgRouteMove(BotSnapshotView const& s, BotAI const& ai, BotIntentEmit
         emit.move_to(x, y, z, run);
 }
 
+// A slow bot never walks to a far objective alone (playtest 0.1.43.2: warriors, paladins and healers went one by one to the middle or the
+// enemy graveyard and died 1 v 3; players in a battleground move in pairs, the classes that cannot get away first). A warrior, paladin,
+// priest or warlock, or any healer, on a march of more than kNotAloneFarYards with no friendly player within kNotAloneCompanyYards:
+//   * a friendly player within kNotAloneJoinYards: it walks to that player first (they leave together);
+//   * nobody in sight: it waits where it stands, at most kNotAloneWaitMs, then marches anyway (a team of slow classes still plays);
+//     a defender sent to hold or save a node does not wait.
+// Rogues, druids, hunters, mages and shamans keep going alone (stealth, forms, traps, Blink, Ghost Wolf).
+// Returns true when it took the tick. Logs [bg_not_alone] once per bot every 10 s.
+namespace {
+constexpr float  kNotAloneFarYards     = 45.0f;
+constexpr float  kNotAloneCompanyYards = 20.0f;
+constexpr float  kNotAloneJoinYards    = 60.0f;
+constexpr uint32 kNotAloneWaitMs       = 12000;
+std::mutex g_not_alone_mu;
+struct NotAloneClock { uint32 wait_since = 0; uint32 last_seen = 0; uint32 last_log = 0; };
+std::unordered_map<uint64, NotAloneClock> g_not_alone;
+}
+
+static bool BgSlowClass(BotSnapshotView const& s, BotAI const& ai)
+{
+    switch (s.cls())
+    {
+        case CLASS_WARRIOR: case CLASS_PALADIN: case CLASS_PRIEST: case CLASS_WARLOCK: return true;
+        default: break;
+    }
+    return ai.effective_role(s) == Role::Healer;
+}
+
+static bool BgNotAlone(BotSnapshotView const& s, BotAI& ai, BotIntentEmitter& emit, float tx, float ty, bool may_wait)
+{
+    if (!BgSlowClass(s, ai) || s.raw().movement.is_mounted)
+        return false;
+    float x, y, z; s.position(x, y, z);
+    if ((tx - x) * (tx - x) + (ty - y) * (ty - y) <= kNotAloneFarYards * kNotAloneFarYards)
+        return false;
+    NearbyUnit const* buddy = nullptr;
+    float best = kNotAloneJoinYards * kNotAloneJoinYards;
+    for (auto const& f : s.nearby_friends())
+    {
+        if (!f.is_player || f.hp <= 0 || f.guid == s.guid()) continue;
+        float const d2 = (f.x - x) * (f.x - x) + (f.y - y) * (f.y - y);
+        if (d2 <= kNotAloneCompanyYards * kNotAloneCompanyYards)
+            return false;   // company: march together
+        if (d2 < best) { best = d2; buddy = &f; }
+    }
+    uint32 const now = s.published_at_ms();
+    uint64 const key = s.guid().GetCounter();
+    bool log = false, give_up = false;
+    {
+        std::lock_guard<std::mutex> lock(g_not_alone_mu);
+        if (g_not_alone.size() > 8192) g_not_alone.clear();
+        NotAloneClock& c = g_not_alone[key];
+        if (c.wait_since == 0 || now - c.last_seen > 3000u)
+            c.wait_since = now;               // a new wait (the last one ended or was long ago)
+        c.last_seen = now;
+        give_up = now - c.wait_since >= kNotAloneWaitMs;
+        if (now - c.last_log >= 10000u) { c.last_log = now; log = true; }
+    }
+    if (buddy)
+    {
+        BgRouteMove(s, ai, emit, buddy->x, buddy->y, buddy->z, /*run=*/true);
+        if (log)
+            TC_LOG_INFO("playerbot.v2", "[bg_not_alone] {} joins {} ({:.0f} y) before its march", s.name(), buddy->guid.GetCounter(), std::sqrt(best));
+        ai.set_last_rule_fired("idle:bg_not_alone_join");
+        return true;
+    }
+    if (give_up || !may_wait)
+        return false;
+    if (log)
+        TC_LOG_INFO("playerbot.v2", "[bg_not_alone] {} waits for company before its march", s.name());
+    ai.set_last_rule_fired("idle:bg_not_alone_wait");
+    return true;
+}
+
+
 // ---------- Shared BG carrier-homeward resolution (BUG BG-P0a) ----------
 // When the bot is carrying the flag / an orb it must keep running toward its
 // capture point even while attacked (real players never stop to trade blows
@@ -17210,6 +17285,10 @@ bool BgDispatch(BotSnapshotView const& s, BotAI& ai,
                     }
                     else
                     {
+                        // Never alone on a far march (slow classes and healers): join a friend or wait for one.
+                        if (ord.kind != BgOrd::PickupFlag && ord.kind != BgOrd::CarryHome && BgNotAlone(s, ai, emit, ord.x, ord.y,
+                                                    /*may_wait=*/ord.kind != BgOrd::DefendNode))
+                            return true;
                         // March. Re-emit every 3s (BgOrderMove lockout) toward
                         // the SAME quantized target; a re-plan that moves the
                         // target produces a new key and re-arms instantly.
