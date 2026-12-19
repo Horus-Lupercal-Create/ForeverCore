@@ -905,6 +905,8 @@ public:
     float      bg_gate_y()          const { return s_->bg.gate_y; }
     float      bg_gate_in_x()       const { return s_->bg.gate_in_x; }
     float      bg_gate_in_y()       const { return s_->bg.gate_in_y; }
+    float      bg_gate_side_min()   const { return s_->bg.gate_side_min; }
+    float      bg_gate_side_max()   const { return s_->bg.gate_side_max; }
     // The core's single mount rule says a mount is allowed here (not indoors, start doors open).
     bool       bg_mount_ok()        const { return s_->bg.mount_ok; }
 

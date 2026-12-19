@@ -3550,6 +3550,11 @@ void WorldBotSpawner::FormStreetChats(uint32 now_ms, std::vector<Anchor> const& 
             Pt const st = Seat(c, seat, n, kStreetRadius, face);
             float const sz = cs[i].p->GetMap()->GetHeight(cs[i].p->GetPhaseShift(), st.x, st.y, cz + 3.0f, true, 8.0f);
             if (sz <= INVALID_HEIGHT || std::fabs(sz - cz) > 1.5f) continue;   // a step or a wall there: leave that place empty
+            // The seat must be walkable both ways from the middle of the chat. A seat behind a shop counter stands on the same floor
+            // height but in a navmesh pocket: the bots walked in and stood stuck there in a running pose (Stormwind, Osric Strang's
+            // armor shop, "street chat by a shop at (-8705,384)", 0.1.43.2; eight bots with Incomplete paths out of it in one evening).
+            if (!CompletePathBetween(cs[i].p, c.x, c.y, cz, st.x, st.y, sz) || !CompletePathBetween(cs[i].p, st.x, st.y, sz, c.x, c.y, cz))
+                continue;
             board.Set(cs[i].id, Spot{ uint32(ci), r.ring, st.x, st.y, sz, face, false });
             r.members.push_back(cs[i].id);
             ++i;

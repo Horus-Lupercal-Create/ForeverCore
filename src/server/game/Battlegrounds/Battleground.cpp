@@ -568,6 +568,44 @@ Battleground::StartGateInfo const& Battleground::GetStartGate(TeamId teamId, Wor
     info.InX = ix / len; info.InY = iy / len;
     info.Doors = n;
     info.Valid = true;
+
+    // How wide the room is beside the gate. The bots' gate spots spread sideways (up to about 17 y); in the Warsong Gulch tunnels
+    // that put them in the walls, pressed against the rock for the whole countdown, their pets running into it. Probe across the
+    // room at two depths, on the floor (terrain + models) and with a clear line from the middle, and keep the narrowest reach.
+    if (Map* map = searcher->GetMap())
+    {
+        PhaseShift const& phase = searcher->GetPhaseShift();
+        float const px = -info.InY, py = info.InX;   // across the room
+        float const floorHint = start->Loc.GetPositionZ();
+        float sideMin = -20.0f, sideMax = 20.0f;
+        for (float depth : { 3.0f, 8.0f })
+        {
+            float const cx = info.X + info.InX * depth, cy = info.Y + info.InY * depth;
+            float const cz = map->GetHeight(phase, cx, cy, floorHint + 4.0f, true, 12.0f);
+            if (cz <= INVALID_HEIGHT)
+                continue;
+            for (float sign : { -1.0f, 1.0f })
+            {
+                float freeReach = 0.0f;
+                for (float w = 1.0f; w <= 20.0f; w += 1.0f)
+                {
+                    float const x = cx + px * sign * w, y = cy + py * sign * w;
+                    float const gz = map->GetHeight(phase, x, y, cz + 4.0f, true, 12.0f);
+                    if (gz <= INVALID_HEIGHT || std::fabs(gz - cz) > 3.0f)
+                        break;
+                    if (!map->isInLineOfSight(phase, cx, cy, cz + 1.5f, x, y, gz + 1.5f, LINEOFSIGHT_CHECK_VMAP, VMAP::ModelIgnoreFlags::Nothing))
+                        break;
+                    freeReach = w;
+                }
+                if (sign < 0.0f)
+                    sideMin = std::max(sideMin, -freeReach);
+                else
+                    sideMax = std::min(sideMax, freeReach);
+            }
+        }
+        info.SideMin = sideMin;
+        info.SideMax = sideMax;
+    }
     return info;
 }
 

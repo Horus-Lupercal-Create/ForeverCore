@@ -1362,9 +1362,20 @@ bool PullBackTick(BotSnapshotView const& s, BotAI& ai, GroupSnapshotView const&,
                     TC_LOG_INFO("playerbot.v2", "[pull_back] {} move to pull spot ({:.1f},{:.1f},{:.1f}) refused: the straight line to the target from now on",
                         s.name(), sx, sy, sz);
                 }
+                // The mob itself stands on the navmesh, so the path to it exists where a spot on a straight line does not (a spot in
+                // the rock of a mine tunnel). Walk that path: the approach ends on its own once the tank is in the opener's window, and
+                // the opener goes out from there. Deadmines 0.1.43.2: the spot and every straight-line step fell off the mesh (NoPath,
+                // dstpoly 0) on a Defias Miner pack 45 y off, and the tank gave the pull up four times in a row.
+                if (d > want + 1.0f && !in_circle(tx, ty))
+                {
+                    queued = head_to(tx, ty, tz, true);
+                    if (first_refusal)
+                        TC_LOG_INFO("playerbot.v2", "[pull_back] {} walks the navmesh path toward the target instead ({})", s.name(),
+                            queued ? "queued" : "refused");
+                }
                 // The spot on the line to the return point may sit where no path leads (a ledge, a wall): the straight line
                 // toward the mob is the other way to get in window (deadmines_full: both refusals ended the order at 18 y).
-                if (d > want + 1.0f)
+                if (!queued && d > want + 1.0f)
                 {
                     const float k = (d - want) / d;
                     const float ax = bx + (tx - bx) * k, ay = by + (ty - by) * k, az = bz + (tz - bz) * k;

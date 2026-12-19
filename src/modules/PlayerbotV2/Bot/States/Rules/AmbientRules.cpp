@@ -15,6 +15,7 @@
 #include <atomic>
 #include <cstring>
 #include <mutex>
+#include <unordered_map>
 #include "StringFormat.h"
 #include "Bot/IdleRule.h"
 #include "Group/GroupSnapshot.h"
@@ -2565,6 +2566,17 @@ bool GatheringGate(BotSnapshotView const& s, BotAI&, GroupSnapshotView const&, u
     return V2::Gathering::Board::Get().Has(s.bot_id());
 }
 
+// When a gathering bot first stood within kSeatSettleYards of its seat while still walking (bot id -> ms). A seat the bot cannot
+// quite reach (a navmesh pocket, a counter edge) kept it running in place next to it, frozen in a running pose for the whole chat
+// (Stormwind, 0.1.43.2). After kSeatSettleMs that close it stops where it is and stands like an idle player.
+namespace
+{
+    constexpr float  kSeatSettleYards = 4.5f;
+    constexpr uint32 kSeatSettleMs    = 4000u;
+    std::mutex g_seat_near_mutex;
+    std::unordered_map<uint64, uint32> g_seat_near_since;
+}
+
 bool GatheringFire(BotSnapshotView const& s, BotAI& ai, GroupSnapshotView const&, BotIntentEmitter& emit, uint32)
 {
     V2::Gathering::Spot a;
@@ -2572,7 +2584,30 @@ bool GatheringFire(BotSnapshotView const& s, BotAI& ai, GroupSnapshotView const&
     float bx, by, bz;
     s.position(bx, by, bz);
     uint32 const now = s.published_at_ms();
-    if (std::hypot(a.x - bx, a.y - by) > 2.0f)
+    float const dseat = std::hypot(a.x - bx, a.y - by);
+    if (dseat > 2.0f && dseat <= kSeatSettleYards)
+    {
+        uint32 since = 0;
+        {
+            std::lock_guard<std::mutex> lock(g_seat_near_mutex);
+            auto const it = g_seat_near_since.try_emplace(uint64(s.bot_id()), now).first;
+            since = it->second;
+        }
+        if (now - since >= kSeatSettleMs)
+        {
+            // Close enough to talk: stop and stand here instead of walking on the spot.
+            if (s.is_moving())
+                emit.stop_movement();
+            ai.set_last_rule_fired("idle:gathering");
+            return true;
+        }
+    }
+    else
+    {
+        std::lock_guard<std::mutex> lock(g_seat_near_mutex);
+        g_seat_near_since.erase(uint64(s.bot_id()));
+    }
+    if (dseat > 2.0f)
     {
         if (s.is_moving() || emit.move_to(a.x, a.y, a.z) || emit.move_already_emitted(a.x, a.y, a.z)
             || States::ChunkedWalkToward(s, ai, emit, a.x, a.y, a.z, "idle:gathering", now))

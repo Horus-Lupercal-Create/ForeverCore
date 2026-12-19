@@ -422,6 +422,9 @@ class TC_GAME_API Battleground
             float X = 0.0f, Y = 0.0f, Z = 0.0f;       // centroid of the closing doors
             float InX = 0.0f, InY = 0.0f;             // unit vector from the doors into the start room
             uint8 Doors = 0;
+            // Free room beside the gate line, across the room (yards along (-InY, InX), negative = the other side): how far a spot
+            // 3..8 y inside the gate can sit before a wall or a drop. Bots spread at the gate inside these bounds.
+            float SideMin = -20.0f, SideMax = 20.0f;
             uint32 StampMs = 0;
         };
         StartGateInfo const& GetStartGate(TeamId teamId, WorldObject const* searcher) const;

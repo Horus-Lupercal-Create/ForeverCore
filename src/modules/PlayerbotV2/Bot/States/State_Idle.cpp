@@ -15092,7 +15092,11 @@ bool BgDispatch(BotSnapshotView const& s, BotAI& ai,
             // by collision, a step that crosses the line walks the bot through the closed gate (playtest, 2026-10-08, WSG).
             float gate_gx = 0.f, gate_gy = 0.f, gate_ix = 0.f, gate_iy = 0.f;
             auto inside_gate = [&](float x, float y, float margin) {
-                return (x - gate_gx) * gate_ix + (y - gate_gy) * gate_iy >= margin;
+                if ((x - gate_gx) * gate_ix + (y - gate_gy) * gate_iy < margin)
+                    return false;
+                // and not into a side wall: the lateral offset stays within the free room the core measured
+                float const lateral = (x - gate_gx) * -gate_iy + (y - gate_gy) * gate_ix;
+                return lateral >= s.bg_gate_side_min() + 1.0f && lateral <= s.bg_gate_side_max() - 1.0f;
             };
             {
                 // The gate is the real one: the closed start doors the core found next to this team's start (BotSnapshot bg.gate_*).
@@ -15108,7 +15112,13 @@ bool BgDispatch(BotSnapshotView const& s, BotAI& ai,
                         float const h2 = float((bot_salt >> 18) % 1000u) / 1000.0f;
                         float const h3 = float(((bot_salt * 2246822519u) >> 12) % 1000u) / 1000.0f;
                         float const depth = 2.5f + 5.0f * h1 * h1 + h3 * 1.0f;
-                        float const side = (h2 - 0.5f) * 2.0f * (4.0f + depth * 1.6f);
+                        float side = (h2 - 0.5f) * 2.0f * (4.0f + depth * 1.6f);
+                        // Keep the spot inside the room: the core measured the free room beside the gate (walls, drops). Playtest, WSG
+                        // 0.1.43.2: Alliance bots stood pressed against the tunnel wall through the countdown, a hunter's cat ran into it.
+                        {
+                            float const lo = s.bg_gate_side_min() + 1.5f, hi = s.bg_gate_side_max() - 1.5f;
+                            side = lo <= hi ? std::clamp(side, lo, hi) : 0.5f * (s.bg_gate_side_min() + s.bg_gate_side_max());
+                        }
                         float const spot_x = gx + ix * depth - iy * side;
                         float const spot_y = gy + iy * depth + ix * side;
                         float self_x = 0.f, self_y = 0.f, self_z = 0.f;
@@ -15116,7 +15126,7 @@ bool BgDispatch(BotSnapshotView const& s, BotAI& ai,
                         gate_gx = gx; gate_gy = gy; gate_ix = ix; gate_iy = iy;
                         float const dxs = spot_x - self_x, dys = spot_y - self_y;
                         // Outside the gate line (a step or a late spawn carried it through): walk back at once, moving or not.
-                        if (!inside_gate(self_x, self_y, 1.0f) &&
+                        if ((self_x - gate_gx) * gate_ix + (self_y - gate_gy) * gate_iy < 1.0f &&
                             !ai.action_recently_tried(BotAI::ActionKind::BgOrderMove, 0x6A7E0000u, now_ms))
                         {
                             emit.move_to(spot_x, spot_y, self_z, /*run=*/true);
@@ -15289,8 +15299,10 @@ bool BgDispatch(BotSnapshotView const& s, BotAI& ai,
             const uint16 my_spec = uint16(s.raw().identity.spec);
             const bool i_can_heal = IsHealerSpec(my_cls, my_spec);
             const bool i_can_tank = IsTankSpec(my_cls, my_spec);
+            // A flag battleground (WSG / Twin Peaks) needs bodies on offense: a healer slot without a healer becomes an attacker there,
+            // a roamer elsewhere. Playtest, WSG: with no healer bots both healer slots turned roamer and the team kept one attacker.
             if (my_role == BgRole::Healer && !i_can_heal)
-                my_role = BgRole::Roamer;
+                my_role = bg_advice.escort_friendly_carrier ? BgRole::Attacker : BgRole::Roamer;
             // BgRole has no explicit Tank assignment (AV's tank-role
             // bots use Defender slots); guarding here anyway for any
             // future script that adds a Tank slot type.
@@ -15324,10 +15336,34 @@ bool BgDispatch(BotSnapshotView const& s, BotAI& ai,
                 // directly in the FC slot via guid-hash would force-promote
                 // and the BG would lose a healer permanently.
                 const bool i_have_irreplaceable_role = i_can_heal;
-                if (class_preferred && !i_have_irreplaceable_role)
+                // One carrier only. Every preferred bot used to take FlagCarrier, so a team with three Rogues / Druids had three
+                // carriers and lost its escort and attackers to them (playtest, WSG 0.1.43.2: Alliance 3 FC, 0 escort, 1 attacker;
+                // the team sat at home and the carrier ran alone). The carrier is the preferred, non-healer bot of the team with the
+                // lowest guid (the same pick on every bot, no coordination); the other preferred bots keep their slot role, and
+                // the FC slot's bot escorts the chosen carrier.
+                uint64 const my_low = s.guid().GetCounter();
+                uint64 carrier_low = 0;
+                bool carrier_found = false;
+                auto consider = [&](uint64 low, uint8 cls, uint16 spec, bool bot)
+                {
+                    if (!bot || IsHealerSpec(cls, spec)) return;
+                    bool pref = false;
+                    for (uint8 c : bg_advice.fc_class_preference)
+                        if (c == cls) { pref = true; break; }
+                    if (pref && (!carrier_found || low < carrier_low)) { carrier_low = low; carrier_found = true; }
+                };
+                consider(my_low, my_cls, my_spec, true);
+                if (auto const* mem = g.members())
+                    for (auto const& m : *mem)
+                        if (m.guid.GetCounter() != my_low)
+                            consider(m.guid.GetCounter(), m.cls, uint16(m.spec), m.is_bot);
+                bool const i_am_carrier = carrier_found && carrier_low == my_low;
+                if (class_preferred && !i_have_irreplaceable_role && i_am_carrier)
                     my_role = BgRole::FlagCarrier;
-                else if (!class_preferred && my_role == BgRole::FlagCarrier)
-                    my_role = BgRole::Roamer;
+                else if (my_role == BgRole::FlagCarrier && carrier_found && !i_am_carrier)
+                    my_role = BgRole::FCEscort;
+                else if (!class_preferred && my_role == BgRole::FlagCarrier && !carrier_found)
+                    my_role = BgRole::FlagCarrier;   // no Rogue / Druid in the team: the FC slot keeps the flag job
             }
         }
 

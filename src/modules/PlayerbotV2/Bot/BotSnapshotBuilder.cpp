@@ -10587,6 +10587,7 @@ std::shared_ptr<BotSnapshot const> BotSnapshotBuilder::Build(Player* p, BotAI* b
                 snap->bg.gate_x = gate.X; snap->bg.gate_y = gate.Y; snap->bg.gate_z = gate.Z;
                 snap->bg.gate_in_x = gate.InX; snap->bg.gate_in_y = gate.InY;
                 snap->bg.gate_doors = gate.Doors;
+                snap->bg.gate_side_min = gate.SideMin; snap->bg.gate_side_max = gate.SideMax;
             }
         }
         // Match elapsed since gates dropped. Source: TC's

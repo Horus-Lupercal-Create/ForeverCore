@@ -2594,6 +2594,7 @@ struct BgState
     float  gate_x = 0.f, gate_y = 0.f, gate_z = 0.f;
     float  gate_in_x = 0.f, gate_in_y = 0.f;
     uint8  gate_doors     = 0;
+    float  gate_side_min = -20.f, gate_side_max = 20.f;   // free room beside the gate line (Battleground::StartGateInfo)
     // Battleground::GetMountRefusal(): false while the start doors are closed or the bot stands in an indoor WMO group.
     bool   mount_ok       = false;
     // Wall-clock elapsed time since the BG entered IN_PROGRESS (gates
@@ -2737,6 +2738,7 @@ struct BgState
         gate_valid = false;
         gate_x = gate_y = gate_z = gate_in_x = gate_in_y = 0.f;
         gate_doors = 0;
+        gate_side_min = -20.f; gate_side_max = 20.f;
         mount_ok = false;
         in_progress_ms = 0;
         friendly_flag_carrier = ObjectGuid::Empty;
