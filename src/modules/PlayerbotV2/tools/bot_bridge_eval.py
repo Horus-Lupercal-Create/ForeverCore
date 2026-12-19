@@ -83,10 +83,14 @@ def load_cases(path):
 
 
 def case_lang(case):
-    """The language of the player in a case: a Russian client (or a line in Russian) is ru, everything else en."""
+    """The language of the player in a case: a Russian client (or a line in Russian) is ru, a French one fr, else en."""
     event = case.get("event", {})
-    if str(event.get("locale", "")).lower() == "ruru" or case.get("expect", {}).get("lang") == "ru":
+    locale = str(event.get("locale", "")).lower()
+    want = case.get("expect", {}).get("lang")
+    if locale == "ruru" or want == "ru":
         return "ru"
+    if locale == "frfr" or want == "fr":
+        return "fr"
     return "en"
 
 
@@ -105,7 +109,7 @@ def score(b, case, reply):
         checks.append(("no emoji", not re.search(u"[\U0001F300-\U0001FAFF☀-➿]", say)))
     lang = exp.get("lang")
     if lang and say:
-        checks.append(("language " + lang, b.mostly_cyrillic(say) == (lang == "ru")))
+        checks.append(("language " + lang, b.in_lang(lang, say) if lang != "en" else not b.mostly_cyrillic(say)))
     want = exp.get("do")
     if want == "none":
         checks.append(("no action", not do))
@@ -132,8 +136,8 @@ def main():
     ap.add_argument("--cases", default=os.path.join(HERE, "bot_bridge_eval_cases.jsonl"))
     ap.add_argument("--program", default=os.path.join(HERE, "bot_bridge_ollama.py"))
     ap.add_argument("--only", default="", help="only cases whose id or category starts with this")
-    ap.add_argument("--lang", default="", choices=["", "en", "ru"],
-                    help="only the cases of a player of this language (ru: a ruRU client or a line that wants Russian)")
+    ap.add_argument("--lang", default="", choices=["", "en", "ru", "fr"],
+                    help="only the cases of a player of this language (ru: a ruRU client or a line that wants Russian; fr: the same for French)")
     ap.add_argument("--out", default="", help="result file (default eval-<model>-<date>.json here)")
     ap.add_argument("--compare", default="", help="an earlier result file: cases that got worse are listed")
     ap.add_argument("--think", action="store_true")
@@ -162,7 +166,7 @@ def main():
         for run in range(max(1, opts.runs)):
             with b.history_lock:
                 b.history.clear()
-            b.player_russian.clear()
+            b.player_lang.clear()
             event = dict(DEFAULT_EVENT, **case["event"])
             event.setdefault("prompt", server_facts(event))
             event.update({"id": len(results) + 1, "_seen": time.time(), "_folder": folder})
