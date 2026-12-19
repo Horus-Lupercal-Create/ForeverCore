@@ -43,6 +43,9 @@ struct ApPvpContext
     // True when at least one nearby_enemy is currently meleeing the bot
     // (snapshot's under_player_attack()).
     bool       under_player_attack   = false;
+    // The fight is against a player anywhere: a battleground, a duel, a player on the bot or one it hits in the open world
+    // (State_InCombat PlayerFight). The PvP crowd-control pick (ApCrowdControl ApInPvp) reads it.
+    bool       player_fight          = false;
 };
 
 struct ApPredicateContext

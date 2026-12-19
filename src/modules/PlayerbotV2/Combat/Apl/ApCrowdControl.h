@@ -134,7 +134,7 @@ namespace Playerbot::Combat {
 // Convenience PvP-flag derivation shared by every CC predicate.
 [[nodiscard]] inline bool ApInPvp(ApPredicateContext const& ctx)
 {
-    return ctx.pvp.in_battleground || ctx.pvp.in_arena;
+    return ctx.pvp.in_battleground || ctx.pvp.in_arena || ctx.pvp.player_fight;
 }
 
 // ---- Group crowd control (Classic rotations) ----

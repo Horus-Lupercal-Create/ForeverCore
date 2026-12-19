@@ -1553,6 +1553,10 @@ bool BossFight(BotSnapshotView const& s)
         return false;
     }
     NearbyUnit const* v = s.victim_info();
+    // A duel or a fight with a player in the open world: the major cooldowns are for players there as in a battleground (a duel was
+    // fought with Recklessness, Arcane Power and Cold Blood held back as against a common mob).
+    if (s.duel_in_progress() || (v && v->is_player && v->hp > 0))
+        return true;
     // Open world: a boss or a big pool as before, and now also an elite or a pack of three or more, so a bot grinding or questing
     // kills them faster; the long cooldowns still come back for the bosses.
     return v && v->hp > 0 && (IsBossUnit(*v) || v->max_hp >= 100'000 || v->is_elite_or_rare || s.attackers_count() >= 3);

@@ -34,6 +34,7 @@
 #include "Group/GroupSnapshot.h"
 #include "Combat/ApRegistry.h"
 #include "Combat/ApRotation.h"
+#include "Combat/Apl/ApInterrupt.h"              // Interrupt::ClassicAbility - combat:pvp_kick_*
 #include "Combat/Apl/ApClassicHeal.h"            // ClassicHeal::RankHeal - raid overheal cancel
 #include "Combat/Apl/AplPetThrottle.h"           // one pet_attack order per target per 3 s
 #include "Combat/Apl/ApTankThreat.h"             // TankThreat::TauntReach - [tank_loose] logs the reach the Taunt rule uses
@@ -2880,6 +2881,287 @@ static void NoFightTick(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& e
         ai.set_last_rule_fired("combat:no_fight");
 }
 
+// ---- PvP reflexes in combat (combat:pvp_*) ----
+// Every reflex a player uses against another player, in combat, wherever the fight is: a battleground, a duel, or the open world when a
+// player attacks the bot or the bot fights one. They used to live in BgDispatch (State_Idle), which a bot in a fight never reaches (it
+// is in this state then), and they ran in battlegrounds only: a duel or a world fight was fought as against a mob. In order:
+//   cast_fake        stop our own cast just before an enemy kick lands on it (the kick is wasted, our school stays open)
+//   kick_healer      interrupt an enemy player healing (any enemy in reach, not only the victim; the rotation already kicks the victim)
+//   kick_cc          interrupt an enemy player's cast on us or on a friend (Polymorph, Fear, a big nuke)
+//   drop_cc_victim   leave a victim held by a friendly crowd control (hitting it breaks the control) for the nearest enemy player
+//   kite             a ranged bot with an enemy player in melee on it: Frost Nova / Wing Clip it, then step back while it is slowed
+//   retreat          (battleground) under 40% with 3+ enemy players close and fewer than 2 friends: escape spell, then back to the team
+// One line [pvp_reflex] per bot and kind every 5 s.
+namespace {
+
+std::mutex g_pvp_reflex_mu;
+std::unordered_map<uint64, uint32> g_pvp_step_ms;   // bot -> when its last kite / retreat move went out
+std::unordered_map<uint64, uint32> g_pvp_log_ms;    // (bot, kind) -> last log line
+
+constexpr uint32 kPvpFrostNova = 122;    // vanilla rank 1, rank-resolved by the cast
+constexpr uint32 kPvpWingClip  = 2974;
+constexpr uint32 kPvpBlink     = 1953;
+constexpr uint32 kPvpSprint    = 2983;
+constexpr uint32 kPvpVanish    = 1856;
+constexpr uint32 kPvpDash      = 1850;
+constexpr uint32 kPvpCatForm   = 768;
+
+// The fight is against a player: a battleground, a duel, a player on us, or a player we hit.
+bool PlayerFight(BotSnapshotView const& s)
+{
+    if (s.in_battleground() || s.duel_in_progress() || s.under_player_attack())
+        return true;
+    NearbyUnit const* v = s.victim_info();
+    return v && v->is_player && v->hp > 0;
+}
+
+bool PvpLogDue(BotSnapshotView const& s, uint32 kind)
+{
+    uint32 const now = s.published_at_ms();
+    uint64 const key = (uint64(s.guid().GetCounter()) << 8) | kind;
+    std::lock_guard<std::mutex> lock(g_pvp_reflex_mu);
+    if (g_pvp_log_ms.size() > 8192) g_pvp_log_ms.clear();
+    auto [it, fresh] = g_pvp_log_ms.try_emplace(key, now);
+    if (!fresh && now - it->second < 5000u) return false;
+    it->second = now;
+    return true;
+}
+
+bool PvpStepDue(BotSnapshotView const& s, uint32 gap_ms)
+{
+    uint32 const now = s.published_at_ms();
+    std::lock_guard<std::mutex> lock(g_pvp_reflex_mu);
+    if (g_pvp_step_ms.size() > 8192) g_pvp_step_ms.clear();
+    auto it = g_pvp_step_ms.find(s.guid().GetCounter());
+    if (it != g_pvp_step_ms.end() && now - it->second < gap_ms) return false;
+    g_pvp_step_ms[s.guid().GetCounter()] = now;
+    return true;
+}
+
+float PvpDist2(BotSnapshotView const& s, NearbyUnit const& u)
+{
+    float x, y, z; s.position(x, y, z);
+    float const dx = u.x - x, dy = u.y - y;
+    return dx * dx + dy * dy;
+}
+
+bool HeldByFriendlyCc(BotSnapshotView const& s, NearbyUnit const& e)
+{
+    if (!e.is_cc_locked || e.cc_caster.IsEmpty()) return false;
+    if (e.cc_caster == s.guid()) return true;
+    for (auto const& f : s.nearby_friends())
+        if (f.guid == e.cc_caster) return true;
+    return false;
+}
+
+bool CastsOnUs(BotSnapshotView const& s, NearbyUnit const& e)
+{
+    if (e.victim == s.guid()) return true;
+    for (auto const& f : s.nearby_friends())
+        if (f.guid == e.victim && f.hp > 0) return true;
+    return false;
+}
+
+// The vanilla escape this class can use right now (0 = none).
+uint32 PvpEscapeSpell(BotSnapshotView const& s)
+{
+    auto ok = [&](uint32 id) { return s.knows_spell(id) && s.is_ready(id); };
+    switch (s.cls())
+    {
+        case CLASS_MAGE:  return ok(kPvpBlink) ? kPvpBlink : 0;
+        case CLASS_ROGUE: return ok(kPvpSprint) ? kPvpSprint : (ok(kPvpVanish) ? kPvpVanish : 0);
+        case CLASS_DRUID: return s.has_aura(kPvpCatForm) && ok(kPvpDash) ? kPvpDash : 0;
+        default:          return 0;
+    }
+}
+
+bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bool i_am_carrier)
+{
+    if (!s.is_alive() || !PlayerFight(s))
+        return false;
+    bool const duel = s.duel_in_progress();
+    ObjectGuid const duel_foe = duel ? s.raw().social_events.duel_opponent : ObjectGuid::Empty;
+    // In a duel only the opponent counts: a bot does not kick or chase a bystander.
+    auto in_play = [&](NearbyUnit const& e)
+    {
+        return e.is_player && e.hp > 0 && !e.untargetable && (!duel || e.guid == duel_foe);
+    };
+
+    // (1) Cast-fake.
+    if (s.is_casting() && s.current_cast_remaining().count() > 200)
+    {
+        for (auto const& e : s.nearby_enemies())
+        {
+            if (!in_play(e) || !e.is_casting_kick || e.victim != s.guid()) continue;
+            int64 const kick_rem = e.cast_remaining.count();
+            if (kick_rem <= 0 || kick_rem > 400 || kick_rem >= s.current_cast_remaining().count()) continue;
+            if (emit.cancel_cast())
+            {
+                if (PvpLogDue(s, 1))
+                    TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} cast_fake: stops its cast, {} kicks in {} ms", s.name(), e.guid.GetCounter(), kick_rem);
+                ai.set_last_rule_fired("combat:pvp_cast_fake");
+                return true;
+            }
+        }
+    }
+    if (s.is_casting())
+        return false;
+
+    // (2) Interrupts: an enemy player healing, then one casting on us or a friend. The rotation already kicks its own victim.
+    {
+        namespace Ik = Combat::Interrupt;
+        Ik::Ability const a = Ik::ClassicAbility(s);
+        uint32 const now = s.published_at_ms();
+        if (a.spell && Ik::Ready(s, a) && now - ai.last_interrupt_ms() >= 500)
+        {
+            NearbyUnit const* healer = nullptr;
+            NearbyUnit const* on_us = nullptr;
+            for (auto const& e : s.nearby_enemies())
+            {
+                if (!in_play(e) || !e.is_casting || !e.is_interruptible || HeldByFriendlyCc(s, e)) continue;
+                if (!Ik::InRange(s, a, e)) continue;
+                if (e.role == Role::Healer || e.victim == e.guid) { if (!healer) healer = &e; }
+                else if (CastsOnUs(s, e) && !on_us) on_us = &e;
+            }
+            NearbyUnit const* t = healer ? healer : on_us;
+            if (t && t->guid != s.victim())
+            {
+                bool const sent = a.pet ? emit.pet_cast(a.spell, t->guid) : emit.cast(a.spell, t->guid);
+                if (sent)
+                {
+                    ai.note_interrupt(now);
+                    if (PvpLogDue(s, 2))
+                        TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} {}: spell {} on {} casting {}", s.name(), healer ? "kick_healer" : "kick_cc",
+                                    a.spell, t->guid.GetCounter(), t->casting_spell_id);
+                    ai.set_last_rule_fired(healer ? "combat:pvp_kick_healer" : "combat:pvp_kick_cc");
+                    return true;
+                }
+            }
+        }
+    }
+
+    // (3) A victim held by a friendly crowd control: hit someone else (never in a duel: there is no one else).
+    if (!duel && !i_am_carrier)
+    {
+        NearbyUnit const* v = s.victim_info();
+        if (v && v->is_player && HeldByFriendlyCc(s, *v))
+        {
+            bool const ranged = IsRangedSpec(s.cls(), uint16(s.spec()));
+            NearbyUnit const* alt = nullptr;
+            float best = 40.0f * 40.0f;
+            for (auto const& e : s.nearby_enemies())
+            {
+                if (!in_play(e) || e.guid == v->guid || e.is_cc_locked || (ranged && !e.in_los)) continue;
+                float const d2 = PvpDist2(s, e);
+                if (d2 < best) { best = d2; alt = &e; }
+            }
+            if (alt && emit.start_attack(alt->guid))
+            {
+                if (PvpLogDue(s, 3))
+                    TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} drop_cc_victim: {} is held by a friend, attacks {}", s.name(),
+                                v->guid.GetCounter(), alt->guid.GetCounter());
+                ai.set_last_rule_fired("combat:pvp_drop_cc_victim");
+                return true;
+            }
+        }
+    }
+
+    // (4) Kite: a ranged bot with an enemy player in melee on it.
+    if (!i_am_carrier && IsRangedSpec(s.cls(), uint16(s.spec())) && !s.is_rooted() && !s.is_stunned())
+    {
+        NearbyUnit const* m = nullptr;
+        float best = 7.0f * 7.0f;
+        for (auto const& e : s.nearby_enemies())
+        {
+            if (!in_play(e) || e.victim != s.guid() || e.is_cc_locked || e.is_casting) continue;
+            float const d2 = PvpDist2(s, e);
+            if (d2 <= best) { best = d2; m = &e; }
+        }
+        if (m)
+        {
+            if (!m->snared)
+            {
+                // Slow it first: a step back from a free melee only buys it a free swing at our back.
+                uint32 slow = 0;
+                if (s.cls() == CLASS_MAGE && s.knows_spell(kPvpFrostNova) && s.is_ready(kPvpFrostNova)) slow = kPvpFrostNova;
+                else if (s.cls() == CLASS_HUNTER && s.knows_spell(kPvpWingClip) && s.is_ready(kPvpWingClip) && best <= 5.0f * 5.0f) slow = kPvpWingClip;
+                if (slow && emit.cast(slow, slow == kPvpFrostNova ? ObjectGuid::Empty : m->guid))
+                {
+                    if (PvpLogDue(s, 4))
+                        TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} kite: spell {} on {} at {:.1f} y", s.name(), slow, m->guid.GetCounter(),
+                                    std::sqrt(best));
+                    ai.set_last_rule_fired("combat:pvp_kite_slow");
+                    return true;
+                }
+            }
+            else if (PvpStepDue(s, 1500))
+            {
+                float x, y, z; s.position(x, y, z);
+                float dx = x - m->x, dy = y - m->y;
+                float len = std::sqrt(dx * dx + dy * dy);
+                if (len < 0.5f) { dx = -std::cos(s.raw().position.o); dy = -std::sin(s.raw().position.o); len = 1.f; }
+                float const stand = 16.0f;
+                float const sx = m->x + dx / len * stand, sy = m->y + dy / len * stand;
+                float const step = std::hypot(sx - x, sy - y);
+                // A step, not a trip: a spot only the long way round (behind a wall) is refused and the bot fights where it stands.
+                if (emit.move_to(sx, sy, z, /*run*/ true, /*direct*/ false, /*drop*/ false, /*follow_drop*/ false, /*max_walk*/ 2.0f * step + 6.0f))
+                {
+                    if (PvpLogDue(s, 5))
+                        TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} kite: steps back from {} ({:.1f} y, slowed)", s.name(), m->guid.GetCounter(),
+                                    std::sqrt(best));
+                    ai.set_last_rule_fired("combat:pvp_kite_step");
+                    return true;
+                }
+            }
+        }
+    }
+
+    // (5) Battleground retreat when outnumbered and low: escape spell, then back toward the nearest node we hold or the base.
+    if (s.in_battleground() && !i_am_carrier && s.hp_pct() < 40 && ai.effective_role(s) != Role::Healer)
+    {
+        float x, y, z; s.position(x, y, z);
+        int close_enemies = 0, close_friends = 0;
+        float cx = 0.f, cy = 0.f;
+        for (auto const& e : s.nearby_enemies())
+            if (in_play(e) && !e.is_cc_locked && PvpDist2(s, e) < 20.0f * 20.0f) { ++close_enemies; cx += e.x; cy += e.y; }
+        for (auto const& f : s.nearby_friends())
+            if (f.hp > 0 && PvpDist2(s, f) < 30.0f * 30.0f) ++close_friends;
+        if (close_enemies >= 3 && close_friends < 2 && PvpStepDue(s, 2000))
+        {
+            float tx = 0.f, ty = 0.f, tz = z;
+            bool have = false;
+            float best = 0.f;
+            for (auto const& n : s.bg_node_states())
+            {
+                if (n.owner_team != s.team() || n.is_contested || n.is_destroyed) continue;
+                float const d2 = (n.x - x) * (n.x - x) + (n.y - y) * (n.y - y);
+                if (!have || d2 < best) { best = d2; tx = n.x; ty = n.y; tz = n.z; have = true; }
+            }
+            BattlegroundAdvice const& adv = ai.bg_advice_cache().cached;
+            if (!have && (adv.home_base_x != 0.f || adv.home_base_y != 0.f))
+            { tx = adv.home_base_x; ty = adv.home_base_y; tz = adv.home_base_z; have = true; }
+            if (!have)
+            {
+                float dx = x - cx / close_enemies, dy = y - cy / close_enemies;
+                float len = std::sqrt(dx * dx + dy * dy);
+                if (len < 0.5f) { dx = 1.f; dy = 0.f; len = 1.f; }
+                tx = x + dx / len * 25.0f; ty = y + dy / len * 25.0f; tz = z;
+            }
+            if (uint32 const esc = PvpEscapeSpell(s))
+                emit.cast(esc);
+            emit.move_to(tx, ty, tz, /*run*/ true);
+            if (PvpLogDue(s, 6))
+                TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} retreat: hp {}%, {} enemies vs {} friends, to ({:.0f},{:.0f})", s.name(), s.hp_pct(),
+                            close_enemies, close_friends, tx, ty);
+            ai.set_last_rule_fired("combat:pvp_retreat");
+            return true;
+        }
+    }
+    return false;
+}
+
+} // namespace
+
 void DispatchInCombat(BotAI& ai,
                       BotSnapshotView snapshot,
                       GroupSnapshotView group,
@@ -2938,6 +3220,7 @@ void DispatchInCombat(BotAI& ai,
     ctx.pvp.friendly_flag_carrier = snapshot.bg_friendly_flag_carrier();
     ctx.pvp.enemy_flag_carrier    = snapshot.bg_enemy_flag_carrier();
     ctx.pvp.under_player_attack   = snapshot.under_player_attack();
+    ctx.pvp.player_fight          = PlayerFight(snapshot);
     // bg_role from the snapshot (BG audit N57): the builder publishes the
     // same rank-permutation + fixup role BgDispatch resolves, so the
     // combat APL is no longer role-blind (healer-spec rules can gate on
@@ -4100,6 +4383,10 @@ void DispatchInCombat(BotAI& ai,
             }
         }
     }
+
+    // ---- PvP reflexes (battleground, duel, a player in the open world) ----
+    if (PvpReflexes(ai, snapshot, emit, i_am_carrier))
+        return;
 
     // ---- BG tactical layer (BG audit N26/N27/N28/N39/N46) ----
     // Every PvP-tactical behavior used to live exclusively in State_Idle's
