@@ -2125,14 +2125,28 @@ Result API::move_to(float x, float y, float z, bool run, bool direct, bool drop,
     // the plateau, a slope under a cliff). Routing there ends in a straight-line spline over empty air or in the platform
     // step-down relocation below, which is how bots ended up hanging in the air above the AB valley (playtest, 2026-10-08).
     // Refuse it; the idle rule picks another spot.
+    // In a cave start room (the Alliance cave of Alterac Valley) the ground probe above can land on the mountain over the cave: the
+    // floor at the bot's own level is looked for first (Alterac 2026-12-20: six bots refused their gate spot at dz 20-26, stayed at
+    // the spawn 75 y back, never mounted and left late).
+    auto prep_own_ground = [&]
+    {
+        // Measured from the floor under the bot, not its own z: the start points hover a few yards over the ground.
+        float const own_ground = p_->GetMapHeight(p_->GetPositionX(), p_->GetPositionY(), p_->GetPositionZ() + 0.5f, true, 50.0f);
+        return own_ground > INVALID_HEIGHT ? own_ground : p_->GetPositionZ();
+    };
+    if (Battleground const* cave_bg = p_->GetBattleground(); cave_bg && cave_bg->GetStatus() == STATUS_WAIT_JOIN)
+    {
+        float const own = prep_own_ground();
+        if (std::fabs(z - own) > 8.0f)
+        {
+            float const floor_here = p_->GetMapHeight(x, y, own + 3.0f, true, 10.0f);
+            if (floor_here > INVALID_HEIGHT + 1.0f && std::fabs(floor_here - own) <= 8.0f)
+                z = floor_here;
+        }
+    }
     if (Battleground const* prep_bg = p_->GetBattleground();
         prep_bg && prep_bg->GetStatus() == STATUS_WAIT_JOIN &&
-        std::fabs(z - [&]
-        {
-            // Measured from the floor under the bot, not its own z: the start points hover a few yards over the ground.
-            float const own_ground = p_->GetMapHeight(p_->GetPositionX(), p_->GetPositionY(), p_->GetPositionZ() + 0.5f, true, 50.0f);
-            return own_ground > INVALID_HEIGHT ? own_ground : p_->GetPositionZ();
-        }()) > 8.0f)
+        std::fabs(z - prep_own_ground()) > 8.0f)
     {
         static uint32 s_prep_level_ms = 0;
         uint32 const pl_now = GameTime::GetGameTimeMS();
