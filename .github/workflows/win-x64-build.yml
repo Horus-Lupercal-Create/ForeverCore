@@ -21,6 +21,7 @@ jobs:
         echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
 
     - name: Get current OpenSSL version
+      # fork: only OpenSSL 3 is kept below, as the repack ships libcrypto-3-x64.dll
       id: openssl-info
       run: |
         $VersionsUrl = "https://api.github.com/repos/slproweb/opensslhashes/contents/win32_openssl_hashes.json"
@@ -34,7 +35,7 @@ jobs:
           Where-Object { $_.bits -eq '64' } |
           Where-Object { $_.light -eq $false } |
           Where-Object { $_.installer  -eq 'exe' } |
-          Where-Object { ([version]$_.basever).Major -eq 3 } |   # fork: the repack ships OpenSSL 3 DLLs (libcrypto-3-x64.dll)
+          Where-Object { ([version]$_.basever).Major -eq 3 } |
           Sort-Object -Descending @{ Expression = { [version]$_.basever } } |
           Select-Object -First 1
         [System.String]::Format("cache-key=openssl-{0}-win-{1}-{2}", $openSSL.basever, $openSSL.arch, $openSSL.bits) >> $env:GITHUB_OUTPUT
