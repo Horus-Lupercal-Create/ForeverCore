@@ -1339,6 +1339,26 @@ ItemTemplate const* PickLivePiece(GearGenerationContext const& ctx, uint8 slot, 
 }
 } // namespace
 
+bool OutgrownPiece(ItemTemplate const* tpl, uint8 level, uint8 slot)
+{
+    // Shirt and tabard are cosmetic; a holiday piece is worn for the season, not for its stats.
+    if (!tpl || slot == EQUIPMENT_SLOT_BODY || slot == EQUIPMENT_SLOT_TABARD || slot >= EQUIPMENT_SLOT_END)
+        return false;
+    if (HolidayItems().count(tpl->GetId()) || IsFishingPole(tpl->GetId()))
+        return false;
+    return LivePieceLevel(tpl) + kLivePieceLevelSpan < int32(level);
+}
+
+int32 PieceLevel(ItemTemplate const* tpl)
+{
+    return tpl ? LivePieceLevel(tpl) : 0;
+}
+
+bool OutgrownEntry(uint32 entry, uint8 level, uint8 slot)
+{
+    return entry && OutgrownPiece(sObjectMgr->GetItemTemplate(entry), level, slot);
+}
+
 std::vector<GearItem> GenerateGearFor(GearGenerationContext const& ctx)
 {
     std::vector<GearItem> out;

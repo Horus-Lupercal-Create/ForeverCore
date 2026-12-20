@@ -2596,6 +2596,9 @@ static uint32 RaidRegearPass(Player* p, bool& refused_any, bool only_over_cap = 
                                       !(ctx.world_bot() && Gear::WorldPvpSet(ctx.bot_id));
                 // A world bot's piece above the world cap (or an epic beyond its share) goes down to the pick, whatever it scores.
                 bool const worn_over = ctx.world_bot() && Gear::WorldGearOver(cur->GetTemplate(), lvl, ctx.bot_id, g.slot);
+                // A piece the bot outgrew (a level 28 necklace on a level 60 hunter, playtest 2026-12-20) goes for any pick of a higher level.
+                bool const worn_outgrown = Gear::OutgrownPiece(cur->GetTemplate(), lvl, g.slot) &&
+                                           Gear::PieceLevel(gtpl) > Gear::PieceLevel(cur->GetTemplate());
                 if (only_over_cap && !worn_over)
                     continue;
                 // Never swap one over-cap piece for another.
@@ -2620,7 +2623,7 @@ static uint32 RaidRegearPass(Player* p, bool& refused_any, bool only_over_cap = 
                      (g.slot == EQUIPMENT_SLOT_OFFHAND && gtpl->GetInventoryType() == INVTYPE_SHIELD && cur->GetTemplate()->GetInventoryType() != INVTYPE_SHIELD));
                 bool const vary_swap = vary_ok && cur_score > 0 && !off_for_2h && cur->GetTemplate() &&
                                        gtpl->GetQuality() >= cur->GetTemplate()->GetQuality() && float(pick_score) >= float(cur_score) * kVaryFloor;
-                bool const better = shield_fix || vary_swap || tier_pick || resist_pick || wear_pick || worn_pvp || dead_offhand || worn_over ||
+                bool const better = shield_fix || vary_swap || tier_pick || resist_pick || wear_pick || worn_pvp || dead_offhand || worn_over || worn_outgrown ||
                                     (reroll_all && ctx.world_bot()) || (cur_score <= 0 ? pick_score > cur_score
                                                                 : float(pick_score) >= float(cur_score) * Gear::kRaidUpgradeRatio);
                 if (!better)
@@ -3485,6 +3488,23 @@ void BotPopulationManager::BackfillOne(BotId id, Player* p, uint32 now_ms, uint3
     }
     const uint32 avg_eff = eff_cnt ? eff_sum / eff_cnt : 0;
 
+    // Pieces the bot has outgrown (Gear::OutgrownPiece: more than ten levels under its own). The average hides them, and the quality
+    // guard below kept a worn blue over any green pick: a level 42 priest kept a level 25 ring, a level 20 mage a level 10 cloak
+    // (playtest 2026-12-20). They are replaced like a piece above the level. A piece a player chose for the bot stays.
+    uint32 outgrown_mask = 0;
+    {
+        BotAI const* keeper = Services::Registry().ai(id);
+        for (uint8 s = EQUIPMENT_SLOT_START; s < EQUIPMENT_SLOT_END; ++s)
+        {
+            Item const* eq = p->GetItemByPos(INVENTORY_SLOT_BAG_0, s);
+            if (!eq || ((unusable_mask >> s) & 1u) || !Gear::OutgrownPiece(eq->GetTemplate(), lvl, s))
+                continue;
+            if (keeper && keeper->worn_is_kept(s, eq->GetEntry()))
+                continue;
+            outgrown_mask |= 1u << s;
+        }
+    }
+
     // A single catastrophic slot is INVISIBLE to an average. Live case
     // 2026-09-16, Sellarino (L16 Protection warrior): eight good plate
     // pieces, a neck, a trinket and a rare shield, plus a WHITE ilvl-1
@@ -3566,7 +3586,7 @@ void BotPopulationManager::BackfillOne(BotId id, Player* p, uint32 now_ms, uint3
         !p->GetItemByPos(INVENTORY_SLOT_BAG_0, EQUIPMENT_SLOT_RANGED))
         empty_slot = EQUIPMENT_SLOT_RANGED;
     const bool under_geared =
-        weaponless || (avg_eff < uint32(lvl)) || dungeon_undergear || slot_outlier || empty_slot != 0xFF || unusable_mask != 0 || (owned_lv && refresh_due);
+        weaponless || (avg_eff < uint32(lvl)) || dungeon_undergear || slot_outlier || empty_slot != 0xFF || unusable_mask != 0 || outgrown_mask != 0 || (owned_lv && refresh_due);
     if (!under_geared) return;
 
     // Skip bots parked on the failed-backfill cooldown (could not be
@@ -3583,12 +3603,12 @@ void BotPopulationManager::BackfillOne(BotId id, Player* p, uint32 now_ms, uint3
     // silence, which read as "the pass ran and did nothing" (Dooda, 2026-10-10).
     TC_LOG_INFO("playerbot.v2",
             "[GearBackfill] candidate {} L{} weaponless={} avg_eff_ilvl={} "
-            "(threshold <L{}, dungeon_bar={} hit={}, slot_outlier={} worst_slot={} worst_ilvl={}, empty_slot={}, refresh={}, over_level_mask={:#x})",
+            "(threshold <L{}, dungeon_bar={} hit={}, slot_outlier={} worst_slot={} worst_ilvl={}, empty_slot={}, refresh={}, over_level_mask={:#x}, outgrown_mask={:#x})",
             p->GetName(), uint32(lvl), weaponless, avg_eff, uint32(lvl),
             in_instance_run ? dungeon_bar : 0u, dungeon_undergear,
             slot_outlier, uint32(worst_slot),
             worst_eff == std::numeric_limits<uint32>::max() ? 0u : worst_eff,
-            empty_slot == 0xFF ? -1 : int32(empty_slot), owned_lv && refresh_due, unusable_mask);
+            empty_slot == 0xFF ? -1 : int32(empty_slot), owned_lv && refresh_due, unusable_mask, outgrown_mask);
 
     // Cap counts PROCESSED bots (not just successes): this bounds the
     // world-tick cost of GenerateGearFor (which now does DB2 effective-ilvl
@@ -3648,9 +3668,19 @@ void BotPopulationManager::BackfillOne(BotId id, Player* p, uint32 now_ms, uint3
         // (Unrenderable worn items never reach these guards: they were
         // already removed by HealUnrenderableGear earlier in this pass.)
         bool const cur_unusable = cur && ((unusable_mask >> g.slot) & 1u);
+        bool const cur_outgrown = cur && ((outgrown_mask >> g.slot) & 1u);
         if (cur_unusable)
         {
             // Over the bot's level: any pick it can wear replaces it, no comparison with what cannot be used.
+        }
+        else if (cur_outgrown)
+        {
+            // Outgrown: a pick of a higher level replaces it, whatever the old piece's quality or score.
+            if (!gtpl || Gear::PieceLevel(gtpl) <= Gear::PieceLevel(cur->GetTemplate()))
+            {
+                if (is_worst) worst_slot_reason = "outgrown piece, but the pick is no higher level";
+                continue;
+            }
         }
         else if (cur && owned_lv)
         {

@@ -235,4 +235,15 @@ bool IsBotWearableItemId(uint32 entry);
 // equipped effective ilvl well below this target).
 uint16 TargetIlvlForLevel(uint8 level);
 
+// A worn piece the bot has outgrown: its level (required level, or item level less five when it has none) is more than ten levels
+// under the bot's, the span the gear picks come from. Players change those as they level: a level 42 priest does not keep a level 25
+// ring, nor a level 60 hunter a level 28 necklace (playtest 2026-12-20). Never the shirt, the tabard, a holiday piece or a fishing pole.
+// The regear passes replace such a piece by any wearable pick of a higher level, whatever quality or score the old one has.
+bool OutgrownPiece(ItemTemplate const* tpl, uint8 level, uint8 slot);
+// The level a piece belongs to, as OutgrownPiece counts it (0 for none).
+int32 PieceLevel(ItemTemplate const* tpl);
+// OutgrownPiece by item entry (item templates only, safe on the bot worker threads): the bag auto-equip rules never put such a piece back
+// over a worn one, or the old ring the regear took off went straight back on.
+bool OutgrownEntry(uint32 entry, uint8 level, uint8 slot);
+
 } // namespace Playerbot::V2::Gear

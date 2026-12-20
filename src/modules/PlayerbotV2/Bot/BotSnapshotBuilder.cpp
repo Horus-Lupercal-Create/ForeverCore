@@ -10408,6 +10408,8 @@ std::shared_ptr<BotSnapshot const> BotSnapshotBuilder::Build(Player* p, BotAI* b
                     if (dst == EQUIPMENT_SLOT_OFFHAND && p->IsTwoHandUsed()) continue;
                     // An empty slot is no reason to buy a piece far below the bot's level; a player fills it with something of its level.
                     if (snap->inventory.equipped[dst].entry == 0 && level >= 20 && tmpl->GetBaseRequiredLevel() + 15 < int32(level)) continue;
+                    // Nor a piece the bot has already outgrown (Gear::OutgrownPiece): the regear would only take it off again.
+                    if (::Playerbot::V2::Gear::OutgrownPiece(tmpl, level, dst)) continue;
                     // A caster's or healer's weapon: the role score decides (spell power, +damage / +healing equip spells), as in the
                     // equip rules that would put it on.
                     int8 const sw = ::Playerbot::V2::Gear::SpellWeaponUpgrade(snap->identity.cls, spec, level, dst, tmpl->GetId(),

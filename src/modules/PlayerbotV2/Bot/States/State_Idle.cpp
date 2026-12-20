@@ -929,6 +929,8 @@ bool MaintainAutoEquipUpgrades(BotSnapshotView const& s, BotAI& ai,
         // A player's own alt wears what its player put on it: a piece from its bags only fills an empty slot. The bags' own blues
         // went on over the one-hander and shield its player gave it (Discord 12-10, omegaxiss / vempire_ghost).
         if (raw.players_own_character && cur_entry != 0) continue;
+        // A piece the bot outgrew never goes back on over a worn one (Gear::OutgrownEntry).
+        if (cur_entry != 0 && ::Playerbot::V2::Gear::OutgrownEntry(it.entry, raw.identity.level, dst)) continue;
         int32 bag_sc = 0, worn_sc = 0;   // SpellWeaponUpgrade's two scores, for the [spell_weapon] line
         // Score-based upgrade test (was pure item_level). 12.0 level-scaling
         // floors low-level whites AND quest greens to the same effective ilvl,
@@ -14773,6 +14775,8 @@ bool DungeonDispatch(BotSnapshotView const& s, BotAI& ai,
                     // A player's own alt wears what its player put on it: a piece from its bags only fills an empty slot. The bags' own blues
                     // went on over the one-hander and shield its player gave it (Discord 12-10, omegaxiss / vempire_ghost).
                     if (eq_raw.players_own_character && cur_entry != 0) continue;
+                    // A piece the bot outgrew never goes back on over a worn one (Gear::OutgrownEntry).
+                    if (cur_entry != 0 && ::Playerbot::V2::Gear::OutgrownEntry(bi.entry, s.level(), dst)) continue;
                     int32 bag_sc = 0, worn_sc = 0;   // SpellWeaponUpgrade's two scores, for the [spell_weapon] line
                     // A shield tank's shield goes back on over a weapon in the off hand whatever the scores.
                     if (::Playerbot::V2::Gear::ShieldGoesOnShieldTank(uint16(eq_raw.identity.spec), dst, bi.entry, cur_entry))

@@ -636,6 +636,8 @@ bool EquipUpgradeFire(BotSnapshotView const& s, BotAI& ai,
         uint32 const cur_entry = ::Playerbot::V2::Gear::IsFishingPole(cur.entry) ? 0u : cur.entry;
         // A player's own alt wears what its player put on it: a piece from its bags only fills an empty slot (Discord 12-10).
         if (s.raw().players_own_character && cur_entry != 0) continue;
+        // A piece the bot outgrew never goes back on over a worn one (Gear::OutgrownEntry).
+        if (cur_entry != 0 && ::Playerbot::V2::Gear::OutgrownEntry(it.entry, s.level(), dst)) continue;
         int32 bag_sc = 0, worn_sc = 0;   // SpellWeaponUpgrade's two scores, for the [spell_weapon] line
         if (::Playerbot::V2::Gear::ShieldGoesOnShieldTank(uint16(s.spec()), dst, it.entry, cur.entry))
         {
