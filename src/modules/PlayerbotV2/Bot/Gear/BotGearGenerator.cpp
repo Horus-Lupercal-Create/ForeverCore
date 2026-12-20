@@ -459,6 +459,15 @@ static bool InSeason(uint32 entry)
     return false;
 }
 
+// A holiday item goes on in place of combat gear only in the slots without a fight in them (shirt, tabard). Playtest 2026-12-20: a rogue
+// fought a battleground in a Winter Veil robe; "in town, fine; outside and in a battleground, dressed for the fight".
+static bool HolidayItemFitsSlot(uint32 entry, uint8 slot)
+{
+    if (!HolidayItems().count(entry))
+        return true;
+    return slot == EQUIPMENT_SLOT_BODY || slot == EQUIPMENT_SLOT_TABARD;
+}
+
 constexpr uint32 kFirstNonVanillaItemId = 25000;
 
 // Every item id from kFirstNonVanillaItemId up that this realm's world data gives out: loot tables, vendors and quest rewards.
@@ -1239,7 +1248,8 @@ ItemTemplate const* PickLivePiece(GearGenerationContext const& ctx, uint8 slot, 
         ItemTemplate const* tpl = sObjectMgr->GetItemTemplate(piece.entry);
         if (!tpl || !GearQualityAllowed(tpl, ctx) || tpl->GetQuality() < ITEM_QUALITY_UNCOMMON || ::Playerbot::Gear::IsPvpItem(tpl))
             continue;
-        if (!InventoryTypeFitsSlot(slot, tpl->GetInventoryType()) || !IsBotWearableItemId(piece.entry) || !InSeason(piece.entry))
+        if (!InventoryTypeFitsSlot(slot, tpl->GetInventoryType()) || !IsBotWearableItemId(piece.entry) || !InSeason(piece.entry)
+            || !HolidayItemFitsSlot(piece.entry, slot))
             continue;
         int32 const piece_level = LivePieceLevel(tpl);
         if (tpl->GetBaseRequiredLevel() > ctx.level || piece_level > int32(ctx.level) || piece_level < int32(ctx.level) - kLivePieceLevelSpan)
@@ -1444,7 +1454,7 @@ std::vector<GearItem> GenerateGearFor(GearGenerationContext const& ctx)
         for (auto const* tpl : candidates)
         {
             if (tpl->GetBaseRequiredLevel() > ctx.level) continue;
-            if (!InSeason(tpl->GetId())) continue;
+            if (!InSeason(tpl->GetId()) || !HolidayItemFitsSlot(tpl->GetId(), slot)) continue;
             if (!GearQualityAllowed(tpl, ctx)) continue;
             if (raid)
             {
