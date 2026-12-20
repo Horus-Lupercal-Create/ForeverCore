@@ -221,12 +221,19 @@ namespace Playerbot::BgAvPlan
     // ours, 40 % of the team in the first ten minutes ("strife") and 20 % afterwards; mod-playerbots sends roles under 6 (Alliance) / 5
     // (Horde) of 10. Returns how many of `free_bots` go.
     constexpr float kSnowfallX = -202.5f, kSnowfallY = -113.0f;
+    // Classic AV guides (Icy Veins): Snowfall is far from the race; "let them keep Snowfall Graveyard, it lets you win sooner". Off;
+    // the old ike3 shares (40 % then 20 %) are kept for reference.
     inline int SnowfallDetail(int free_bots, uint32_t in_progress_ms)
     {
-        if (free_bots < 3) return 0;
-        int const share = in_progress_ms < 10u * 60u * 1000u ? 40 : 20;
-        int const n = (free_bots * share) / 100;
-        return n < 1 ? 1 : n;
+        (void)free_bots; (void)in_progress_ms;
+        return 0;
+    }
+    // AV stalemate: no progress (a node taken, a structure razed) for kStallMs once the match is kStallAfterMs old. The captain and the
+    // mine bosses are only worth it then.
+    constexpr uint32_t kStallMs = 6u * 60u * 1000u, kStallAfterMs = 8u * 60u * 1000u;
+    constexpr bool Stalled(uint32_t in_progress_ms, uint32_t last_progress_ms)
+    {
+        return in_progress_ms >= kStallAfterMs && in_progress_ms >= last_progress_ms + kStallMs;
     }
 
     // ---- Rules from ike3 / mod-playerbots AV that the planner uses (Karrz1/wow-1.12 raid10-revamp BattleGroundTacticsAV.cpp, mod-playerbots

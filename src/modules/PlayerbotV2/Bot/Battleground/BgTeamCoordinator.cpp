@@ -928,7 +928,19 @@ void BgTeamCoordinator::PlanNodeRace(TeamPlanContext& ctx)
     }
     auto const wipes_it = captain_wipes_.find(commit_key);
     bool const captain_given_up = wipes_it != captain_wipes_.end() && BgAvPlan::CaptainGivenUp(int(wipes_it->second));
-    bool const captain_first = ctx.type_id == 1 && ctx.captain_alive && PosSet(ctx.captain_x, ctx.captain_y) && !captain_given_up;
+    // AV stall (Classic AV guides, Icy Veins: the captain and the mine bosses take long and a race is lost by seconds; go for them only
+    // in a stalemate). Progress = nodes we hold + structures razed; no progress for 6 minutes after the eighth minute is a stall.
+    bool av_stalled = false;
+    if (ctx.type_id == 1)
+    {
+        int progress = 0;
+        for (auto const& n : ctx.nodes)
+            if (n.owner_team == ctx.team) progress += n.is_destroyed ? 2 : 1;
+        auto& pr = av_progress_[commit_key];
+        if (pr.first != progress || pr.second == 0) { pr.first = progress; pr.second = std::max<uint32>(ctx.in_progress_ms, 1u); }
+        av_stalled = BgAvPlan::Stalled(ctx.in_progress_ms, pr.second);
+    }
+    bool const captain_first = ctx.type_id == 1 && av_stalled && ctx.captain_alive && PosSet(ctx.captain_x, ctx.captain_y) && !captain_given_up;
     // AV general push after the captain (BgAvPlan::GeneralDue): the match time the enemy captain was killed or left is kept per team;
     // kGeneralAfterCaptainMs later the team goes for the general whatever the towers, with the same reserve and gather as the captain.
     if (ctx.type_id == 1 && !ctx.nodes.empty() && (!ctx.captain_alive || captain_given_up))
@@ -1191,7 +1203,7 @@ void BgTeamCoordinator::PlanNodeRace(TeamPlanContext& ctx)
         }
 
     // AV mine bosses (ike3 mine-boss objective): a few bots kill the boss of every mine the team does not own. Not during the push.
-    if (!push_boss || push_held)
+    if ((!push_boss || push_held) && (ctx.type_id != 1 || av_stalled))
         for (auto const& kt : ctx.kill_targets)
             for (int q = 0; q < 3 && supporters_left() > 0; ++q)
             {
@@ -1204,7 +1216,8 @@ void BgTeamCoordinator::PlanNodeRace(TeamPlanContext& ctx)
     // ike3 / mod-playerbots: the captain comes first. Non-supporters (ike3 60-80 %) or 90 % of everyone (mod-playerbots) walk to the enemy
     // captain while it lives, gathering at the staging spot first; the towers follow once it is down. So the captain squad starts without
     // the lead / deficit trigger the general push needs (captain_first, decided with the supporter budget above).
-    if ((push_boss || captain_first) && ctx.captain_alive && PosSet(ctx.captain_x, ctx.captain_y) && !captain_given_up)
+    if ((push_boss || captain_first) && (ctx.type_id != 1 || av_stalled) && ctx.captain_alive && PosSet(ctx.captain_x, ctx.captain_y) &&
+        !captain_given_up)
     {
         // Captain: the squad gathers at the staging spot and goes in together once five of the team stand there (ike3: engage once 5
         // attackers are at the waiting spot). The decision latches until the captain is dead.

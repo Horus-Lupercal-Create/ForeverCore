@@ -240,8 +240,16 @@ TEST_CASE("Alterac Valley: the attack list goes node by node, graveyards include
 TEST_CASE("Alterac Valley: Snowfall gets 40 percent of the free bots early and 20 percent later", "[battleground][av]")
 {
     CHECK(SnowfallDetail(2, 0) == 0);
-    CHECK(SnowfallDetail(20, 60000) == 8);
-    CHECK(SnowfallDetail(20, 11u * 60u * 1000u) == 4);
+    CHECK(SnowfallDetail(20, 60000) == 0);   // Snowfall is left alone (race play)
+    CHECK(SnowfallDetail(20, 11u * 60u * 1000u) == 0);
+    CHECK(!Stalled(5u * 60000u, 0));                  // too early
+    CHECK(!Stalled(10u * 60000u, 5u * 60000u));       // progress 5 min ago
+    CHECK(Stalled(14u * 60000u, 7u * 60000u));        // 7 min without progress
+    CHECK(IsLastFort(1, 560.f, -80.f));               // Dun Baldar South
+    CHECK(IsLastFort(2, -1300.f, -270.f));            // West Frostwolf
+    CHECK(!IsLastFort(1, -572.f, -263.f));            // Iceblood Tower is not the Alliance's
+    CHECK(LastStandGarrison(40) == 10);
+    CHECK(AvEmergencyBudget(40, false) == 6);
     CHECK(SnowfallDetail(3, 11u * 60u * 1000u) == 1);
 }
 

@@ -222,7 +222,8 @@ private:
     // Per-(instance,team,node) match time at which the enemy's assault on a node was first seen: the contest age the defender picker
     // uses (BgTactics::CanArriveBeforeFlip). Erased as soon as the node is no longer contested.
     std::unordered_map<uint64, uint32> contest_since_;
-    std::unordered_map<uint64, uint32> ab_gather_go_;   // Arathi: team key -> attack target signature once the group went in
+    std::unordered_map<uint64, uint32> ab_gather_go_;   
+    std::unordered_map<uint64, std::pair<int, uint32>> av_progress_;   // AV: team key -> (progress count, match time it last changed)   // Arathi: team key -> attack target signature once the group went in
     // Per-(instance,team) WSG zone-rotation epoch last planned (PlanCtf): bots keep their zone within an epoch, and a new epoch reshuffles.
     std::unordered_map<uint64, uint32> zone_epoch_;
     // CTF standoff (both flags out): match time it began, per (instance, team). Logged when it ends, so a run shows how long
