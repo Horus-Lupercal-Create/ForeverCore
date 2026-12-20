@@ -2903,7 +2903,8 @@ static void NoFightTick(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& e
 //   kick_cc          interrupt an enemy player's cast on us or on a friend (Polymorph, Fear, a big nuke)
 //   slow_efc         (battleground) the class snare on the enemy flag carrier in reach
 //   drop_cc_victim   leave a victim held by a friendly crowd control (hitting it breaks the control) for the nearest enemy player
-//   kite             a ranged bot with an enemy player in melee on it: Frost Nova / Wing Clip it, then step back while it is slowed
+//   kite             a ranged bot with an enemy player in melee on it: slow or control it (PvpPeelSpell), then step back while it is
+//                    slowed or controlled
 //   retreat          (battleground) under 40% with 3+ enemy players close and fewer than 2 friends: escape spell, then back to the team
 // One line [pvp_reflex] per bot and kind every 5 s.
 namespace {
@@ -3003,6 +3004,40 @@ uint32 PvpSnareSpell(BotSnapshotView const& s, int which)
         case CLASS_PALADIN: return which == 0 ? 853u : 0u;                         // Hammer of Justice
         case CLASS_ROGUE:   return which == 0 ? 1776u : 0u;                        // Gouge
         default:            return 0u;
+    }
+}
+
+// A ranged bot's answer to an enemy melee player on it, ready right now (0 = none): the slow or the control a player uses to
+// break free before stepping back. `self_cast` = an area spell centred on the bot (no target). Rank 1 ids, the cast resolves the rank.
+// Playtest 2026-12-20: casters stood toe to toe with warriors and rogues; only mages and hunters had a tool (Frost Nova, Wing Clip).
+uint32 PvpPeelSpell(BotSnapshotView const& s, float dist2, bool& self_cast)
+{
+    self_cast = false;
+    auto ok = [&](uint32 id) { return s.knows_spell(id) && s.is_ready(id); };
+    switch (s.cls())
+    {
+        case CLASS_MAGE:
+            if (ok(kPvpFrostNova)) { self_cast = true; return kPvpFrostNova; }
+            if (dist2 <= 9.0f * 9.0f && ok(120)) return 120;                    // Cone of Cold
+            return 0;
+        case CLASS_HUNTER:
+            if (dist2 <= 5.0f * 5.0f && ok(kPvpWingClip)) return kPvpWingClip;
+            if (ok(19503)) return 19503;                                         // Scatter Shot (talent), no dead zone
+            return 0;
+        case CLASS_WARLOCK:
+            if (ok(6789)) return 6789;                                           // Death Coil, instant horror
+            if (dist2 <= 10.0f * 10.0f && ok(5484)) { self_cast = true; return 5484; }   // Howl of Terror
+            if (ok(5782)) return 5782;                                           // Fear
+            return 0;
+        case CLASS_PRIEST:
+            if (dist2 <= 8.0f * 8.0f && ok(8122)) { self_cast = true; return 8122; }      // Psychic Scream
+            return 0;
+        case CLASS_DRUID:
+            return ok(339) ? 339u : 0u;                                          // Entangling Roots
+        case CLASS_SHAMAN:
+            return ok(8056) ? 8056u : 0u;                                        // Frost Shock
+        default:
+            return 0;
     }
 }
 
@@ -3148,19 +3183,18 @@ bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bo
         float best = 7.0f * 7.0f;
         for (auto const& e : s.nearby_enemies())
         {
-            if (!in_play(e) || e.victim != s.guid() || e.is_cc_locked || e.is_casting) continue;
+            if (!in_play(e) || e.victim != s.guid() || (e.is_casting && !e.is_cc_locked)) continue;
             float const d2 = PvpDist2(s, e);
             if (d2 <= best) { best = d2; m = &e; }
         }
         if (m)
         {
-            if (!m->snared)
+            if (!m->snared && !m->is_cc_locked)
             {
-                // Slow it first: a step back from a free melee only buys it a free swing at our back.
-                uint32 slow = 0;
-                if (s.cls() == CLASS_MAGE && s.knows_spell(kPvpFrostNova) && s.is_ready(kPvpFrostNova)) slow = kPvpFrostNova;
-                else if (s.cls() == CLASS_HUNTER && s.knows_spell(kPvpWingClip) && s.is_ready(kPvpWingClip) && best <= 5.0f * 5.0f) slow = kPvpWingClip;
-                if (slow && emit.cast(slow, slow == kPvpFrostNova ? ObjectGuid::Empty : m->guid))
+                // Slow or control it first: a step back from a free melee only buys it a free swing at our back.
+                bool self_cast = false;
+                uint32 const slow = PvpPeelSpell(s, best, self_cast);
+                if (slow && emit.cast(slow, self_cast ? ObjectGuid::Empty : m->guid))
                 {
                     if (PvpLogDue(s, 4))
                         TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} kite: spell {} on {} at {:.1f} y", s.name(), slow, m->guid.GetCounter(),
@@ -3182,8 +3216,8 @@ bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bo
                 if (emit.move_to(sx, sy, z, /*run*/ true, /*direct*/ false, /*drop*/ false, /*follow_drop*/ false, /*max_walk*/ 2.0f * step + 6.0f))
                 {
                     if (PvpLogDue(s, 5))
-                        TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} kite: steps back from {} ({:.1f} y, slowed)", s.name(), m->guid.GetCounter(),
-                                    std::sqrt(best));
+                        TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} kite: steps back from {} ({:.1f} y, {})", s.name(), m->guid.GetCounter(),
+                                    std::sqrt(best), m->is_cc_locked ? "controlled" : "slowed");
                     ai.set_last_rule_fired("combat:pvp_kite_step");
                     return true;
                 }
