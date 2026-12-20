@@ -5875,6 +5875,7 @@ std::shared_ptr<BotSnapshot const> BotSnapshotBuilder::Build(Player* p, BotAI* b
                 // A no-XP creature that is hitting somebody is no prop, as with the PACIFIED template flag below: the Rookery Whelps
                 // a UBRS egg hatches give no XP and hit for ~500, and every bot rule passed them over (rookery r6, 13 Dec: the tank
                 // stood 25 s beside three whelps beating the player, "no mob of the group's fight in its scan", no_xp 1).
+                u.npc_flags = uint32(c->GetNpcFlags());   // service NPCs (flight master, vendor...) are not grind targets
                 u.no_xp_kill = !c->CanGiveExperience() && !c->GetVictim();
                 // Robust, data-independent dummy catch: identify training /
                 // practice / test dummies by NAME and force no_xp_kill. Their
@@ -7639,6 +7640,7 @@ std::shared_ptr<BotSnapshot const> BotSnapshotBuilder::Build(Player* p, BotAI* b
                 u.z      = c->GetPositionZ();
                 u.o      = c->GetOrientation();
                 if (Unit const* v = c->GetVictim()) u.victim = v->GetGUID();
+                u.npc_flags = uint32(c->GetNpcFlags());
                 u.creature_type = uint8(c->GetCreatureType());
                 u.has_pockets = c->CanGeneratePickPocketLoot() && c->GetCreatureDifficulty()
                     && c->GetCreatureDifficulty()->PickPocketLootID != 0;

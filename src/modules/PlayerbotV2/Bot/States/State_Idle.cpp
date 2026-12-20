@@ -108,6 +108,17 @@ namespace Playerbot::States {
 
 // True when a recipe can be cast where the bot stands: it needs no spell focus, or a game object of that focus (cooking fire, forge,
 // anvil) is within its radius among the bot's nearby objects.
+// A creature that serves players (flight master, vendor, trainer, innkeeper, banker...). The scan only fills npc_flags for
+// creatures, so players read 0. Plain gossip and quest-giver bits are left out: many ordinary hostile mobs carry them.
+static bool IsServiceNpc(NearbyUnit const& u)
+{
+    constexpr uint32 kService = uint32(UNIT_NPC_FLAG_TRAINER) | uint32(UNIT_NPC_FLAG_VENDOR_MASK) | uint32(UNIT_NPC_FLAG_REPAIR)
+        | uint32(UNIT_NPC_FLAG_FLIGHTMASTER) | uint32(UNIT_NPC_FLAG_SPIRIT_HEALER) | uint32(UNIT_NPC_FLAG_INNKEEPER)
+        | uint32(UNIT_NPC_FLAG_BANKER) | uint32(UNIT_NPC_FLAG_PETITIONER) | uint32(UNIT_NPC_FLAG_TABARDDESIGNER)
+        | uint32(UNIT_NPC_FLAG_BATTLEMASTER) | uint32(UNIT_NPC_FLAG_AUCTIONEER) | uint32(UNIT_NPC_FLAG_STABLEMASTER);
+    return (u.npc_flags & kService) != 0;
+}
+
 static bool RecipeFocusNear(BotSnapshotView const& s, uint32 spell_id)
 {
     SpellInfo const* si = sSpellMgr->GetSpellInfo(spell_id, DIFFICULTY_NONE);
@@ -19801,6 +19812,9 @@ bool AutoactDispatch(BotSnapshotView const& s, BotAI& ai,
                 // live: L22 + L34 bots stuck on Razor Hill dummies for hours).
                 if (u.no_xp_kill || u.is_pacified || u.untargetable) continue;   // dummies/props/stalkers: immortal, can't fight back, or untargetable
                 if (u.damage_immune) continue;   // a warded mob takes no damage of any school (start_attack refuses it too)
+                // Flight masters, vendors, trainers, innkeepers... of the other faction are not game: a passing grinder killed
+                // Georgia, the Horde bat handler at Light's Hope. A player leaves them alone; the bot still fights one that attacks.
+                if (IsServiceNpc(u) && !::Playerbot::Guide::IsQuestTargetMob(s.raw(), u.entry)) continue;
                 if (u.level > maxLevel) continue;   // no lower bound: level scaling gives XP on lower-base mobs
                 if (u.hp_pct() < kMinHpPctToTag) continue;
                 if (u.victim != ObjectGuid::Empty) continue;
