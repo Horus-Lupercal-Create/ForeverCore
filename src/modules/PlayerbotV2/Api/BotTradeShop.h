@@ -54,6 +54,10 @@ void StoreList(Player const* bot, Player const* buyer, std::vector<Offer> list);
 bool GetList(Player const* bot, Player const* buyer, std::vector<Offer>& out);
 bool PlaceOrder(Player const* bot, Player const* buyer, size_t index, Offer& out);
 
+// A price the bot agreed by whisper for a player's goods (Bot/ChannelDeals): in its next trade window with `seller` (within ten
+// minutes) his stack of `entry`, up to `count`, is bought for `total` copper in all, whatever its usual value.
+void StoreWanted(Player const* bot, Player const* seller, uint32 entry, uint32 count, uint64 total);
+
 // A finished craft order that cannot go by mail (a conjured item, or the mail failed): when `requester` opens a trade with the bot
 // within ten minutes, the bot puts the item (`entry`, from its bags) in the window and accepts once he has. One per bot.
 void StoreDelivery(Player const* bot, ObjectGuid requester, uint32 entry);

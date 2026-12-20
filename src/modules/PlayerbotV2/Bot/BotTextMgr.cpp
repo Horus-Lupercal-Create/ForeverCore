@@ -11,6 +11,7 @@
 #include "BotRegistry.h"
 #include "BotSnapshotView.h"
 #include "BotBridge.h"
+#include "ChannelDeals.h"
 #include "Raid/RaidVoice.h"
 #include "../Fleet/BotPool.h"
 #include "../Services.h"
@@ -1081,6 +1082,12 @@ struct Suggestion
     char const*      key = nullptr;
     uint8            channel = kChannelGeneral;
     TextPlaceholders ph;
+    // suggest_sell / suggest_trade: the item, how many and the price (sell: the whole stack; trade, a WTB: for one), so the post
+    // says what the bot really has or wants and a whisper about it gets that deal (ChannelDeals).
+    uint32           entry = 0;
+    uint32           count = 0;
+    uint64           price = 0;
+    std::string      link;
 };
 
 bool SuggestInstance(BotSnapshotView const& s, Suggestion& out)
@@ -1125,9 +1132,16 @@ bool SuggestMaterials(BotSnapshotView const& s, Suggestion& out)
                 pool.push_back(proto);
     if (pool.empty())
         return false;
+    ItemTemplate const* pick = pool[urand(0, uint32(pool.size() - 1))];
     out.key = "suggest_trade";
     out.channel = kChannelTrade;
-    out.ph.emplace_back("%category", ItemLink(pool[urand(0, uint32(pool.size() - 1))], s.level()));
+    out.link = ItemLink(pick, s.level());
+    out.ph.emplace_back("%category", out.link);
+    out.entry = pick->GetId();
+    out.count = 1;
+    // what the bot pays for one: nine tenths of what a vendor would charge (or four times what a vendor pays)
+    uint64 const unit = pick->GetBuyPrice() ? pick->GetBuyPrice() : uint64(pick->GetSellPrice()) * 4;
+    out.price = std::max<uint64>(1, unit * 9 / 10);
     return true;
 }
 
@@ -1162,6 +1176,11 @@ bool SuggestSell(BotSnapshotView const& s, Suggestion& out)
         (max_stack > 1 && it.count == max_stack ? stacks : singles).emplace_back(proto, it.count);
     }
     auto& pool = stacks.empty() ? singles : stacks;
+    // a stack it sold to another bot in the channel is gone from its offers for a while (the post would contradict the "sold")
+    pool.erase(std::remove_if(pool.begin(), pool.end(), [&s](auto const& p)
+    {
+        return V2::ChannelDeals::RecentlySold(s.bot_id(), p.first->GetId());
+    }), pool.end());
     if (pool.empty())
         return false;
     auto const& [proto, count] = pool[urand(0, uint32(pool.size() - 1))];
@@ -1175,6 +1194,10 @@ bool SuggestSell(BotSnapshotView const& s, Suggestion& out)
     out.ph.emplace_back("%item_link", link);
     out.ph.emplace_back("%item_count", std::to_string(count));
     out.ph.emplace_back("%cost_gold", FormatMoney(unit * count));
+    out.entry = proto->GetId();
+    out.count = count;
+    out.price = unit * count;
+    out.link = link;
     return true;
 }
 
@@ -1201,7 +1224,8 @@ bool SuggestBarrens(BotSnapshotView const& s, Suggestion& out)
 struct SuggestKind { bool (*make)(BotSnapshotView const&, Suggestion&); uint32 weight; };
 constexpr SuggestKind kSuggestKinds[] = {
     { &SuggestInstance, 5000 }, { &SuggestQuest, 10000 }, { &SuggestMaterials, 5000 },
-    { &SuggestFaction, 5000 },  { &SuggestSell, 300 },    { &SuggestSomething, 30000 },
+    // sell was 300 (ike3): a WTS of a real stack is what a live Trade channel is full of, and a player can buy it (ChannelDeals)
+    { &SuggestFaction, 5000 },  { &SuggestSell, 3000 },   { &SuggestSomething, 30000 },
     // about three lines in four of Barrens General (the other kinds weigh 55300 together): Barrens chat is the point of the zone
     { &SuggestBarrens, 160000 },
 };
@@ -1307,6 +1331,20 @@ void Suggest(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& em, uint32 n
         SpeechShard& sh = ShardOf(s.bot_id());
         std::lock_guard lk(sh.mtx);
         sh.suggest_ms[s.bot_id()] = now_ms;
+    }
+
+    // WTS / WTB: a fixed line that says exactly what the bot sells (a stack of its bags, the price) or wants, never handed to the
+    // program (the small model wrote "Vend de [Feuillerêve] pour 15k" for a bot that wanted to buy it, PC 2026-12-20), and kept as
+    // the bot's listing so a whisper about it gets that deal and another bot may answer it.
+    if ((std::string_view(sug.key) == "suggest_sell" || std::string_view(sug.key) == "suggest_trade") && sug.entry && !sug.link.empty())
+    {
+        bool const selling = std::string_view(sug.key) == "suggest_sell";
+        std::string line = selling ? V2::ChannelDeals::SellLine(sug.link, sug.count, sug.price, urand(0, 0xFFFF))
+                                   : V2::ChannelDeals::BuyLine(sug.link, sug.price, urand(0, 0xFFFF));
+        V2::ChannelDeals::NoteListing(s.bot_id(), selling, sug.entry, sug.count, sug.price, sug.channel);
+        BotBridge::NotePosted(s.bot_id(), sug.channel, line, 0, false);
+        em.emit(ChatIntent{ ChannelChatIntent{ sug.channel, std::move(line) } });
+        return;
     }
 
     sug.ph.emplace_back("%my_role", RoleName(s));

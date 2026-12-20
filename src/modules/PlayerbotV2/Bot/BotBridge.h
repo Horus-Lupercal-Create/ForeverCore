@@ -96,6 +96,11 @@ public:
     // the program wrote. `set_piece`: an old-realm joke (Chuck Norris, Mankrik's wife) the answer plays along with. No-op with Talk off.
     static void NotePosted(BotId bot, uint8 channel_id, std::string text, uint32 answer_pct, bool set_piece);
 
+    // World thread (ChannelChat). A real player asked something in General (1) or Trade (2): with Talk on, the program writes `bot`'s
+    // answer there. `fact`: the true answer when the server knows it (ChannelDeals::WhereIs), said in the bot's words; empty: the
+    // bot says it doesn't know rather than make something up. False: Talk off, the caller answers by itself.
+    static bool AnswerChannelQuestion(Player* bot, Player* sender, uint8 channel_id, std::string const& question, std::string const& fact);
+
     // World thread, from Module::OnWorldUpdate: writes queued events, reads new reply lines, status every 10 s.
     static void Update(uint32 now_ms);
 
