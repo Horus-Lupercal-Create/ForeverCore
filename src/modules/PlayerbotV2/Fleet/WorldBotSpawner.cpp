@@ -2821,7 +2821,16 @@ void WorldBotSpawner::DriveGateDuels(uint32 now_ms, std::vector<Anchor> const& a
                     continue;
                 }
             }
+            // A duel spot inside a gate pillar or behind the wall (playtest 2026-12-20: Trollinette stood in a pillar of the Stormwind
+            // gate and her duel request failed on line of sight again and again): the two duelists must see each other at chest
+            // height, gameobjects (the gate's doors) included.
+            auto const clear = [&](Player* p, float x1, float y1, float z1, float x2, float y2, float z2)
+            {
+                return p->GetMap()->isInLineOfSight(p->GetPhaseShift(), x1, y1, z1 + 1.5f, x2, y2, z2 + 1.5f, LINEOFSIGHT_ALL_CHECKS,
+                                                    VMAP::ModelIgnoreFlags::Nothing);
+            };
             if (!ground(pa, lay.a.x, lay.a.y, az) || !ground(pb, lay.b.x, lay.b.y, bz)
+                || !clear(pa, lay.a.x, lay.a.y, az, lay.b.x, lay.b.y, bz)
                 || !ReachableChain(pa, lay.a.x, lay.a.y, az, 3u, used) || !ReachableChain(pb, lay.b.x, lay.b.y, bz, 3u, used))
             {
                 rest(pr.challenger, kRestFailedMs); rest(pr.other, kRestFailedMs);
@@ -2840,6 +2849,7 @@ void WorldBotSpawner::DriveGateDuels(uint32 now_ms, std::vector<Anchor> const& a
                 Player* pw = find_bot(rest_c[w].id);
                 float wz = 0;
                 if (!pw || !ground(pw, lay.onlooker[w].x, lay.onlooker[w].y, wz)) continue;
+                if (!clear(pw, lay.onlooker[w].x, lay.onlooker[w].y, wz, lay.a.x, lay.a.y, az)) continue;   // an onlooker inside the wall
                 in_pair.insert(rest_c[w].id);
                 s.watch[w] = rest_c[w].id;
                 board.Set(rest_c[w].id, Assignment{ uint32(ci), Role::Onlooker, 0, lay.onlooker[w].x, lay.onlooker[w].y, wz });
