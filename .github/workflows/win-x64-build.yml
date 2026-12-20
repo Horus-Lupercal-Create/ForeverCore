@@ -34,6 +34,7 @@ jobs:
           Where-Object { $_.bits -eq '64' } |
           Where-Object { $_.light -eq $false } |
           Where-Object { $_.installer  -eq 'exe' } |
+          Where-Object { ([version]$_.basever).Major -eq 3 } |   # fork: the repack ships OpenSSL 3 DLLs (libcrypto-3-x64.dll)
           Sort-Object -Descending @{ Expression = { [version]$_.basever } } |
           Select-Object -First 1
         [System.String]::Format("cache-key=openssl-{0}-win-{1}-{2}", $openSSL.basever, $openSSL.arch, $openSSL.bits) >> $env:GITHUB_OUTPUT
@@ -84,7 +85,7 @@ jobs:
       continue-on-error: true   # fork: the runner image has no MySQL 8.0 libmysql.dll; the repack ships the DLLs
       run: |
         cd ${{ steps.strings.outputs.build-output-dir }}/bin/${{ env.CMAKE_BUILD_TYPE }}
-        copy "${{ env.MYSQL_ROOT_DIR }}/lib/libmysql.dll" libmysql.dll
+        if (Test-Path "${{ env.MYSQL_ROOT_DIR }}/lib/libmysql.dll") { copy "${{ env.MYSQL_ROOT_DIR }}/lib/libmysql.dll" libmysql.dll }
         # mysql may depend on a different version of openssl so copy its dlls first (override later with openssl's own if same version)
         Copy-Item -Path "${{ env.MYSQL_ROOT_DIR }}/bin/*" -Include libcrypto*,libssl* -Destination .
         Copy-Item -Path "${{ env.OPENSSL_ROOT_DIR }}/bin/*" -Include libcrypto*,libssl*,legacy* -Destination .
