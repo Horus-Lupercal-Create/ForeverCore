@@ -659,6 +659,12 @@ void BgTeamCoordinator::PlanNodeRace(TeamPlanContext& ctx)
     };
     // The brawlers come out of the garrisons first: a bot fighting in the valley is not standing on a tower.
     int garrison_budget = std::max(1, int(float(alive_free) * 0.6f * (1.0f - 0.6f * mid_share)));
+    // Alterac is a race, not Arathi: players leave a few defenders at the bunkers and towers on the enemy's road and push the rest
+    // (towers, captain, general). With 60% of the roster on garrisons the bots stood on their own towers all match (playtest
+    // 2026-12-20: "they play it like Warsong, Alterac is different"). One in five holds; enemies capping a node still draw the
+    // nearest bots (emergency budget below).
+    if (ctx.type_id == 1)
+        garrison_budget = std::min(garrison_budget, std::max(1, alive_free / 5));
     if (captain_first || general_due)
         garrison_budget = std::min(garrison_budget, std::max(0, alive_free - captain_reserve));
     const int emergency_budget = std::max(1, (alive_free * 3) / 4);
