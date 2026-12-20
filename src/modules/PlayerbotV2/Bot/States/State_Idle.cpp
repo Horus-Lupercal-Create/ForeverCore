@@ -15205,10 +15205,41 @@ bool BgDispatch(BotSnapshotView const& s, BotAI& ai,
                             float const lo = s.bg_gate_side_min() + 1.5f, hi = s.bg_gate_side_max() - 1.5f;
                             side = lo <= hi ? std::clamp(side, lo, hi) : 0.5f * (s.bg_gate_side_min() + s.bg_gate_side_max());
                         }
-                        float const spot_x = gx + ix * depth - iy * side;
-                        float const spot_y = gy + iy * depth + ix * side;
                         float self_x = 0.f, self_y = 0.f, self_z = 0.f;
                         s.position(self_x, self_y, self_z);
+                        // The spot must be in the open as seen from the middle of the room at the same depth: the free room the core
+                        // measured is at the gate line, and a cave narrows behind it (Alterac 2026-12-20: Harrington waited inside the
+                        // rock and the bushes beside the Alliance cave lantern). Models count (lanterns, rocks, bushes). The side
+                        // shrinks by half up to three times, then the bot takes the middle. Cached per bot and gate.
+                        {
+                            struct SpotMemo { float gx, gy, side_in, side_out; };
+                            thread_local std::unordered_map<uint64, SpotMemo> s_spot;
+                            if (s_spot.size() > 4096) s_spot.clear();
+                            SpotMemo& m = s_spot[s.guid().GetCounter()];
+                            if (m.gx != gx || m.gy != gy || m.side_in != side)
+                            {
+                                float out = side;
+                                if (Player* me = ObjectAccessor::FindConnectedPlayer(s.guid()))
+                                {
+                                    float const cx = gx + ix * depth, cy = gy + iy * depth;
+                                    float const cz = me->GetMapHeight(cx, cy, self_z + 4.0f);
+                                    for (int tries = 0; tries < 4 && std::fabs(out) > 0.5f; ++tries)
+                                    {
+                                        float const tx = cx - iy * out, ty = cy + ix * out;
+                                        float const tz = me->GetMapHeight(tx, ty, self_z + 4.0f);
+                                        bool const ground_ok = tz > INVALID_HEIGHT + 1.0f && cz > INVALID_HEIGHT + 1.0f && std::fabs(tz - cz) < 4.0f;
+                                        if (ground_ok && me->GetMap()->isInLineOfSight(me->GetPhaseShift(), cx, cy, cz + 1.5f, tx, ty, tz + 1.5f,
+                                                                                       LINEOFSIGHT_ALL_CHECKS, VMAP::ModelIgnoreFlags::Nothing))
+                                            break;
+                                        out = tries == 3 ? 0.0f : out * 0.5f;
+                                    }
+                                }
+                                m = { gx, gy, side, out };
+                            }
+                            side = m.side_out;
+                        }
+                        float const spot_x = gx + ix * depth - iy * side;
+                        float const spot_y = gy + iy * depth + ix * side;
                         gate_gx = gx; gate_gy = gy; gate_ix = ix; gate_iy = iy;
                         float const dxs = spot_x - self_x, dys = spot_y - self_y;
                         // Outside the gate line (a step or a late spawn carried it through): walk back at once, moving or not.
