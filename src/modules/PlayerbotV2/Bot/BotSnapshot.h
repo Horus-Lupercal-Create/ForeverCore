@@ -446,6 +446,8 @@ struct NearbyUnit
     // they flee earlier, save trinkets, don't waste long CDs on a duel.
     // Populated by the builder from `unit->GetTypeId() == TYPEID_PLAYER`.
     bool       is_player = false;
+    uint8      player_class = 0;   // a player's class (0 for a creature): the duel tactics read who they fight
+    int8       mana_pct = -1;      // a player's mana in % (-1 without a mana bar): Viper Sting, Mana Burn
     // A creature a player owns or controls (a pet, a guardian, a totem, a charmed mob). An enemy one in a raid is a raider's pet whose
     // master Victor Nefarius' Shadow Command turned (bwl_nefarian 1111b: the tanks reserved the warlocks' Succubus, Voidwalker and
     // Felhunter as "pack mobs not pulled yet" and held for them, 5-22 times a run). Main nearby-enemy scan only.
@@ -1972,7 +1974,13 @@ struct SocialEventsState
     uint8      duel_initiator_level    = 0;
     bool       duel_initiator_is_real  = false;
     bool       duel_in_progress        = false;   // the countdown is over and the fight is on
-    ObjectGuid duel_opponent;                     // the other duellist while duel_in_progress
+    ObjectGuid duel_opponent;                     // the other duellist while duel_in_progress (and during the countdown)
+    bool       duel_countdown          = false;   // the duel is accepted and the 3 s countdown runs (prep: stealth, shields, a trap)
+    uint8      duel_opponent_class     = 0;       // the other duellist's class (countdown and fight)
+    // A spot near the bot that the duel opponent cannot see (a pillar, a wall, a tree), reachable on foot, filled only for a duellist
+    // under 50% health: the healer classes break line of sight there to heal, as duellists do (State_InCombat PvpDuelPlay).
+    bool       pvp_cover               = false;
+    float      pvp_cover_x = 0.f, pvp_cover_y = 0.f, pvp_cover_z = 0.f;
     std::string trade_partner_name;
     bool       trade_partner_is_real   = false;
     ObjectGuid trade_partner_guid;                // who the open trade is with (the owner's gift trade: Playerbot.Behavior.AcceptOwnerTrade)

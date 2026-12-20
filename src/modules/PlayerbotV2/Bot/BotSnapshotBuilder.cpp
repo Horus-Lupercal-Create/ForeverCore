@@ -3404,10 +3404,50 @@ std::shared_ptr<BotSnapshot const> BotSnapshotBuilder::Build(Player* p, BotAI* b
             snap->social_events.trade_partner_guid    = trader->GetGUID();
             snap->social_events.trade_partner_in_my_group = p->GetGroup() && p->GetGroup() == trader->GetGroup();
         }
-    if (p->duel && p->duel->State == DUEL_STATE_IN_PROGRESS && p->duel->Opponent)
+    if (p->duel && p->duel->Opponent && (p->duel->State == DUEL_STATE_IN_PROGRESS || p->duel->State == DUEL_STATE_COUNTDOWN))
     {
-        snap->social_events.duel_in_progress = true;
-        snap->social_events.duel_opponent    = p->duel->Opponent->GetGUID();
+        Player const* opp = p->duel->Opponent;
+        snap->social_events.duel_in_progress    = p->duel->State == DUEL_STATE_IN_PROGRESS;
+        snap->social_events.duel_countdown      = p->duel->State == DUEL_STATE_COUNTDOWN;
+        snap->social_events.duel_opponent       = opp->GetGUID();
+        snap->social_events.duel_opponent_class = opp->GetClass();
+        // Cover from the opponent for a duellist under 50%: a spot 5-11 y away that the opponent cannot see, on ground the bot stands
+        // on (within 3 y of its height). Searched at most once a second per bot (12 directions x 2 distances = 24 rays at worst).
+        if (snap->social_events.duel_in_progress && p->IsAlive() && p->GetHealthPct() < 50.f && opp->IsInMap(p) && p->GetDistance(opp) < 45.f)
+        {
+            struct CoverEntry { uint32 at_ms; bool ok; float x, y, z; };
+            thread_local std::unordered_map<uint64, CoverEntry> s_cover;
+            if (s_cover.size() > 4096) s_cover.clear();
+            uint32 const now = GameTime::GetGameTimeMS();
+            CoverEntry& c = s_cover[p->GetGUID().GetCounter()];
+            if (c.at_ms == 0 || now - c.at_ms >= 1000u)
+            {
+                c = { now ? now : 1u, false, 0.f, 0.f, 0.f };
+                float const bx = p->GetPositionX(), by = p->GetPositionY(), bz = p->GetPositionZ();
+                float const away = std::atan2(by - opp->GetPositionY(), bx - opp->GetPositionX());
+                float best = 1e9f;
+                for (float r : { 6.f, 11.f })
+                    for (int i = 0; i < 12; ++i)
+                    {
+                        // Directions away from the opponent first: a spot behind the bot keeps the opponent's distance.
+                        float const a = away + float(M_PI) * (i % 2 ? 1.f : -1.f) * float((i + 1) / 2) / 6.f;
+                        float const x = bx + std::cos(a) * r, y = by + std::sin(a) * r;
+                        float const z = p->GetMapHeight(x, y, bz + 3.f);
+                        if (z <= INVALID_HEIGHT + 1.f || std::fabs(z - bz) > 3.f) continue;
+                        if (!p->IsWithinLOS(x, y, z + 1.5f)) continue;            // the way there is open
+                        if (opp->IsWithinLOS(x, y, z + 1.5f)) continue;           // the opponent still sees it
+                        float const score = r + float((i + 1) / 2) * 1.5f;
+                        if (score < best) { best = score; c.ok = true; c.x = x; c.y = y; c.z = z; }
+                    }
+            }
+            if (c.ok)
+            {
+                snap->social_events.pvp_cover   = true;
+                snap->social_events.pvp_cover_x = c.x;
+                snap->social_events.pvp_cover_y = c.y;
+                snap->social_events.pvp_cover_z = c.z;
+            }
+        }
     }
     snap->quest_log.completed_quest_count = static_cast<uint16>(p->GetRewardedQuestCount());
     // ---- LFG snapshot ----
@@ -5967,6 +6007,9 @@ std::shared_ptr<BotSnapshot const> BotSnapshotBuilder::Build(Player* p, BotAI* b
             {
                 u.is_player = true;
                 uint8  cls  = tp->GetClass();
+                u.player_class = cls;
+                if (tp->GetMaxPower(POWER_MANA) > 0)
+                    u.mana_pct = int8(std::min<int64>(100, int64(tp->GetPower(POWER_MANA)) * 100 / tp->GetMaxPower(POWER_MANA)));
                 uint16 spec = uint16(::Playerbot::Classic::EffectiveSpecId(tp));
                 if (IsHealerSpec(cls, spec))    u.role = Role::Healer;
                 else if (IsTankSpec(cls, spec)) u.role = Role::Tank;

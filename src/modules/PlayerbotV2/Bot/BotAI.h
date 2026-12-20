@@ -1368,6 +1368,10 @@ public:
     // all kick the same cast simultaneously.
     uint32 last_interrupt_ms() const { return last_interrupt_ms_; }
     void   note_interrupt(uint32 now_ms) { last_interrupt_ms_ = now_ms; }
+    // Duel: the bot holds its attacks until this time (its own breakable control on the opponent: Gouge, Blind, Polymorph, a trap);
+    // BotAI's duel rule does not re-arm the swing meanwhile (State_InCombat PvpDuelPlay).
+    uint32 duel_hold_until_ms() const { return duel_hold_until_ms_; }
+    void   set_duel_hold_until_ms(uint32 ms) { duel_hold_until_ms_ = ms; }
 
     // Last level at which the bot auto-equipped pending strict-ilvl upgrades.
     // The State_Idle auto-equip rule fires once per ding rather than every
@@ -4096,6 +4100,7 @@ private:
     // (including 0 -> N — map 0 is valid) drops any stale MotionMaster mover.
     bool           map_change_primed_     = false;
     uint32         last_interrupt_ms_     = 0;
+    uint32         duel_hold_until_ms_    = 0;
     // Whisper rate-gate. We collapse identical (target, text) whispers
     // within a 500ms window so that owner-issued commands which trigger
     // multiple replies (e.g. /follow → "now following" + manual-mode

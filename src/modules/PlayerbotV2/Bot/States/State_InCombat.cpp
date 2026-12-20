@@ -8,6 +8,8 @@
 #include "Diagnostics/DamageParity.h"
 #include "Bot/Formation.h"                      // StableJitter / MeleeArcSpot (SpreadOut)
 #include "Bot/BotSnapshotView.h"
+#include "Bot/DuelPlay.h"                       // DuelCountdownPrep
+#include "Bot/SpellFamily.h"
 #include "Bot/CompanionLeash.h"
 #include "Bot/GroupControl.h"
 #include "Bot/GroupFight.h"
@@ -1652,7 +1654,7 @@ bool IdleWatchdog(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit)
     if (instance && (s.is_in_raid() || ai.dungeon_active()))
         return false;
     if (char const* rule = ai.last_rule_fired())
-        for (char const* held : { "combat:threat", "combat:shield", "combat:pve_", "combat:marked_cc", "combat:tank_hold", "combat:bg_", "combat:raid_", "raid:", "combat:flee", "combat:disengage" })
+        for (char const* held : { "combat:threat", "combat:shield", "combat:pve_", "combat:marked_cc", "combat:tank_hold", "combat:bg_", "combat:raid_", "raid:", "combat:flee", "combat:disengage", "combat:pvp_duel" })
             if (std::strncmp(rule, held, std::strlen(held)) == 0)
                 return false;
     NearbyUnit const* vu = s.victim_info();
@@ -3055,6 +3057,548 @@ bool PvpEfcSlowDue(BotSnapshotView const& s)
     return true;
 }
 
+// ---- Duels and lone fights against a player (combat:pvp_duel_*) ----
+// What good duellists do, from the class duel guides (Wowhead Classic dueling guides per class, Icy Veins / conquestcapped PvP pages),
+// on top of the class rotation, in a duel or when the bot fights players with no friend near (the open world, a lone node defender):
+//   hold        never hit an opponent held by our own breakable control (Gouge, Blind, Polymorph, Sap, Freezing Trap, Scatter Shot,
+//               Psychic Scream, Intimidating Shout); use the time (heal, shield, step back / behind) and open again just before it ends
+//   immune      an opponent under Divine Shield / Ice Block (Blessing of Protection for a physical class) is not hit: heal up meanwhile
+//   escape      Blink out of a root or a stun with a melee on the mage; Vanish under 20% (the rogue reopens from stealth); Sprint to a
+//               kiter out of reach; Blessing of Freedom on a snared paladin against a kiter
+//   heal_window the hybrids (paladin, shaman, druid, priest) heal under 45%: control first (Hammer of Justice, Frost Shock, Roots,
+//               Psychic Scream), then heal while the opponent is held or far, behind a pillar out of a caster's sight when one is near
+//   control     rogue Kidney Shot at 4+ combo points (after Cheap Shot), Gouge or Blind on a heal; warrior Hamstring always, Piercing
+//               Howl, Intercept, Intimidating Shout on Evasion or a heal; mage Polymorph to reset; warlock Fear with the dots up;
+//               hunter Concussive Shot on the way in, Viper Sting on a mana user; druid Roots on a melee; shaman Frost Shock on a melee,
+//               Grounding Totem on a caster's cast, Tremor Totem against a warlock or a priest; paladin Hammer of Justice on a heal
+//   strip       priest Dispel Magic / shaman Purge on the opponent's shields and heals (Power Word: Shield, Ice Barrier, Mana Shield,
+//               Blessing of Freedom / Protection, Renew, Rejuvenation, Regrowth, Innervate, Arcane Power, Power Infusion)
+//   mana_burn   a priest burns a mage's, druid's or paladin's mana while it has some and is healthy
+//   totems      the opponent's Grounding, Tremor, Poison Cleansing, Earthbind, Healing Stream, Mana Tide and Windfury totems die first
+//   reveal      the opponent vanished or stealthed: Flare / Arcane Explosion / Frost Nova / Consecration where it was last seen
+constexpr uint32 kDuelPolymorph     = 118;
+constexpr uint32 kDuelGouge         = 1776;
+constexpr uint32 kDuelBlind         = 2094;
+constexpr uint32 kDuelSap           = 6770;
+constexpr uint32 kDuelFreezingTrapFx = 3355;
+constexpr uint32 kDuelScatter       = 19503;
+constexpr uint32 kDuelScream        = 8122;
+constexpr uint32 kDuelIntimShout    = 5246;
+constexpr uint32 kDuelFear          = 5782;
+constexpr uint32 kDuelHowl          = 5484;
+constexpr uint32 kDuelHibernate     = 2637;
+constexpr uint32 kDuelCheapShot     = 1833;
+constexpr uint32 kDuelKidney        = 408;
+constexpr uint32 kDuelKick          = 1766;
+constexpr uint32 kDuelVanish        = 1856;
+constexpr uint32 kDuelSprint        = 2983;
+constexpr uint32 kDuelEvasion       = 5277;
+constexpr uint32 kDuelHamstring     = 1715;
+constexpr uint32 kDuelPiercingHowl  = 12323;
+constexpr uint32 kDuelIntercept     = 20252;
+constexpr uint32 kDuelPummel        = 6552;
+constexpr uint32 kDuelBattleStance  = 2457;
+constexpr uint32 kDuelBerserkStance = 2458;
+constexpr uint32 kDuelDivineShield  = 642;
+constexpr uint32 kDuelDivineProt    = 498;
+constexpr uint32 kDuelBoP           = 1022;
+constexpr uint32 kDuelIceBlock      = 11958;
+constexpr uint32 kDuelBerserkerRage = 18499;
+constexpr uint32 kDuelFearWard      = 6346;
+constexpr uint32 kDuelHoJ           = 853;
+constexpr uint32 kDuelBoF           = 1044;
+constexpr uint32 kDuelFlashOfLight  = 19750;
+constexpr uint32 kDuelHolyLight     = 635;
+constexpr uint32 kDuelFrostShock    = 8056;
+constexpr uint32 kDuelGrounding     = 8177;
+constexpr uint32 kDuelTremor        = 8143;
+constexpr uint32 kDuelPurge         = 370;
+constexpr uint32 kDuelHealingWave   = 331;
+constexpr uint32 kDuelLesserHW      = 8004;
+constexpr uint32 kDuelShamanNS      = 16188;
+constexpr uint32 kDuelDruidNS       = 17116;
+constexpr uint32 kDuelHealingTouch  = 5185;
+constexpr uint32 kDuelRegrowth      = 8936;
+constexpr uint32 kDuelRoots         = 339;
+constexpr uint32 kDuelBearForm      = 5487;
+constexpr uint32 kDuelDireBear      = 9634;
+constexpr uint32 kDuelMoonkin       = 24858;
+constexpr uint32 kDuelFlashHeal     = 2061;
+constexpr uint32 kDuelLesserHeal    = 2050;
+constexpr uint32 kDuelPWS           = 17;
+constexpr uint32 kDuelWeakenedSoul  = 6788;
+constexpr uint32 kDuelDispelMagic   = 527;
+constexpr uint32 kDuelManaBurn      = 8129;
+constexpr uint32 kDuelCorruption    = 172;
+constexpr uint32 kDuelAgony         = 980;
+constexpr uint32 kDuelDeathCoil     = 6789;
+constexpr uint32 kDuelConcussive    = 5116;
+constexpr uint32 kDuelViperSting    = 3034;
+constexpr uint32 kDuelArcaneShot    = 3044;
+constexpr uint32 kDuelFlare         = 1543;
+constexpr uint32 kDuelArcaneExpl    = 1449;
+constexpr uint32 kDuelConsecration  = 26573;
+constexpr uint32 kDuelFireBlast     = 2136;
+constexpr uint32 kDuelEarthShock    = 8042;
+constexpr uint32 kDuelMoonfire      = 8921;
+constexpr uint32 kDuelSwPain        = 589;
+constexpr uint32 kDuelImmolate      = 348;
+
+bool IsMeleeClass(uint8 c) { return c == CLASS_WARRIOR || c == CLASS_ROGUE || c == CLASS_PALADIN; }
+bool IsCasterClass(uint8 c) { return c == CLASS_MAGE || c == CLASS_WARLOCK || c == CLASS_PRIEST || c == CLASS_DRUID || c == CLASS_SHAMAN; }
+bool IsHealerClass(uint8 c) { return c == CLASS_PALADIN || c == CLASS_SHAMAN || c == CLASS_DRUID || c == CLASS_PRIEST; }
+bool IsPhysicalClass(uint8 c) { return c == CLASS_WARRIOR || c == CLASS_ROGUE || c == CLASS_HUNTER; }
+
+// A heal being cast (the guides' first interrupt / stun / Gouge target).
+bool IsHealCast(uint32 spell)
+{
+    for (uint32 h : { kDuelFlashOfLight, kDuelHolyLight, kDuelHealingWave, kDuelLesserHW, 1064u /*Chain Heal*/, kDuelHealingTouch, kDuelRegrowth,
+                      kDuelFlashHeal, kDuelLesserHeal, 2054u /*Heal*/, 2060u /*Greater Heal*/, 596u /*Prayer of Healing*/, 740u /*Tranquility*/ })
+        if (SpellFamily::Same(spell, h)) return true;
+    return false;
+}
+
+struct DuelMemo { uint32 seen_ms = 0; float x = 0.f, y = 0.f, z = 0.f; uint32 fear_ms = 0; uint32 strip_ms = 0; uint32 tremor_ms = 0; };
+std::mutex g_duel_mu;
+std::unordered_map<uint64, DuelMemo> g_duel_memo;   // bot -> last sight of its opponent, last Fear, last strip
+
+DuelMemo DuelMemoGet(BotSnapshotView const& s)
+{
+    std::lock_guard<std::mutex> lock(g_duel_mu);
+    auto it = g_duel_memo.find(s.guid().GetCounter());
+    return it == g_duel_memo.end() ? DuelMemo{} : it->second;
+}
+template <class F> void DuelMemoEdit(BotSnapshotView const& s, F&& f)
+{
+    std::lock_guard<std::mutex> lock(g_duel_mu);
+    if (g_duel_memo.size() > 4096) g_duel_memo.clear();
+    f(g_duel_memo[s.guid().GetCounter()]);
+}
+
+bool DuelSay(BotAI& ai, BotSnapshotView const& s, uint32 kind, char const* rule, std::string const& what)
+{
+    if (PvpLogDue(s, 32 + kind))
+        TC_LOG_INFO("playerbot.v2", "[pvp_duel] {} {}: {}", s.name(), rule + 15 /* skip "combat:pvp_duel" */, what);
+    ai.set_last_rule_fired(rule);
+    return true;
+}
+
+// The opponent's control we put on it that a hit would break, and how long it still holds (0 = none).
+uint32 OurBreakableCcLeft(BotSnapshotView const& s, NearbyUnit const& foe, uint32& which)
+{
+    which = 0;
+    if (foe.guid != s.victim()) return 0;
+    uint32 best = 0;
+    for (uint32 cc : { kDuelPolymorph, kDuelGouge, kDuelBlind, kDuelSap, kDuelFreezingTrapFx, kDuelScatter, kDuelScream, kDuelIntimShout,
+                       kDuelFear, kDuelHowl, kDuelHibernate })
+        if (AuraEntry const* a = s.find_aura_any_caster(cc, foe.guid))
+            if (a->caster == s.guid() || (cc == kDuelFreezingTrapFx))
+            {
+                uint32 const left = uint32(std::max<int64>(0, a->remaining.count()));
+                if (left > best) { best = left; which = cc; }
+            }
+    return best;
+}
+
+bool FoeHas(BotSnapshotView const& s, NearbyUnit const& foe, uint32 spell)
+{
+    if (foe.guid == s.victim() || foe.guid == s.raw().combat.current_target)
+        return s.find_aura_any_caster(spell, foe.guid) != nullptr;
+    return foe.magic_buff_spell && SpellFamily::Same(foe.magic_buff_spell, spell);
+}
+
+// The self heal this hybrid can cast now (0 = none), the big one when the opponent is held long enough.
+uint32 DuelSelfHeal(BotSnapshotView const& s, bool long_window)
+{
+    auto ok = [&](uint32 id) { return s.knows_spell(id) && s.is_ready(id); };
+    switch (s.cls())
+    {
+        case CLASS_PALADIN:
+            if (long_window && ok(kDuelHolyLight)) return kDuelHolyLight;
+            return ok(kDuelFlashOfLight) ? kDuelFlashOfLight : (ok(kDuelHolyLight) ? kDuelHolyLight : 0u);
+        case CLASS_SHAMAN:
+            if (s.has_aura(kDuelShamanNS) && ok(kDuelHealingWave)) return kDuelHealingWave;
+            if (long_window && ok(kDuelHealingWave)) return kDuelHealingWave;
+            return ok(kDuelLesserHW) ? kDuelLesserHW : (ok(kDuelHealingWave) ? kDuelHealingWave : 0u);
+        case CLASS_DRUID:
+            if (s.has_aura(kDuelDruidNS) && ok(kDuelHealingTouch)) return kDuelHealingTouch;
+            if (ok(kDuelRegrowth) && !s.has_aura(kDuelRegrowth)) return kDuelRegrowth;
+            return ok(kDuelHealingTouch) ? kDuelHealingTouch : 0u;
+        case CLASS_PRIEST:
+            if (ok(kDuelFlashHeal)) return kDuelFlashHeal;
+            return ok(kDuelLesserHeal) ? kDuelLesserHeal : 0u;
+        default:
+            return 0u;
+    }
+}
+
+// A slow on the bot (the spell's mechanic; Hamstring, Frostbolt, Wing Clip, Crippling Poison).
+bool SelfSnared(BotSnapshotView const& s)
+{
+    for (AuraEntry const& a : s.raw().auras.own_auras)
+        if (a.is_harmful && (a.mechanic == MECHANIC_SNARE || a.mechanic == MECHANIC_ROOT))
+            return true;
+    return false;
+}
+
+// A druid in an animal form leaves it before a heal (a heal cast in Cat or Bear form fails).
+bool DruidLeaveForm(BotSnapshotView const& s, BotIntentEmitter& emit)
+{
+    if (s.cls() != CLASS_DRUID) return false;
+    for (uint32 f : { kPvpCatForm, kDuelBearForm, kDuelDireBear, kDuelMoonkin, 783u /*Travel Form*/ })
+        if (s.has_aura(f))
+            return emit.cancel_aura(f);
+    return false;
+}
+
+bool PvpDuelPlay(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bool duel, ObjectGuid duel_foe)
+{
+    auto ok = [&](uint32 id) { return s.knows_spell(id) && s.is_ready(id); };
+    uint32 const now = s.published_at_ms();
+    uint8 const cls = s.cls();
+    float bx, by, bz; s.position(bx, by, bz);
+
+    // The opponent: the duel's other side, else the enemy player the bot fights.
+    NearbyUnit const* foe = nullptr;
+    for (auto const& e : s.nearby_enemies())
+        if (e.is_player && e.hp > 0 && (duel ? e.guid == duel_foe : e.guid == s.victim())) { foe = &e; break; }
+    if (!foe && !duel)   // the bot is on a pet or nothing: the player hitting it
+        for (auto const& e : s.nearby_enemies())
+            if (e.is_player && e.hp > 0 && !e.untargetable && e.victim == s.guid()) { foe = &e; break; }
+
+    // ---- reveal: the opponent vanished (rogue Vanish, druid Prowl, Shadowmeld) ----
+    if (!foe)
+    {
+        if (!duel) return false;
+        DuelMemo const m = DuelMemoGet(s);
+        if (m.seen_ms == 0 || now - m.seen_ms > 6000u) return false;
+        float const d2 = (m.x - bx) * (m.x - bx) + (m.y - by) * (m.y - by);
+        if (cls == CLASS_HUNTER && ok(kDuelFlare) && d2 < 30.f * 30.f && emit.cast_at(kDuelFlare, m.x, m.y, m.z))
+            return DuelSay(ai, s, 1, "combat:pvp_duel_reveal", "Flare where the opponent vanished");
+        if (cls == CLASS_MAGE && d2 < 9.f * 9.f && (ok(kPvpFrostNova) || ok(kDuelArcaneExpl)))
+        {
+            uint32 const sp = ok(kPvpFrostNova) ? kPvpFrostNova : kDuelArcaneExpl;
+            if (emit.cast(sp)) return DuelSay(ai, s, 1, "combat:pvp_duel_reveal", "area spell where the opponent vanished");
+        }
+        if (cls == CLASS_PALADIN && d2 < 8.f * 8.f && ok(kDuelConsecration) && emit.cast(kDuelConsecration))
+            return DuelSay(ai, s, 1, "combat:pvp_duel_reveal", "Consecration where the opponent vanished");
+        return false;
+    }
+    DuelMemoEdit(s, [&](DuelMemo& m) { m.seen_ms = now; m.x = foe->x; m.y = foe->y; m.z = foe->z; });
+
+    uint8 const fc = foe->player_class;
+    float const d2 = PvpDist2(s, *foe);
+    float const dist = std::sqrt(d2);
+    bool const melee_me = IsMeleeSpec(cls, uint16(s.spec()));
+    // A druid or a shaman fights either way: a melee when it stands on the bot and is not casting.
+    bool const foe_melee = IsMeleeClass(fc) || ((fc == CLASS_DRUID || fc == CLASS_SHAMAN) && d2 < 6.f * 6.f && !foe->is_casting);
+    bool const foe_held = foe->is_cc_locked && foe->cc_ms_left > 800;
+    int const hp = s.hp_pct();
+
+    // ---- immune: Divine Shield / Ice Block (all), Blessing of Protection (physical) ----
+    bool const immune = FoeHas(s, *foe, kDuelDivineShield) || FoeHas(s, *foe, kDuelIceBlock) || FoeHas(s, *foe, kDuelDivineProt)
+                     || ((IsPhysicalClass(cls) || melee_me) && FoeHas(s, *foe, kDuelBoP));
+    if (immune && foe->guid == s.victim())
+    {
+        if (hp < 90)
+            if (uint32 const h = DuelSelfHeal(s, true))
+            {
+                if (DruidLeaveForm(s, emit)) return DuelSay(ai, s, 2, "combat:pvp_duel_immune", "leaves its form to heal while the opponent is immune");
+                if (emit.cast(h, s.guid())) return DuelSay(ai, s, 2, "combat:pvp_duel_immune", "heals while the opponent is immune");
+            }
+        if (cls == CLASS_PRIEST && !s.has_aura(kDuelPWS) && !s.has_aura(kDuelWeakenedSoul) && ok(kDuelPWS) && emit.cast(kDuelPWS, s.guid()))
+            return DuelSay(ai, s, 2, "combat:pvp_duel_immune", "shields itself while the opponent is immune");
+        // Nothing lands on it: the rotation would spend cooldowns and mana for nothing. Wait, facing it.
+        return DuelSay(ai, s, 2, "combat:pvp_duel_immune", "waits out the opponent's immunity");
+    }
+
+    // ---- hold: our own breakable control on the opponent ----
+    {
+        uint32 which = 0;
+        uint32 const left = OurBreakableCcLeft(s, *foe, which);
+        // A warlock keeps its dots on a feared target (fear-dot kiting): no hold for its Fear / Howl.
+        bool const fear_dot = cls == CLASS_WARLOCK && (which == kDuelFear || which == kDuelHowl);
+        // Open again just before it ends: a cast-time opener (Frostbolt, Pyroblast, Shadow Bolt) needs its cast time.
+        uint32 const lead = melee_me || cls == CLASS_HUNTER ? 400u : 2600u;
+        if (left > lead + 300 && !fear_dot)
+        {
+            if (melee_me || cls == CLASS_HUNTER)
+            {
+                ai.set_duel_hold_until_ms(now + left - lead);
+                if (s.victim() == foe->guid) emit.stop_attack();
+            }
+            // Heal or shield up while it is held.
+            if (hp < 85)
+                if (uint32 const h = DuelSelfHeal(s, left > 3000))
+                {
+                    if (DruidLeaveForm(s, emit)) return DuelSay(ai, s, 3, "combat:pvp_duel_hold", "leaves its form to heal during its control");
+                    if (emit.cast(h, s.guid())) return DuelSay(ai, s, 3, "combat:pvp_duel_hold", "heals during its control");
+                }
+            if (cls == CLASS_MAGE && ok(11426) && !s.has_aura(11426) && emit.cast(11426))
+                return DuelSay(ai, s, 3, "combat:pvp_duel_hold", "Ice Barrier during its control");
+            if (cls == CLASS_PRIEST && !s.has_aura(kDuelPWS) && !s.has_aura(kDuelWeakenedSoul) && ok(kDuelPWS) && emit.cast(kDuelPWS, s.guid()))
+                return DuelSay(ai, s, 3, "combat:pvp_duel_hold", "Power Word: Shield during its control");
+            // Placement: a rogue after Gouge goes behind it (Backstab, no frontal Gouge back); a caster backs off a melee to 25 y.
+            if (PvpStepDue(s, 1200))
+            {
+                float tx = 0.f, ty = 0.f; bool go = false;
+                if (cls == CLASS_ROGUE && which == kDuelGouge)
+                {
+                    tx = foe->x - std::cos(foe->o) * 2.0f; ty = foe->y - std::sin(foe->o) * 2.0f;
+                    go = (tx - bx) * (tx - bx) + (ty - by) * (ty - by) > 1.5f * 1.5f;
+                }
+                else if (!melee_me && foe_melee && dist < 22.f)
+                {
+                    float dx = bx - foe->x, dy = by - foe->y, len = std::sqrt(dx * dx + dy * dy);
+                    if (len < 0.5f) { dx = 1.f; dy = 0.f; len = 1.f; }
+                    tx = foe->x + dx / len * 25.f; ty = foe->y + dy / len * 25.f; go = true;
+                }
+                if (go && emit.move_to(tx, ty, bz, true, false, false, false, 2.0f * std::hypot(tx - bx, ty - by) + 6.f))
+                    return DuelSay(ai, s, 3, "combat:pvp_duel_hold", which == kDuelGouge ? "steps behind the gouged opponent" : "backs off while the opponent is held");
+            }
+            return DuelSay(ai, s, 3, "combat:pvp_duel_hold", "holds its blows, opponent held " + std::to_string(left) + " ms by " + std::to_string(which));
+        }
+    }
+
+    // ---- totems: the opponent's key totems die first ----
+    if (fc == CLASS_SHAMAN || duel)
+    {
+        static constexpr uint32 kKeyTotems[] = { 5925 /*Grounding*/, 5913 /*Tremor*/, 5923 /*Poison Cleansing*/, 2630 /*Earthbind*/,
+                                                 10467, 11100, 11101 /*Mana Tide*/, 3527, 3906, 3907, 3908, 3909 /*Healing Stream*/,
+                                                 6112, 7483, 7484, 15496, 15497 /*Windfury*/ };
+        NearbyUnit const* tot = nullptr;
+        int best_rank = 99;
+        for (auto const& u : s.nearby_enemies())
+        {
+            if (u.hp <= 0 || u.creature_type != CREATURE_TYPE_TOTEM || u.owner_guid != foe->guid) continue;
+            int rank = 99;
+            for (int i = 0; i < int(std::size(kKeyTotems)); ++i) if (kKeyTotems[i] == u.entry) { rank = i; break; }
+            if (rank == 99) continue;
+            if (rank == 0 && melee_me && cls != CLASS_PALADIN) continue;          // Grounding eats spells: a melee ignores it
+            if (rank == 2 && cls != CLASS_ROGUE && cls != CLASS_HUNTER) continue; // Poison Cleansing matters to poison users
+            if (rank < best_rank) { best_rank = rank; tot = &u; }
+        }
+        if (tot)
+        {
+            float const td2 = PvpDist2(s, *tot);
+            uint32 instant = 0;
+            switch (cls)
+            {
+                case CLASS_HUNTER:  instant = kDuelArcaneShot; break;
+                case CLASS_MAGE:    instant = kDuelFireBlast; break;
+                case CLASS_SHAMAN:  instant = kDuelEarthShock; break;
+                case CLASS_DRUID:   instant = kDuelMoonfire; break;
+                case CLASS_PRIEST:  instant = kDuelSwPain; break;
+                case CLASS_WARLOCK: instant = kDuelImmolate; break;
+                default: break;
+            }
+            if (instant && ok(instant) && tot->in_los && s.in_spell_range(instant, *tot) && emit.cast(instant, tot->guid))
+                return DuelSay(ai, s, 4, "combat:pvp_duel_totem", "kills totem " + std::to_string(tot->entry) + " with spell " + std::to_string(instant));
+            if (melee_me && td2 < 6.f * 6.f && s.victim() != tot->guid && emit.start_attack(tot->guid))
+                return DuelSay(ai, s, 4, "combat:pvp_duel_totem", "hits totem " + std::to_string(tot->entry));
+        }
+    }
+
+    // ---- escape ----
+    if (cls == CLASS_MAGE && (s.is_rooted() || s.is_stunned()) && foe_melee && d2 < 8.f * 8.f && ok(kPvpBlink) && emit.cast(kPvpBlink))
+        return DuelSay(ai, s, 5, "combat:pvp_duel_blink", "blinks out of a root / stun with a melee on it");
+    if (cls == CLASS_ROGUE && hp < 20 && foe->hp_pct() > 35 && ok(kDuelVanish) && emit.cast(kDuelVanish))
+        return DuelSay(ai, s, 5, "combat:pvp_duel_vanish", "vanishes at low health to reopen from stealth");
+    if (cls == CLASS_ROGUE && d2 > 12.f * 12.f && d2 < 40.f * 40.f && !s.is_rooted() && ok(kDuelSprint) && !foe_held && emit.cast(kDuelSprint))
+        return DuelSay(ai, s, 5, "combat:pvp_duel_sprint", "sprints to the kiting opponent");
+    if (cls == CLASS_PALADIN && (s.is_rooted() || SelfSnared(s)) && !foe_melee && d2 > 8.f * 8.f && ok(kDuelBoF)
+        && !s.has_aura(kDuelBoF) && emit.cast(kDuelBoF, s.guid()))
+        return DuelSay(ai, s, 5, "combat:pvp_duel_freedom", "Blessing of Freedom against a kiter");
+    if (cls == CLASS_ROGUE && foe_melee && hp < 65 && d2 < 6.f * 6.f && ok(kDuelEvasion) && !s.has_aura(kDuelEvasion) && emit.cast(kDuelEvasion))
+        return DuelSay(ai, s, 5, "combat:pvp_duel_evasion", "Evasion against a melee");
+
+    // ---- heal window (hybrids under 45%) ----
+    if (IsHealerClass(cls) && hp < 45 && foe->hp > 0)
+    {
+        // Control first, then heal while it is held.
+        if (!foe_held && d2 < 10.f * 10.f)
+        {
+            uint32 ctl = 0; bool self_c = false;
+            if (cls == CLASS_PALADIN && ok(kDuelHoJ) && !foe->stun_immune) ctl = kDuelHoJ;
+            else if (cls == CLASS_PRIEST && ok(kDuelScream) && d2 < 8.f * 8.f) { ctl = kDuelScream; self_c = true; }
+            else if (cls == CLASS_SHAMAN && foe_melee && !foe->snared && ok(kDuelFrostShock)) ctl = kDuelFrostShock;
+            else if (cls == CLASS_DRUID && foe_melee && !foe->snared && ok(kDuelRoots) && !s.has_aura(kPvpCatForm) && !s.has_aura(kDuelBearForm) && !s.has_aura(kDuelDireBear)) ctl = kDuelRoots;
+            if (ctl && emit.cast(ctl, self_c ? ObjectGuid::Empty : foe->guid))
+                return DuelSay(ai, s, 6, "combat:pvp_duel_heal_window", "controls the opponent before healing (spell " + std::to_string(ctl) + ")");
+        }
+        // Behind a pillar out of a caster's sight.
+        auto const& se = s.raw().social_events;
+        if (duel && se.pvp_cover && !foe_melee && foe->in_los && !s.is_rooted() && PvpStepDue(s, 1500))
+            if (emit.move_to(se.pvp_cover_x, se.pvp_cover_y, se.pvp_cover_z, true, false, false, false, 30.f))
+                return DuelSay(ai, s, 6, "combat:pvp_duel_cover", "breaks line of sight behind cover to heal");
+        bool const safe = foe_held || (foe->snared && d2 > 10.f * 10.f) || !foe->in_los || (!foe_melee && !foe->is_casting) || d2 > 25.f * 25.f;
+        if (safe || hp < 25)
+        {
+            if (cls == CLASS_SHAMAN && hp < 30 && ok(kDuelShamanNS) && emit.cast(kDuelShamanNS))
+                return DuelSay(ai, s, 6, "combat:pvp_duel_heal_window", "Nature's Swiftness for an instant heal");
+            if (cls == CLASS_DRUID && hp < 30 && ok(kDuelDruidNS) && emit.cast(kDuelDruidNS))
+                return DuelSay(ai, s, 6, "combat:pvp_duel_heal_window", "Nature's Swiftness for an instant heal");
+            if (uint32 const h = DuelSelfHeal(s, foe_held && foe->cc_ms_left > 2600))
+            {
+                if (DruidLeaveForm(s, emit)) return DuelSay(ai, s, 6, "combat:pvp_duel_heal_window", "leaves its form to heal");
+                if (emit.cast(h, s.guid()))
+                    return DuelSay(ai, s, 6, "combat:pvp_duel_heal_window", "heals itself (spell " + std::to_string(h) + ")");
+            }
+        }
+    }
+    if (cls == CLASS_PRIEST && hp < 85 && !s.has_aura(kDuelPWS) && !s.has_aura(kDuelWeakenedSoul) && ok(kDuelPWS) && emit.cast(kDuelPWS, s.guid()))
+        return DuelSay(ai, s, 6, "combat:pvp_duel_shield", "Power Word: Shield on itself");
+
+    if (foe_held || !foe->in_los)
+        return false;
+
+    // ---- strip the opponent's shields and heals (priest Dispel Magic, shaman Purge) ----
+    if ((cls == CLASS_PRIEST || cls == CLASS_SHAMAN) && foe->magic_buff_spell)
+    {
+        uint32 const strip = cls == CLASS_PRIEST ? kDuelDispelMagic : kDuelPurge;
+        bool worth = false;
+        for (uint32 b : { kDuelPWS, 11426u /*Ice Barrier*/, 1463u /*Mana Shield*/, kDuelBoF, kDuelBoP, 139u /*Renew*/, 774u /*Rejuvenation*/,
+                          kDuelRegrowth, 29166u /*Innervate*/, 12042u /*Arcane Power*/, 10060u /*Power Infusion*/, kDuelFearWard, 467u /*Thorns*/ })
+            if (SpellFamily::Same(foe->magic_buff_spell, b)) { worth = true; break; }
+        DuelMemo const m = DuelMemoGet(s);
+        if (worth && ok(strip) && s.in_spell_range(strip, *foe) && now - m.strip_ms > 2500u && emit.cast(strip, foe->guid))
+        {
+            DuelMemoEdit(s, [&](DuelMemo& mm) { mm.strip_ms = now; });
+            return DuelSay(ai, s, 7, "combat:pvp_duel_strip", "removes the opponent's buff " + std::to_string(foe->magic_buff_spell));
+        }
+    }
+
+    // ---- class control and pressure ----
+    switch (cls)
+    {
+        case CLASS_ROGUE:
+        {
+            int32 const cp = s.power(4), energy = s.power(3);
+            bool const kick_ready = ok(kDuelKick);
+            // Kidney Shot: at 4+ points, or right as our Cheap Shot ends (the stun chain), never on a stunned or stun-immune target.
+            AuraEntry const* cs = foe->guid == s.victim() ? s.find_aura_any_caster(kDuelCheapShot, foe->guid) : nullptr;
+            bool const chain = cs && cs->remaining.count() < 900 && cp >= 2;
+            if (!foe->stun_immune && (!foe->is_cc_locked || chain) && (cp >= 4 || chain || (cp >= 2 && foe->is_casting && IsHealCast(foe->casting_spell_id) && !kick_ready))
+                && energy >= 25 && ok(kDuelKidney) && s.in_spell_range(kDuelKidney, *foe) && emit.cast(kDuelKidney, foe->guid))
+                return DuelSay(ai, s, 8, "combat:pvp_duel_kidney", chain ? "Kidney Shot as Cheap Shot ends" : "Kidney Shot");
+            // Gouge a heal (or a cast) the Kick cannot reach.
+            if (foe->is_casting && !kick_ready && !foe->is_cc_locked && energy >= 45 && ok(kDuelGouge) && s.in_spell_range(kDuelGouge, *foe)
+                && emit.cast(kDuelGouge, foe->guid))
+                return DuelSay(ai, s, 8, "combat:pvp_duel_gouge", "Gouge on a cast");
+            // Blind: a healing opponent with Kick and Gouge down, or a reset when losing.
+            bool const blind_heal = foe->is_casting && IsHealCast(foe->casting_spell_id) && !kick_ready && !ok(kDuelGouge);
+            bool const blind_reset = hp < 35 && foe->hp_pct() > 50;
+            if ((blind_heal || blind_reset) && !foe->is_cc_locked && ok(kDuelBlind) && s.in_spell_range(kDuelBlind, *foe) && emit.cast(kDuelBlind, foe->guid))
+                return DuelSay(ai, s, 8, "combat:pvp_duel_blind", blind_heal ? "Blind on a heal" : "Blind to reset a losing fight");
+            break;
+        }
+        case CLASS_WARRIOR:
+        {
+            bool const battle_or_berserk = s.has_aura(kDuelBattleStance) || s.has_aura(kDuelBerserkStance);
+            int32 const rage = s.max_power(1) >= 1000 ? s.power(1) / 10 : s.power(1);   // rage is kept x10 by the core
+            if (battle_or_berserk && !foe->snared && !foe->is_cc_locked && d2 < 5.f * 5.f + foe->combat_reach * foe->combat_reach && rage >= 10
+                && ok(kDuelHamstring) && emit.cast(kDuelHamstring, foe->guid))
+                return DuelSay(ai, s, 9, "combat:pvp_duel_hamstring", "Hamstring");
+            if (!foe->snared && !foe->is_cc_locked && d2 < 10.f * 10.f && ok(kDuelPiercingHowl) && rage >= 10 && emit.cast(kDuelPiercingHowl))
+                return DuelSay(ai, s, 9, "combat:pvp_duel_piercing_howl", "Piercing Howl");
+            if (s.has_aura(kDuelBerserkStance) && d2 > 8.f * 8.f && d2 < 25.f * 25.f && !foe->is_cc_locked && rage >= 10 && ok(kDuelIntercept)
+                && emit.cast(kDuelIntercept, foe->guid))
+                return DuelSay(ai, s, 9, "combat:pvp_duel_intercept", "Intercept to close the gap");
+            bool const shout_evasion = FoeHas(s, *foe, kDuelEvasion);
+            bool const shout_heal = foe->is_casting && IsHealCast(foe->casting_spell_id) && !ok(kDuelPummel);
+            bool const shout_reset = hp < 30 && foe->hp_pct() > 40 && foe_melee;
+            if ((shout_evasion || shout_heal || shout_reset) && d2 < 10.f * 10.f && !foe->is_cc_locked && ok(kDuelIntimShout) && emit.cast(kDuelIntimShout, foe->guid))
+                return DuelSay(ai, s, 9, "combat:pvp_duel_shout", shout_evasion ? "Intimidating Shout on Evasion" : shout_heal ? "Intimidating Shout on a heal" : "Intimidating Shout to reset");
+            break;
+        }
+        case CLASS_MAGE:
+        {
+            // Polymorph to reset against a melee that is rooted or slowed at range, when the mage is hurt (then back off, heal-less
+            // reset: Ice Barrier, distance, a Frostbolt opener).
+            if (foe_melee && hp < 55 && d2 > 8.f * 8.f && d2 < 30.f * 30.f && !foe->is_cc_locked
+                && ok(kDuelPolymorph) && emit.cast(kDuelPolymorph, foe->guid))
+                return DuelSay(ai, s, 10, "combat:pvp_duel_polymorph", "Polymorph to reset");
+            break;
+        }
+        case CLASS_WARLOCK:
+        {
+            bool const fear_immune = FoeHas(s, *foe, kDuelBerserkerRage) || FoeHas(s, *foe, kDuelFearWard);
+            bool tremor = false;
+            for (auto const& u : s.nearby_enemies())
+                if (u.hp > 0 && u.entry == 5913 && (u.x - foe->x) * (u.x - foe->x) + (u.y - foe->y) * (u.y - foe->y) < 30.f * 30.f) tremor = true;
+            bool const dots_up = s.has_aura(kDuelCorruption, foe->guid) || s.has_aura(kDuelAgony, foe->guid);
+            DuelMemo const m = DuelMemoGet(s);
+            if (!fear_immune && !tremor && !foe->is_cc_locked && (dots_up || (foe_melee && d2 < 10.f * 10.f)) && now - m.fear_ms > 12000u
+                && ok(kDuelFear) && s.in_spell_range(kDuelFear, *foe) && emit.cast(kDuelFear, foe->guid))
+            {
+                DuelMemoEdit(s, [&](DuelMemo& mm) { mm.fear_ms = now; });
+                return DuelSay(ai, s, 11, "combat:pvp_duel_fear", "Fear with its dots ticking");
+            }
+            if (foe->is_casting && IsHealCast(foe->casting_spell_id) && ok(kDuelDeathCoil) && s.in_spell_range(kDuelDeathCoil, *foe)
+                && emit.cast(kDuelDeathCoil, foe->guid))
+                return DuelSay(ai, s, 11, "combat:pvp_duel_death_coil", "Death Coil on a heal");
+            break;
+        }
+        case CLASS_HUNTER:
+        {
+            if (foe_melee && !foe->snared && !foe->is_cc_locked && d2 > 10.f * 10.f && d2 < 35.f * 35.f && ok(kDuelConcussive)
+                && emit.cast(kDuelConcussive, foe->guid))
+                return DuelSay(ai, s, 12, "combat:pvp_duel_concussive", "Concussive Shot on the way in");
+            if (foe->mana_pct > 20 && d2 > 8.f * 8.f && foe->guid == s.victim() && !s.has_aura(kDuelViperSting, foe->guid) && ok(kDuelViperSting)
+                && emit.cast(kDuelViperSting, foe->guid))
+                return DuelSay(ai, s, 12, "combat:pvp_duel_viper", "Viper Sting on a mana user");
+            break;
+        }
+        case CLASS_PRIEST:
+        {
+            bool const burn_target = fc == CLASS_MAGE || fc == CLASS_DRUID || fc == CLASS_PALADIN;
+            if (burn_target && foe->mana_pct >= 25 && foe->hp_pct() > 40 && s.power_pct(0) > 35 && d2 > 8.f * 8.f && ok(kDuelManaBurn)
+                && s.in_spell_range(kDuelManaBurn, *foe) && emit.cast(kDuelManaBurn, foe->guid))
+                return DuelSay(ai, s, 13, "combat:pvp_duel_mana_burn", "Mana Burn");
+            break;
+        }
+        case CLASS_SHAMAN:
+        {
+            if (foe_melee && !foe->snared && d2 < 20.f * 20.f && ok(kDuelFrostShock) && emit.cast(kDuelFrostShock, foe->guid))
+                return DuelSay(ai, s, 14, "combat:pvp_duel_frost_shock", "Frost Shock on a melee");
+            if (IsCasterClass(fc) && foe->is_casting && foe->victim == s.guid() && foe->cast_remaining.count() > 500 && !ok(kDuelEarthShock)
+                && ok(kDuelGrounding) && emit.cast(kDuelGrounding))
+                return DuelSay(ai, s, 14, "combat:pvp_duel_grounding", "Grounding Totem on a cast");
+            DuelMemo const m = DuelMemoGet(s);
+            if ((fc == CLASS_WARLOCK || fc == CLASS_PRIEST) && d2 < 30.f * 30.f && ok(kDuelTremor) && now - m.tremor_ms > 30000u)
+            {
+                TotemUpkeep const* t = s.totem_from(kDuelTremor);
+                if (!t || t->created_by_spell == 0)
+                    if (emit.cast(kDuelTremor))
+                    {
+                        DuelMemoEdit(s, [&](DuelMemo& mm) { mm.tremor_ms = now; });
+                        return DuelSay(ai, s, 14, "combat:pvp_duel_tremor", "Tremor Totem against fear");
+                    }
+            }
+            break;
+        }
+        case CLASS_DRUID:
+        {
+            bool const animal = s.has_aura(kPvpCatForm) || s.has_aura(kDuelBearForm) || s.has_aura(kDuelDireBear);
+            if (!animal && foe_melee && !foe->snared && !foe->is_cc_locked && d2 > 8.f * 8.f && d2 < 30.f * 30.f && ok(kDuelRoots)
+                && emit.cast(kDuelRoots, foe->guid))
+                return DuelSay(ai, s, 15, "combat:pvp_duel_roots", "Entangling Roots on a melee coming in");
+            break;
+        }
+        case CLASS_PALADIN:
+        {
+            if (foe->is_casting && IsHealCast(foe->casting_spell_id) && !foe->stun_immune && ok(kDuelHoJ) && s.in_spell_range(kDuelHoJ, *foe)
+                && emit.cast(kDuelHoJ, foe->guid))
+                return DuelSay(ai, s, 16, "combat:pvp_duel_hoj", "Hammer of Justice on a heal");
+            break;
+        }
+        default:
+            break;
+    }
+    return false;
+}
+
+
 bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bool i_am_carrier)
 {
     if (!s.is_alive() || !PlayerFight(s))
@@ -3118,6 +3662,23 @@ bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bo
                 }
             }
         }
+    }
+
+    // (2a) A duel, or players fought with no friend near: the duellist's play (PvpDuelPlay).
+    {
+        bool lone = duel;
+        if (!lone && !i_am_carrier)
+        {
+            lone = true;
+            for (auto const& f : s.nearby_friends())
+                if (f.hp > 0 && f.guid != s.guid() && PvpDist2(s, f) < 30.0f * 30.0f) { lone = false; break; }
+            int players = 0;
+            for (auto const& e : s.nearby_enemies())
+                if (in_play(e) && PvpDist2(s, e) < 40.0f * 40.0f) ++players;
+            lone = lone && players >= 1 && players <= 2;
+        }
+        if (lone && PvpDuelPlay(ai, s, emit, duel, duel_foe))
+            return true;
     }
 
     // (2b) Slow the enemy flag carrier (guides: slow and control the carrier until the team arrives; a free carrier outruns everyone).
@@ -3300,6 +3861,45 @@ bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bo
 }
 
 } // namespace
+
+// The duel countdown (the three seconds after the accept): what a duellist does before the first blow. One action a tick.
+//   rogue Stealth; a druid in Cat Form Prowl; hunter Aspect of the Hawk, then a Freezing Trap at its feet against a melee (traps are laid
+//   out of combat only); mage Ice Barrier, an armour; priest Inner Fire, Power Word: Shield; warlock its armour; shaman Lightning Shield.
+void DuelCountdownPrep(BotSnapshotView const& s, BotIntentEmitter& emit)
+{
+    if (s.is_casting() || s.is_mounted())
+        return;
+    auto ok = [&](uint32 id) { return s.knows_spell(id) && s.is_ready(id); };
+    auto buff = [&](uint32 id) { return ok(id) && !s.has_aura(id) && emit.cast(id, s.guid()); };
+    uint8 const fc = s.raw().social_events.duel_opponent_class;
+    bool const foe_melee = fc == CLASS_WARRIOR || fc == CLASS_ROGUE || fc == CLASS_PALADIN || fc == CLASS_DRUID || fc == CLASS_SHAMAN;
+    bool done = false;
+    switch (s.cls())
+    {
+        case CLASS_ROGUE:   done = buff(1784); break;                                   // Stealth
+        case CLASS_DRUID:   done = s.has_aura(kPvpCatForm) && buff(5215); break;        // Prowl
+        case CLASS_HUNTER:
+            done = buff(13165);                                                         // Aspect of the Hawk
+            if (!done && foe_melee && ok(1499))                                         // Freezing Trap at its feet
+                done = emit.cast(1499);
+            break;
+        case CLASS_MAGE:
+            done = buff(11426);                                                         // Ice Barrier
+            if (!done && !s.has_aura(7302) && !s.has_aura(168) && !s.has_aura(6117)) done = buff(7302) || buff(168);   // Ice / Frost Armor
+            break;
+        case CLASS_PRIEST:
+            done = buff(588);                                                           // Inner Fire
+            if (!done && !s.has_aura(6788)) done = buff(17);                            // Power Word: Shield
+            break;
+        case CLASS_WARLOCK:
+            if (!s.has_aura(706) && !s.has_aura(687)) done = buff(706) || buff(687);    // Demon Armor / Demon Skin
+            break;
+        case CLASS_SHAMAN:  done = buff(324); break;                                    // Lightning Shield
+        default: break;
+    }
+    if (done && PvpLogDue(s, 31))
+        TC_LOG_INFO("playerbot.v2", "[pvp_duel] {} countdown: prepares (class {}, opponent class {})", s.name(), uint32(s.cls()), uint32(fc));
+}
 
 void DispatchInCombat(BotAI& ai,
                       BotSnapshotView snapshot,

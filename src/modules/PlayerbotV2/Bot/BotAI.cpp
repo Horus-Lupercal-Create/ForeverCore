@@ -25,6 +25,7 @@
 #include "../Services.h"   // Services::Config() behaviour switches
 #include "Util/ConfigReader.h"
 #include "BotTextMgr.h"  // ike3 speech lines (hello / level-up)
+#include "Bot/DuelPlay.h"   // DuelCountdownPrep
 #include <cstring>  // std::strcmp for cross-TU-safe watchdog exempt match
 #include <cmath>    // std::sqrt for death-blackspot deflection geometry
 
@@ -1208,8 +1209,19 @@ void BotAI::dispatch_layers(BotSnapshotView s, GroupSnapshotView g,
     }
     // The duel is on (the countdown ran out): attack the opponent, so an accepted duel is a fight and not a bot
     // standing still being hit. start_attack refuses an invalid target; the guard only avoids re-arming the swing.
-    if (s.duel_in_progress() && !s.duel_opponent().IsEmpty() && s.victim() != s.duel_opponent() && s.is_alive())
-        em.start_attack(s.duel_opponent());
+    // Not while the bot holds its blows on purpose (its own Gouge, Blind, Polymorph or trap on the opponent), nor while it hits one
+    // of the opponent's totems (Grounding, Tremor, Poison Cleansing: State_InCombat PvpDuelPlay).
+    if (s.duel_in_progress() && !s.duel_opponent().IsEmpty() && s.victim() != s.duel_opponent() && s.is_alive()
+        && int32(s.published_at_ms() - duel_hold_until_ms()) >= 0)
+    {
+        NearbyUnit const* v = s.victim_info();
+        bool const on_foe_totem = v && v->hp > 0 && v->creature_type == CREATURE_TYPE_TOTEM && v->owner_guid == s.duel_opponent();
+        if (!on_foe_totem)
+            em.start_attack(s.duel_opponent());
+    }
+    // Countdown: what a duellist does in the three seconds before the fight (stealth, a shield, a trap at its feet).
+    if (s.raw().social_events.duel_countdown && s.is_alive())
+        ::Playerbot::States::DuelCountdownPrep(s, em);
     // Trades opened on the bot are likewise declined automatically. Window
     // stays open server-side until either side cancels — without this the
     // bot would sit there with the dialog up indefinitely.
