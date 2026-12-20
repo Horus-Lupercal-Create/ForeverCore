@@ -2580,6 +2580,10 @@ public:
     ::Playerbot::V2::GoalProgress& goal_progress() { return goal_progress_; }   // idle:pursue_quest_goal, closing in on the goal (IdleWatch.h)   // idle:town_errand, a capital resident's next place (TownErrand.h)
     ::Playerbot::BgTactics::StallWatch& bg_stall() { return bg_stall_; }
     void   set_last_wander_diag_ms(uint32 ms) { last_wander_diag_ms_ = ms; }
+    // idle:hub_linger (State_Idle wander): a world bot with nothing to do at a camp or town of service NPCs strolls from one NPC to the
+    // next and stands a while instead of running a random 25 y every 5 s.
+    struct HubLinger { uint32 hold_until_ms = 0; uint32 since_ms = 0; uint32 last_seen_ms = 0; uint32 steps = 0; };
+    HubLinger&       hub_linger()       { return hub_linger_; }
 
     // Per-reagent retry cooldown. The reagent-buy rule emits
     // VendorBuyByEntryIntent against the nearest vendor; if the vendor
@@ -4757,6 +4761,7 @@ private:
     // Throttle for the `[wander_reason]` diagnostic — 1 line per bot
     // per 60s. Wander fires ~1000+/min fleet-wide.
     uint32 last_wander_diag_ms_ = 0;
+    HubLinger hub_linger_;
     ::Playerbot::BgTactics::StallWatch bg_stall_;   // battleground stand-still watchdog (State_Idle bg_stall)
     ::Playerbot::V2::WalkOrder walk_order_;
     ::Playerbot::V2::IdleWatch idle_watch_;   // world-wide standing-still detector (DispatchIdle)

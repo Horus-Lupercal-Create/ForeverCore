@@ -23051,6 +23051,56 @@ bool AutoactDispatch(BotSnapshotView const& s, BotAI& ai,
                 // No homebind row — let the next rule try.
                 return false;
             }
+            // idle:hub_linger: a world bot with nothing to do (no current objective) among service NPCs (a camp like Three Corners or
+            // Light's Hope, a town) does what a player does there: walks to one NPC, stands a while, walks to the next. The random 15-35 y
+            // run every 5 s below made bots look lost in the camp (Light's Hope 20 Dec: Velyssa 29 starts and stops a minute). At most
+            // kHubMaxMs in one hub, then the normal wander takes it out to find mobs; the clock starts again after 2 min away.
+            if (!s.has_owner_character() && !s.has_current_objective())
+            {
+                uint32 const hub_now = s.published_at_ms();
+                auto& hl = ai.hub_linger();
+                constexpr uint32 kHubMaxMs = 6u * 60u * 1000u;
+                std::vector<NearbyUnit const*> service;
+                for (auto const& nf : s.raw().combat.nearby_friends)
+                    if (!nf.is_player && !nf.player_owned && IsServiceNpc(nf))
+                        service.push_back(&nf);
+                if (service.size() >= 3)
+                {
+                    if (hl.last_seen_ms == 0 || hub_now - hl.last_seen_ms > 120000u)
+                    {
+                        hl.since_ms = hub_now;
+                        hl.steps = 0;
+                        hl.hold_until_ms = 0;
+                    }
+                    hl.last_seen_ms = hub_now;
+                    if (hub_now - hl.since_ms < kHubMaxMs)
+                    {
+                        if (hub_now < hl.hold_until_ms || s.is_moving())
+                        {
+                            ai.set_last_rule_fired("idle:hub_linger");
+                            return true;
+                        }
+                        uint64 const h = (uint64_t(s.bot_id()) * 0x9E3779B97F4A7C15ULL) ^ (uint64_t(++hl.steps) * 0xBF58476D1CE4E5B9ULL);
+                        NearbyUnit const& npc = *service[size_t(h % service.size())];
+                        // Stand 3-5 y in front of the NPC (on its facing side), as a player at a vendor does.
+                        float const off = 3.0f + float((h >> 20) % 3u);
+                        float const side = (float(int((h >> 24) % 61u)) - 30.f) * 0.0174533f;
+                        float const gx = npc.x + std::cos(npc.o + side) * off;
+                        float const gy = npc.y + std::sin(npc.o + side) * off;
+                        float const ddx = gx - bx, ddy = gy - by;
+                        float const dist = std::sqrt(ddx * ddx + ddy * ddy);
+                        // Walk time at ~2.5 y/s, then 25-80 s standing (LiveIdle sits / emotes there when it is on).
+                        uint32 const stand_ms = 25000u + uint32((h >> 32) % 55001u);
+                        hl.hold_until_ms = hub_now + uint32(dist / 2.5f * 1000.f) + stand_ms;
+                        if (dist > 2.0f)
+                            emit.move_to(gx, gy, npc.z, /*run*/ false);
+                        TC_LOG_DEBUG("playerbot.v2", "[hub_linger] {} to entry {} ({:.0f} y), stands {} s, {} service NPCs",
+                            s.name(), npc.entry, dist, stand_ms / 1000u, service.size());
+                        ai.set_last_rule_fired("idle:hub_linger");
+                        return true;
+                    }
+                }
+            }
             const float kWanderStep =
                 ai.personality().risk_tolerance == RiskTolerance::Cautious ? 15.0f :
                 ai.personality().risk_tolerance == RiskTolerance::Careful  ? 20.0f :
