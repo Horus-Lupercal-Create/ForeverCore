@@ -4597,6 +4597,33 @@ void DispatchInCombat(BotAI& ai,
             }
         }
 
+        // (0) Defender leash (Arathi Basin guides: "fight at your flag and make them come to you; don't chase someone pulling you
+        // away, a stealth capper may be behind him"). A bot ordered to defend a node that is more than 40 y from it, chasing a
+        // target that is itself away from the node, lets it go and walks back.
+        if (!i_am_carrier && snapshot.raw().bg.order.kind == BgState::BgOrder::DefendNode)
+        {
+            auto const& ord = snapshot.raw().bg.order;
+            float const odx = ord.x - bx, ody = ord.y - by;
+            if (odx * odx + ody * ody > 40.0f * 40.0f)
+            {
+                bool victim_at_node = false;
+                for (auto const& e : snapshot.raw().combat.nearby_enemies)
+                    if (e.guid == snapshot.victim())
+                    {
+                        float const vdx = e.x - ord.x, vdy = e.y - ord.y;
+                        victim_at_node = vdx * vdx + vdy * vdy <= 30.0f * 30.0f;
+                        break;
+                    }
+                if (!victim_at_node)
+                {
+                    emit.stop_attack();
+                    emit.move_to(ord.x, ord.y, ord.z, /*run=*/true);
+                    ai.set_last_rule_fired("combat:bg_defender_leash");
+                    return;
+                }
+            }
+        }
+
         // (1) Escort stickiness (N28): an FCEscort that drifted >40y from
         // its carrier mid-skirmish abandons the duel and returns — the
         // carrier dying alone loses the match, the road kill doesn't.
@@ -4953,6 +4980,30 @@ void DispatchInCombat(BotAI& ai,
                         { switch_to = efc; switch_rule = "combat:bg_focus_efc"; }
                         break;
                     }
+            // Stop the cap (Arathi Basin guides: instant damage on the player clicking the banner interrupts the capture; the
+            // defenders' first job). An enemy player casting within 10 y of a node banner of this battleground is the target,
+            // before anything else but the flag carrier.
+            if (switch_to.IsEmpty())
+            {
+                auto const& bg_nodes = ai.bg_advice_cache().cached.nodes;
+                float cap_dsq = BgTargetPick::kBgEngageRange * BgTargetPick::kBgEngageRange;
+                if (!bg_nodes.empty() && snapshot.current_bg_type_id() != 2 && snapshot.current_bg_type_id() != 108)   // not on the CTF maps
+                    for (auto const& e : snapshot.raw().combat.nearby_enemies)
+                    {
+                        if (!e.is_player || e.hp <= 0 || !e.is_casting || e.is_cc_locked) continue;
+                        bool at_banner = false;
+                        for (auto const& n : bg_nodes)
+                        {
+                            float const ndx = e.x - n.x, ndy = e.y - n.y;
+                            if (ndx * ndx + ndy * ndy <= 10.0f * 10.0f) { at_banner = true; break; }
+                        }
+                        if (!at_banner) continue;
+                        const float dx = e.x - bx, dy = e.y - by;
+                        const float dsq = dx * dx + dy * dy;
+                        if (dsq < cap_dsq)
+                        { cap_dsq = dsq; switch_to = e.guid; switch_rule = "combat:bg_stop_capper"; }
+                    }
+            }
             // Peel: enemy player beating on our carrier.
             if (switch_to.IsEmpty() && !our_fc.IsEmpty())
             {

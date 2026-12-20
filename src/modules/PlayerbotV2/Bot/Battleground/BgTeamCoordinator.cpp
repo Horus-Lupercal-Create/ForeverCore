@@ -490,6 +490,270 @@ void BgTeamCoordinator::PlanCtf(TeamPlanContext& ctx)
 }
 
 // ---------------------------------------------------------------------------
+// Arathi Basin, played the way organised PvP groups play it (Roland, 2026-12-20: "as realistic as very good PvP players, even a
+// PvP guild playing together"). Sources: warcraft.wiki.gg "Arathi Basin strategy", Icy Veins Classic AB guide.
+//  - Resources grow much faster with each node (1 0.8/s, 2 1.1/s, 3 1.7/s, 4 3.3/s, 5 30/s): three held nodes win against two.
+//  - Opening 3-cap: the node next to the start with two players, the Blacksmith (centre, two bridges, most fights) with the
+//    biggest group, the far node on our side (Alliance Lumber Mill, Horde Gold Mine) with the rest.
+//  - Never one defender alone: two on a quiet node, three at the Blacksmith, more when enemies come near. Defenders are the
+//    classes that hold a flag best (hunter, warlock, druid, rogue), and they stand at the flag instead of chasing.
+//  - A node of ours being assaulted can be won back at once within the minute: the nearest bots go if they arrive in time.
+//  - With three nodes and the lead the team holds them and sends ONE group at a time where the enemy is weakest. Below three,
+//    everything free goes as one group to the weakest enemy node; a defended node is attacked only once the group is together
+//    (gather short of it, "wait at a crossroad for a group before attacking a defended node"). A rogue or druid ninjas an
+//    undefended node elsewhere.
+//  - All five held: a few camp the enemy graveyard.
+// ---------------------------------------------------------------------------
+void BgTeamCoordinator::PlanArathi(TeamPlanContext& ctx)
+{
+    uint8 const enemy_team = ctx.team == 1 ? 2 : 1;
+    enum { ST = 0, LM = 1, BS = 2, GM = 3, FM = 4, NODES = 5 };
+    static float const kNode[NODES][2] = { { 1166.8f, 1200.1f }, { 856.1f, 1148.9f }, { 977.0f, 1046.5f }, { 1146.9f, 848.3f }, { 806.2f, 874.2f } };
+    BgNodeState const* node[NODES] = {};
+    for (auto const& n : ctx.nodes)
+        for (int i = 0; i < NODES; ++i)
+            if (Dist2(n.x, n.y, kNode[i][0], kNode[i][1]) < 40.f * 40.f) node[i] = &n;
+    for (int i = 0; i < NODES; ++i)
+        if (!node[i]) return;   // live map does not match (not the Classic / retail AB layout): leave the bots to the generic roles
+
+    auto enemy_near = [&](BgNodeState const& n) -> int { return ctx.team == 1 ? n.horde_players_near : n.alliance_players_near; };
+    auto free_count = [&]() { int c = 0; for (auto const& m : ctx.members) if (!m.assigned && m.alive && !m.is_carrier) ++c; return c; };
+    auto send = [&](int idx, uint8 kind, BgNodeState const& n, uint8 squad, float spread = 4.f)
+    {
+        Member& m = ctx.members[idx];
+        int const r = int(spread);
+        float const ox = r > 0 ? float(int((m.guid_low * 7u) % uint64(2 * r + 1)) - r) : 0.f;
+        float const oy = r > 0 ? float(int((m.guid_low * 11u) % uint64(2 * r + 1)) - r) : 0.f;
+        AssignOrder(m.guid_low, kind, n.x + ox, n.y + oy, n.z, ObjectGuid::Empty, squad, 0);
+        m.assigned = true;
+    };
+    // Defender pick: classes that hold a flag (hunter 3, rogue 4, warlock 9, druid 11) first, then the others, nearest within each.
+    auto pick_defender = [&](float x, float y) -> int
+    {
+        int best = -1; float best_cost = 1e30f;
+        for (int i = 0; i < int(ctx.members.size()); ++i)
+        {
+            Member const& m = ctx.members[i];
+            if (m.assigned || !m.alive || m.is_carrier) continue;
+            float cost = std::sqrt(Dist2(m.x, m.y, x, y));
+            bool const holder = m.cls == 3 || m.cls == 4 || m.cls == 9 || m.cls == 11;
+            if (!holder) cost += 150.f;
+            if (m.healer) cost += 400.f;   // healers go with the attack group, unless nobody else is left
+            auto prev = orders_.find(m.guid_low);
+            if (prev != orders_.end() && prev->second.kind == BgOrder::DefendNode && Dist2(prev->second.x, prev->second.y, x, y) < 15.f * 15.f)
+                cost *= 0.3f;   // a defender keeps its post
+            if (cost < best_cost) { best_cost = cost; best = i; }
+        }
+        return best;
+    };
+
+    int owned = 0;
+    for (auto* n : node) if (n->owner_team == ctx.team && !n->is_contested) ++owned;
+    int alive = 0;
+    for (auto const& m : ctx.members) if (m.alive && !m.is_carrier) ++alive;
+    if (alive == 0) return;
+
+    // -- Opening 3-cap (first 100 s) ------------------------------------------------------------------------------------------
+    if (ctx.in_progress_ms < 100u * 1000u && owned == 0)
+    {
+        int const near_node = ctx.team == 1 ? ST : FM;
+        int const far_node  = ctx.team == 1 ? LM : GM;
+        int const n_near = alive >= 6 ? 2 : 1;
+        int const n_far  = std::max(1, (alive * 35) / 100);
+        for (int q = 0; q < n_near; ++q)
+        {
+            int const p = PickNearest(ctx.members, BgOrder::AttackNode, node[near_node]->x, node[near_node]->y, +1, false);
+            if (p < 0) return;
+            send(p, BgOrder::AttackNode, *node[near_node], 1);
+        }
+        for (int q = 0; q < n_far; ++q)
+        {
+            int const p = PickNearest(ctx.members, BgOrder::AttackNode, node[far_node]->x, node[far_node]->y, 0, false);
+            if (p < 0) return;
+            send(p, BgOrder::AttackNode, *node[far_node], 1);
+        }
+        for (;;)
+        {
+            int const p = PickNearest(ctx.members, BgOrder::AttackNode, node[BS]->x, node[BS]->y, -1, false);
+            if (p < 0) break;
+            send(p, BgOrder::AttackNode, *node[BS], 1);
+        }
+        return;
+    }
+
+    bool const hold = owned >= 3 && ctx.score_delta >= 0;
+    int const defense_budget = std::max(2, (alive * (hold ? 70 : 50)) / 100);
+    int spent = 0;
+
+    // -- Stop the cap: a node being taken by the enemy (ours a moment ago, or neutral) ---------------------------------------
+    for (int i = 0; i < NODES; ++i)
+    {
+        BgNodeState const& n = *node[i];
+        uint64 const cs_key = (uint64(ctx.instance_id) << 40) ^ (uint64(ctx.team) << 36) ^
+                              (uint64(uint32(int32(n.x * 4.f))) * 73856093ull) ^ (uint64(uint32(int32(n.y * 4.f))) * 19349663ull);
+        if (!(n.owner_team == enemy_team && n.is_contested)) { contest_since_.erase(cs_key); continue; }
+        uint32 const since = contest_since_.emplace(cs_key, ctx.in_progress_ms).first->second;
+        uint32 const contested_ms = ctx.in_progress_ms >= since ? ctx.in_progress_ms - since : 0u;
+        int const quota = std::clamp(enemy_near(n) + 2, 3, 6);
+        for (int q = 0; q < quota && spent < defense_budget; ++q)
+        {
+            int const p = PickNearest(ctx.members, BgOrder::DefendNode, n.x, n.y, 0, false);
+            if (p < 0) return;
+            if (!BgTactics::CanArriveBeforeFlip(std::sqrt(Dist2(ctx.members[p].x, ctx.members[p].y, n.x, n.y)),
+                                                BgTactics::CaptureWindowMs(ctx.type_id), contested_ms))
+                break;
+            send(p, BgOrder::DefendNode, n, 0);
+            ++spent;
+        }
+    }
+
+    // -- Garrisons: never alone; the Blacksmith gets three; enemies close add bodies (cap 6) -------------------------------
+    {
+        int order[NODES] = { BS, LM, GM, ST, FM };   // the most contested first
+        for (int i : order)
+        {
+            BgNodeState const& n = *node[i];
+            if (n.owner_team != ctx.team) continue;   // held, or our own assault turning (guard it through the minute)
+            int quota = (i == BS ? 3 : 2) + enemy_near(n);
+            if (n.is_contested) quota = std::max(2, enemy_near(n) + 1);
+            quota = std::min(quota, 6);
+            bool healer_taken = false;
+            for (int q = 0; q < quota && spent < defense_budget; ++q)
+            {
+                // One healer with the Blacksmith garrison or with a garrison under pressure.
+                bool const want_healer = !healer_taken && (i == BS || enemy_near(n) >= 2) && q == quota - 1;
+                int p = -1;
+                if (want_healer)
+                {
+                    p = PickNearest(ctx.members, BgOrder::DefendNode, n.x, n.y, -1, false);
+                    if (p >= 0 && !ctx.members[p].healer) p = -1;
+                    if (p >= 0) healer_taken = true;
+                }
+                if (p < 0) p = pick_defender(n.x, n.y);
+                if (p < 0) return;
+                send(p, BgOrder::DefendNode, n, 0, 3.f);
+                ++spent;
+            }
+        }
+    }
+
+    // -- All five held: camp the enemy graveyard with a few ------------------------------------------------------------------
+    if (owned == NODES)
+    {
+        float const gx = ctx.team == 1 ? 686.57f : 1285.96f;
+        float const gy = ctx.team == 1 ? 683.04f : 1281.62f;
+        float const gz = ctx.team == 1 ? -12.59f : -15.67f;
+        int const camp = free_count() * 6 / 10;
+        for (int q = 0; q < camp; ++q)
+        {
+            int const p = PickNearest(ctx.members, BgOrder::AttackNode, gx, gy, +1, false);
+            if (p < 0) break;
+            uint64 const g = ctx.members[p].guid_low;
+            AssignOrder(g, BgOrder::AttackNode, gx + float(int((g * 7u) % 15u) - 7), gy + float(int((g * 11u) % 15u) - 7), gz,
+                        ObjectGuid::Empty, 4, 0);
+            ctx.members[p].assigned = true;
+        }
+        // the rest reinforce the Blacksmith
+        for (;;)
+        {
+            int const p = PickNearest(ctx.members, BgOrder::DefendNode, node[BS]->x, node[BS]->y, 0, false);
+            if (p < 0) break;
+            send(p, BgOrder::DefendNode, *node[BS], 0, 6.f);
+        }
+        return;
+    }
+
+    // -- Attack: one group, where the enemy is weakest -------------------------------------------------------------------------
+    float cx = 0.f, cy = 0.f, cz = 0.f; int nf = 0;
+    for (auto const& m : ctx.members) if (!m.assigned && m.alive && !m.is_carrier) { cx += m.x; cy += m.y; cz += m.z; ++nf; }
+    if (nf == 0) return;
+    cx /= float(nf); cy /= float(nf); cz /= float(nf);
+    int target = -1; float best = 1e30f;
+    for (int i = 0; i < NODES; ++i)
+    {
+        BgNodeState const& n = *node[i];
+        if (n.owner_team == ctx.team) continue;
+        if (n.owner_team == enemy_team && n.is_contested) continue;   // the stop-the-cap pass owns it
+        float cost = float(enemy_near(n)) * 12.f + std::sqrt(Dist2(cx, cy, n.x, n.y)) * 0.03f;
+        if (n.owner_team == 0) cost -= 3.f;         // neutral: no graveyard of theirs next to it
+        if (i == BS) cost -= 4.f;                   // the pivot
+        if (cost < best) { best = cost; target = i; }
+    }
+    if (target < 0) return;
+    BgNodeState const& tn = *node[target];
+
+    // Ninja: a rogue or a druid takes an undefended enemy node away from the main fight (not the target).
+    {
+        int ninja_node = -1; float far = 0.f;
+        for (int i = 0; i < NODES; ++i)
+        {
+            BgNodeState const& n = *node[i];
+            if (i == target || n.owner_team != enemy_team || n.is_contested || enemy_near(n) > 0) continue;
+            float const d = Dist2(tn.x, tn.y, n.x, n.y);
+            if (d > far) { far = d; ninja_node = i; }
+        }
+        if (ninja_node >= 0 && free_count() >= 5)
+        {
+            int best_i = -1; float best_d = 1e30f;
+            for (int i = 0; i < int(ctx.members.size()); ++i)
+            {
+                Member const& m = ctx.members[i];
+                if (m.assigned || !m.alive || m.is_carrier || m.healer || (m.cls != 4 && m.cls != 11)) continue;
+                float const d = Dist2(m.x, m.y, node[ninja_node]->x, node[ninja_node]->y);
+                if (d < best_d) { best_d = d; best_i = i; }
+            }
+            if (best_i >= 0) send(best_i, BgOrder::AttackNode, *node[ninja_node], 2, 0.f);
+        }
+    }
+
+    // Gather short of a defended node, go in together.
+    uint64 const key = (uint64(ctx.instance_id) << 2) | uint64(ctx.team);
+    uint32 const sig = uint32(target + 1);
+    int const defenders = enemy_near(tn);
+    float sx = tn.x, sy = tn.y, sz = tn.z;
+    bool gather = false;
+    if (defenders >= 2)
+    {
+        auto went = ab_gather_go_.find(key);
+        if (went == ab_gather_go_.end() || went->second != sig)
+        {
+            float ux = cx - tn.x, uy = cy - tn.y;
+            float const ul = std::sqrt(ux * ux + uy * uy);
+            if (ul > 80.f)
+            {
+                ux /= ul; uy /= ul;
+                sx = tn.x + ux * 70.f; sy = tn.y + uy * 70.f; sz = tn.z + (cz - tn.z) * (70.f / ul);
+                int at = 0;
+                for (auto const& m : ctx.members)
+                    if (!m.assigned && m.alive && !m.is_carrier && Dist2(m.x, m.y, sx, sy) < 30.f * 30.f) ++at;
+                if (at >= std::min(nf, defenders + 2) || at * 4 >= nf * 3)
+                    ab_gather_go_[key] = sig;
+                else
+                    gather = true;
+            }
+        }
+    }
+    else
+        ab_gather_go_.erase(key);
+    for (;;)
+    {
+        int const p = PickNearest(ctx.members, BgOrder::AttackNode, tn.x, tn.y, -1, false);
+        if (p < 0) break;
+        Member& m = ctx.members[p];
+        if (gather)
+        {
+            float const ox = float(int((m.guid_low * 7u) % 11u) - 5), oy = float(int((m.guid_low * 11u) % 11u) - 5);
+            AssignOrder(m.guid_low, BgOrder::AttackNode, sx + ox, sy + oy, sz, ObjectGuid::Empty, 1, 0);   // the gather spot
+            m.assigned = true;
+        }
+        else
+            send(p, BgOrder::AttackNode, tn, 1);
+    }
+    if (gather)
+        TC_LOG_DEBUG("playerbot.v2", "[bgcoord] AB team={} gathers before node {} ({} defenders)", ctx.team, target, defenders);
+}
+
+// ---------------------------------------------------------------------------
 // Node-race family (AB, BfG, AV, IoC, Deephaul, EotS towers, DG).
 // Quota-based defense scaled by live enemy pressure, then ONE concentrated
 // attack squad on the weakest takeable node — the single biggest win over
@@ -499,6 +763,7 @@ void BgTeamCoordinator::PlanCtf(TeamPlanContext& ctx)
 void BgTeamCoordinator::PlanNodeRace(TeamPlanContext& ctx)
 {
     if (ctx.nodes.empty()) return;
+    if (ctx.type_id == 3) { PlanArathi(ctx); return; }
     const uint8 enemy_team = ctx.team == 1 ? 2 : 1;
 
     const bool turtle = ctx.score_delta >= ctx.score_bias_threshold ||

@@ -164,6 +164,7 @@ private:
     void PlanTeam(TeamPlanContext& ctx, uint32 now_ms);
     void PlanCtf(TeamPlanContext& ctx);
     void PlanNodeRace(TeamPlanContext& ctx);
+    void PlanArathi(TeamPlanContext& ctx);
     // AV: runs the gather-at-the-waiting-spot / go in together / regroup-after-a-wipe cycle of `gate` and returns whether the squad goes
     // in. `targets` are what the squad attacks (the wipe check looks within BgAvPlan::kCaptainSquadRadius of them, after a grace for the
     // walk from the waiting spot to the nearest one); `squad` = the bots the plan sends; `wiped` is set when this call ended an assault.
@@ -221,6 +222,7 @@ private:
     // Per-(instance,team,node) match time at which the enemy's assault on a node was first seen: the contest age the defender picker
     // uses (BgTactics::CanArriveBeforeFlip). Erased as soon as the node is no longer contested.
     std::unordered_map<uint64, uint32> contest_since_;
+    std::unordered_map<uint64, uint32> ab_gather_go_;   // Arathi: team key -> attack target signature once the group went in
     // Per-(instance,team) WSG zone-rotation epoch last planned (PlanCtf): bots keep their zone within an epoch, and a new epoch reshuffles.
     std::unordered_map<uint64, uint32> zone_epoch_;
     // CTF standoff (both flags out): match time it began, per (instance, team). Logged when it ends, so a run shows how long
