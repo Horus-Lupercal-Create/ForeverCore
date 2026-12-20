@@ -5923,6 +5923,8 @@ std::shared_ptr<BotSnapshot const> BotSnapshotBuilder::Build(Player* p, BotAI* b
                 // a UBRS egg hatches give no XP and hit for ~500, and every bot rule passed them over (rookery r6, 13 Dec: the tank
                 // stood 25 s beside three whelps beating the player, "no mob of the group's fight in its scan", no_xp 1).
                 u.npc_flags = uint32(c->GetNpcFlags());   // service NPCs (flight master, vendor...) are not grind targets
+                if (FactionTemplateEntry const* cft = c->GetFactionTemplateEntry())
+                    u.player_faction_npc = ((cft->FactionGroup | cft->FriendGroup) & (FACTION_MASK_ALLIANCE | FACTION_MASK_HORDE)) != 0;
                 u.no_xp_kill = !c->CanGiveExperience() && !c->GetVictim();
                 // Robust, data-independent dummy catch: identify training /
                 // practice / test dummies by NAME and force no_xp_kill. Their

@@ -19949,6 +19949,8 @@ bool AutoactDispatch(BotSnapshotView const& s, BotAI& ai,
                 // Flight masters, vendors, trainers, innkeepers... of the other faction are not game: a passing grinder killed
                 // Georgia, the Horde bat handler at Light's Hope. A player leaves them alone; the bot still fights one that attacks.
                 if (IsServiceNpc(u) && !::Playerbot::Guide::IsQuestTargetMob(s.raw(), u.entry)) continue;
+                // Nor are the other faction's townsfolk, quest givers and guards (Chillwind Camp 20 Dec: Commander Ashlam Valorfist).
+                if (u.player_faction_npc && !::Playerbot::Guide::IsQuestTargetMob(s.raw(), u.entry)) continue;
                 if (u.level > maxLevel) continue;   // no lower bound: level scaling gives XP on lower-base mobs
                 if (u.hp_pct() < kMinHpPctToTag) continue;
                 if (u.victim != ObjectGuid::Empty) continue;

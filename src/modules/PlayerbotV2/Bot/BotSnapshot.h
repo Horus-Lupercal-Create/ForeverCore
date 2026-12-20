@@ -344,6 +344,10 @@ struct NearbyUnit
     // Lets bot logic rules find capability-bearing NPCs without round-tripping
     // through a per-creature ObjectAccessor lookup.
     uint32     npc_flags = 0;
+    // A creature of a player faction (its faction template's own or friend group holds Alliance or Horde): townsfolk, quest givers
+    // and guards of a camp or town. One of the other faction is in nearby_enemies but is no grind target (Chillwind Camp 20 Dec:
+    // passing Horde bots beat Commander Ashlam Valorfist). Main nearby-enemy scan only.
+    bool       player_faction_npc = false;
     // Dungeon-boss flag (creature_template.flags_extra & 0x10000000).
     // Drives the dungeon-engagement and pull-pacing rules — bots
     // distinguish boss kills from trash so they don't pull a boss
