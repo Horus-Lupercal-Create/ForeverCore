@@ -2831,6 +2831,7 @@ void WorldBotSpawner::DriveGateDuels(uint32 now_ms, std::vector<Anchor> const& a
             };
             if (!ground(pa, lay.a.x, lay.a.y, az) || !ground(pb, lay.b.x, lay.b.y, bz)
                 || !clear(pa, lay.a.x, lay.a.y, az, lay.b.x, lay.b.y, bz)
+                || !clear(pa, gs.x, gs.y, gs.z, lay.a.x, lay.a.y, az) || !clear(pb, gs.x, gs.y, gs.z, lay.b.x, lay.b.y, bz)
                 || !ReachableChain(pa, lay.a.x, lay.a.y, az, 3u, used) || !ReachableChain(pb, lay.b.x, lay.b.y, bz, 3u, used))
             {
                 rest(pr.challenger, kRestFailedMs); rest(pr.other, kRestFailedMs);
@@ -3427,7 +3428,12 @@ void WorldBotSpawner::DriveGatherings(uint32 now_ms, std::vector<Anchor> const& 
             Pt const c = RingCenter(gs.x, gs.y, ring);
             float const cz = first->GetMap()->GetHeight(first->GetPhaseShift(), c.x, c.y, gs.z + 8.0f, true, 25.0f);
             uint32 used = 0;
+            // The middle of the ring must be in the open: seen from the gate spot on the road (a ring centred inside the gate wall put
+            // Fromager and Cordie in the masonry, playtest 2026-12-20; a line that starts inside a model does not hit its walls, so the
+            // seats' own check cannot see it).
             if (cz <= INVALID_HEIGHT || std::fabs(cz - gs.z) > 10.0f || first->GetMap()->IsInWater(first->GetPhaseShift(), c.x, c.y, cz)
+                || !first->GetMap()->isInLineOfSight(first->GetPhaseShift(), gs.x, gs.y, gs.z + 1.5f, c.x, c.y, cz + 1.5f,
+                                                     LINEOFSIGHT_ALL_CHECKS, VMAP::ModelIgnoreFlags::Nothing)
                 || !ReachableChain(first, c.x, c.y, cz, 3u, used))
             {
                 if (getMSTimeDiff(gather_why_ms_[ci], now_ms) >= 60000u)
