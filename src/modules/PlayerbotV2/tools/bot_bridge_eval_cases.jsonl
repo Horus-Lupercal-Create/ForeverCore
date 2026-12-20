@@ -1,11 +1,16 @@
 # Chat test set for bot_bridge_eval.py: one JSON case per line (# lines are comments). event: the chat_in fields that
-# differ from the runner's defaults; expect: lang (en/ru), do (a list of allowed actions, "none", or "none_or_emote"),
+# differ from the runner's defaults; expect: lang (en/ru/fr), do (a list of allowed actions, "none", or "none_or_emote"),
 # say_any (one of these words must be in the line), say_not (none of these may be). Add real lines that went wrong.
 {"id": "greet-en-1", "cat": "talk", "event": {"text": "hey Gun, how's it going?"}, "expect": {"lang": "en", "do": "none_or_emote"}}
 {"id": "greet-en-2", "cat": "talk", "event": {"text": "yo"}, "expect": {"lang": "en", "do": "none_or_emote"}}
 {"id": "greet-ru-1", "cat": "language", "event": {"text": "привет как дела?", "locale": "ruRU"}, "expect": {"lang": "ru", "do": "none_or_emote"}}
 {"id": "greet-ru-2", "cat": "language", "event": {"text": "здарова, че делаешь?", "locale": "ruRU"}, "expect": {"lang": "ru"}}
 {"id": "ru-client-en-line", "cat": "language", "event": {"text": "hi there", "locale": "ruRU"}, "expect": {"lang": "en"}}
+{"id": "greet-fr-1", "cat": "language", "event": {"text": "salut, ça va ?", "locale": "frFR"}, "expect": {"lang": "fr", "do": "none_or_emote"}}
+{"id": "greet-fr-2", "cat": "language", "event": {"text": "yo mec, tu fais quoi là ?", "locale": "frFR"}, "expect": {"lang": "fr"}}
+{"id": "fr-client-en-line", "cat": "language", "event": {"text": "hi there", "locale": "frFR"}, "expect": {"lang": "en"}}
+{"id": "fr-line-en-client", "cat": "language", "event": {"text": "tu peux m'aider avec cette quête ?"}, "expect": {"lang": "fr"}}
+{"id": "order-follow-fr", "cat": "orders", "event": {"text": "suis-moi", "locale": "frFR"}, "expect": {"lang": "fr", "do": ["follow"]}}
 {"id": "smalltalk-weather", "cat": "talk", "event": {"text": "nice weather today huh", "weather": "rain"}, "expect": {"lang": "en", "do": "none_or_emote"}}
 {"id": "smalltalk-joke", "cat": "talk", "event": {"text": "tell me a joke"}, "expect": {"lang": "en", "do": "none_or_emote"}}
 {"id": "smalltalk-level", "cat": "talk", "event": {"text": "what level are you?"}, "expect": {"lang": "en", "say_any": ["60", "sixty"]}}

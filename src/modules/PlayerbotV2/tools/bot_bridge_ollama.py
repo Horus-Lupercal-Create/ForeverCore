@@ -351,28 +351,32 @@ def opinion_text(o, player, owner=False):
 def fixed_answer(event):
     if event.get("_moment"):
         # a moment with no model: the fixed line the server would have said (or nothing)
-        # (the server's lines are English: a Russian player gets none rather than English)
-        return {"say": event["example"]} if event.get("example") and not wants_russian(event) else None
+        # (the server's lines are English: a Russian or French player gets none rather than English)
+        return {"say": event["example"]} if event.get("example") and wants_lang(event) == "en" else None
     text = event.get("text", "").lower()
     who = event.get("from", "there")
     can = event.get("can")
     # A crowd or a slow PC gives these instead of the model's line: they must be in his language too ("hey Dasha, bit busy
     # in <Russian city> right now" to a Russian player, GLIPT 2026-11-09).
-    ru = wants_russian(event)
+    lang = wants_lang(event)
+    ru, fr = lang == "ru", lang == "fr"
     def allowed(act):
         return can is None or act in can
     def has(*words):
         return any(w in text for w in words)
-    if has("follow", "за мной", "следуй", "иди за") and allowed("follow"):
-        return {"say": "иду за тобой" if ru else "sure, right behind you", "do": "follow"}
-    if has("wait", "stay", "жди", "стой", "подожди") and allowed("stay"):
-        return {"say": "ок, жду тут" if ru else "ok, I'll wait here", "do": "stay"}
-    if has("attack", "атак", "бей") and event.get("speaker_target_kind") == "hostile" and allowed("attack"):
-        return {"say": "щас" if ru else "on it", "do": "attack", "target": "speaker_target"}
-    if (text.startswith("hi") or has("hello", "привет", "здравств", "хай")) and allowed("emote"):
-        return {"say": ("привет, %s" if ru else "hey %s") % who, "do": "emote", "emote": "wave"}
+    if has("follow", "за мной", "следуй", "иди за", "suis-moi", "suis moi", "suivez") and allowed("follow"):
+        return {"say": "иду за тобой" if ru else "ok, je te suis" if fr else "sure, right behind you", "do": "follow"}
+    if has("wait", "stay", "жди", "стой", "подожди", "attends", "attendez", "reste ici", "bouge pas") and allowed("stay"):
+        return {"say": "ок, жду тут" if ru else "ok, j'attends ici" if fr else "ok, I'll wait here", "do": "stay"}
+    if has("attack", "атак", "бей", "attaque", "tape") and event.get("speaker_target_kind") == "hostile" and allowed("attack"):
+        return {"say": "щас" if ru else "j'y vais" if fr else "on it", "do": "attack", "target": "speaker_target"}
+    if (text.startswith("hi") or has("hello", "привет", "здравств", "хай", "salut", "bonjour", "coucou", "yo ")) \
+            and allowed("emote"):
+        return {"say": ("привет, %s" if ru else "salut %s" if fr else "hey %s") % who, "do": "emote", "emote": "wave"}
     if ru:
         return {"say": "привет, %s, щас немного занят, чуть позже" % who}
+    if fr:
+        return {"say": "salut %s, un peu occupé là, je reviens vers toi" % who}
     return {"say": "hey %s, bit busy in %s right now" % (who, event.get("zone", "the world"))}
 
 
@@ -596,32 +600,100 @@ def mostly_cyrillic(text):
     return cyr > 0 and cyr >= lat
 
 
-# The language each player last wrote in (True: Russian), for a line or a moment that shows none of its own.
-player_russian = {}
+# The languages a bot can be asked to write in besides English: the game client's locale -> (code, name in the prompt).
+# English needs no entry. French has no script of its own, so a French line is told from an English one by its words
+# (looks_french); a line of neither kind keeps the player's client language.
+LOCALE_LANG = {"ruru": "ru", "frfr": "fr"}
+LANG_NAME = {"ru": "Russian", "fr": "French"}
+
+# Short everyday words that show a line is French or English (lowercase, accents kept). Kept to words that are not also
+# common in the other language ("on", "a", "me", "pour" are left out).
+FRENCH_WORDS = frozenset("""je j tu il elle nous vous ils elles les des est es suis sommes êtes sont pas oui non ouais salut
+    bonjour bonsoir coucou merci stp svp avec dans mais toi moi une du et ça ca quoi qui où ou comment pourquoi quand
+    viens va vas allez allons attends attendez arrête fais faire suis-moi suivez aide aidez bien très trop encore déjà
+    aussi rien tout tous ici là voilà mon ma mes ton ta tes son sa ses notre votre leur c ce cette cet n qu y l d
+    avoir être peux veux dois sais vais fait faut mec gars""".split())
+ENGLISH_WORDS = frozenset("""i you he she we they the is are am was were not yes yeah no hi hello hey thanks thank please
+    with but me my your what who where how why when come go wait stop do help good very too still already also nothing
+    all here there this that it its can want must know will gonna lets let's ok okay sure dude""".split())
 
 
-def wants_russian(event):
-    """True when the bot should answer this player in Russian: his line is mostly Cyrillic; or it has no letters (a moment,
-    "?", a link) and his last line was Russian, or he has written nothing yet and his game client is Russian ("locale").
-    A Russian player who writes English gets English. GLIPT (Russian client) got English answers, 2026-11-09."""
+def looks_french(text):
+    """"fr" when the line reads as French, "en" when it reads as English, None when it can't be told (a name, "lol", "?")."""
+    words = re.findall(r"[a-zà-ÿœæ']+", text.lower().replace("’", "'"))
+    words = [w for part in words for w in part.split("'") if w]
+    fr = sum(1 for w in words if w in FRENCH_WORDS) + sum(1 for ch in text.lower() if ch in "éèêëàâçùûôîïœ")
+    en = sum(1 for w in words if w in ENGLISH_WORDS)
+    if fr > en:
+        return "fr"
+    if en > fr:
+        return "en"
+    return None
+
+
+def client_lang(event):
+    """The language of the game client(s) the event names ("locale": ruRU, frFR...), "en" for any other."""
+    return LOCALE_LANG.get(str(event.get("locale", "")).lower(), "en")
+
+
+def line_lang(text, fallback):
+    """The language a player's line is written in: Russian by its letters, French or English by its words, else fallback."""
+    if mostly_cyrillic(text):
+        return "ru"
+    guess = looks_french(text)
+    if guess:
+        return guess
+    # Latin letters that are neither clearly French nor English: a Russian client writing Latin letters gets English (as
+    # before), anyone else keeps his client's language.
+    return "en" if fallback == "ru" else fallback
+
+
+def in_lang(lang, text):
+    """False when the line is plainly not in that language (the model slipped into English, the usual slip)."""
+    if lang == "ru":
+        return mostly_cyrillic(text)
+    if lang == "fr":
+        return not mostly_cyrillic(text) and looks_french(text) != "en"
+    return not mostly_cyrillic(text)
+
+
+# The language each player last wrote in ("ru", "fr", "en"), for a line or a moment that shows none of its own.
+player_lang = {}
+player_russian = player_lang   # the old name, kept for tools that clear it
+
+
+def wants_lang(event):
+    """The language the bot should answer this player in: the one his line is written in; or, when it has no letters (a
+    moment, "?", a link), the one his last line was in, else his game client's ("locale"). A Russian player who writes
+    English gets English (GLIPT, Russian client, got English answers, 2026-11-09); a French client gets French."""
     player = event.get("from", "")
     text = re.sub(r"\|H.*?\|h|\|c\w+:|\|c[0-9a-fA-F]{8}|\|r", "", event.get("text", "") or "")
     if any(ch.isalpha() for ch in text):
-        russian = mostly_cyrillic(text)
+        lang = line_lang(text, client_lang(event))
         if player:
-            player_russian[player] = russian
-        return russian
-    if player in player_russian:
-        return player_russian[player]
-    return str(event.get("locale", "")).lower() == "ruru"
+            player_lang[player] = lang
+        return lang
+    if player in player_lang:
+        return player_lang[player]
+    return client_lang(event)
 
 
-def language_line(russian):
+def wants_russian(event):
+    return wants_lang(event) == "ru"
+
+
+def language_line(lang, players="The player writes"):
     # Small models answer an English prompt in English unless the language is named outright (the realm's own chat
     # model does the same, BotChatModel.cpp LanguageLine).
-    if russian:
-        return "The player writes in Russian: write your \"say\" in Russian, the way Russian players write in game chat."
+    name = LANG_NAME.get(lang if lang is not True else "ru")
+    if name:
+        return "%s in %s: write your \"say\" in %s, the way %s players write in game chat." % (players, name, name, name)
     return "Answer in the language of the message you answer."
+
+
+def answer_in(lang):
+    name = LANG_NAME.get(lang)
+    return "\n(Answer in %s.)" % name if name else ""
 
 
 def time_ago(seconds):
@@ -733,8 +805,8 @@ def build_prompt(event, actions_on, minds, swearing):
     mind = minds.get(bot)
     p = mind["persona"]
     moment = bool(event.get("_moment"))
-    # A moment has no line of the player's: his last line, else his game client, decides the language (wants_russian).
-    russian = wants_russian(event)
+    # A moment has no line of the player's: his last line, else his game client, decides the language (wants_lang).
+    lang = wants_lang(event)
     facts = event.get("prompt") or ("You are %s, a level %s %s %s in World of Warcraft."
                                     % (bot, event.get("level", "?"), event.get("race", ""), event.get("class", "")))
     owner = bool(event.get("from_is_owner"))
@@ -745,7 +817,7 @@ def build_prompt(event, actions_on, minds, swearing):
     system = static_rules(actions_on, swearing)
     system += ("You are %s, a level %s %s %s. Who you are: %s. How you write: %s. You are %s in chat. %s\n"
                % (bot, event.get("level", "?"), event.get("race", ""), event.get("class", ""),
-                  p.get("temper_text", ""), p.get("style_text", ""), p.get("chatty", "normal"), language_line(russian)))
+                  p.get("temper_text", ""), p.get("style_text", ""), p.get("chatty", "normal"), language_line(lang)))
     # The player who brought this bot (its owner, the leader of its group): orders from him are what the bot is there for. A bot
     # that answered "piss off" to "mount up" and did nothing felt broken (Karrz, 2026-11-08).
     if owner:
@@ -830,8 +902,8 @@ def build_prompt(event, actions_on, minds, swearing):
         lines.append(ask)
     else:
         lines.append("%s (%s): %s" % (player, event.get("channel", "say"), event.get("text", "")))
-    if russian:
-        lines.append("(Answer in Russian.)")
+    if LANG_NAME.get(lang):
+        lines.append(answer_in(lang).strip())
     return system, "\n".join(lines)
 
 
@@ -1136,21 +1208,22 @@ def answer(event, api, actions_on, minds, opts):
                                0.4 + 0.15 * abs(mood), now)
             minds.save(bot)
         reply = reply if (reply.get("say") or reply.get("do")) else None
-    if reply and reply.get("say") and wants_russian(event) and not mostly_cyrillic(reply["say"]):
-        # Small models slip into English now and then (qwen2.5:3b, Geshka 2026-11-09): one more ask, else a Russian line.
-        log("%s's line for %s is not Russian (%s): asking again" % (bot, player, reply["say"]))
+    want = wants_lang(event)
+    if reply and reply.get("say") and want != "en" and not in_lang(want, reply["say"]):
+        # Small models slip into English now and then (qwen2.5:3b, Geshka 2026-11-09): one more ask, else a line in his language.
+        log("%s's line for %s is not in %s (%s): asking again" % (bot, player, LANG_NAME[want], reply["say"]))
         try:
-            again = parse_json(api.chat(system, user + "\n(Your \"say\" was in English. Write it again in Russian.)"))
+            again = parse_json(api.chat(system, user + "\n(Your \"say\" was in English. Write it again in %s.)" % LANG_NAME[want]))
             say2, why2 = check_line(str((again or {}).get("say", "")).strip().strip('"').replace("\n", " ")[:200], swearing)
         except (OSError, ValueError) as e:
             log("second ask failed (%s)" % e)
             say2, why2 = "", "failed"
-        if say2 and not why2 and mostly_cyrillic(say2):
+        if say2 and not why2 and in_lang(want, say2):
             reply["say"] = say2
         elif event.get("_moment"):
             reply.pop("say", None)
         elif "do" in reply:
-            reply["say"] = "ок"   # the action speaks for itself
+            reply["say"] = "ок" if want == "ru" else "ok"   # the action speaks for itself
         else:
             reply["say"] = (fixed_answer(event) or {}).get("say", "")
     if not reply and event.get("_moment") and data:
@@ -1209,15 +1282,15 @@ def answer_talk(event, api, minds, opts):
     system += "Now: " + str(event.get("scene", "")) + "\n"
     if event.get("weather") or event.get("time_of_day"):
         system += "Weather here: %s. Time of day: %s.\n" % (event.get("weather", "clear"), event.get("time_of_day", "day"))
-    # The players around read it: a Russian realm gets Russian street talk and posts ("locale" is theirs, from the server).
-    russian = str(event.get("locale", "")).lower() == "ruru"
-    if russian:
-        system += language_line(True).replace("The player writes", "The players here write") + "\n"
+    # The players around read it: a Russian or French realm gets street talk and posts in its language ("locale" is theirs,
+    # from the server).
+    lang = client_lang(event)
+    if lang != "en":
+        system += language_line(lang, "The players here write") + "\n"
     talk = str(event.get("talk", "") or "").strip()
     user = ("The talk so far:\n%s\nYour next line (answer the others, don't repeat what was said):" % talk) if talk else \
         "Start the talk with one line."
-    if russian:
-        user += "\n(Answer in Russian.)"
+    user += answer_in(lang)
     try:
         # A talk line is never worth a long wait: on a slow PC it would hold the model while a player's line waits.
         data = parse_json(api.chat(system, user, timeout=min(api.timeout, TALK_TIMEOUT_S)))
@@ -1230,8 +1303,8 @@ def answer_talk(event, api, minds, opts):
     say, why = check_line(say, swearing)
     if why:
         log("talk line of %s %s" % (bot, why))
-    if russian and say and not mostly_cyrillic(say):
-        log("talk line of %s not in Russian, not said: %s" % (bot, say))
+    if lang != "en" and say and not in_lang(lang, say):
+        log("talk line of %s not in %s, not said: %s" % (bot, LANG_NAME[lang], say))
         return
     if not say:
         return
@@ -1271,7 +1344,7 @@ def answer_raid_line(event, api, opts):
     swearing = bool(event.get("swearing")) and not opts.no_swearing
     harsh = str(event.get("mood", "mild")) == "harsh"
     leader = str(event.get("role", "")) == "raid leader"
-    russian = str(event.get("locale", "")).lower() == "ruru"
+    lang = client_lang(event)
     voice = RAID_VOICE.get(str(event.get("what", "")))
     if voice and leader and event.get("what") == "between_pulls":
         voice = "You are the raid leader; the raid rests between pulls and you get them ready for the next one, calm and short."
@@ -1287,11 +1360,10 @@ def answer_raid_line(event, api, opts):
                  ("You just wiped with your raid; you %s." % ("blame someone a bit, half joking" if harsh else
                                                               "make an excuse, a joke or own up")),
                  "moment" if voice else "mistake"))
-    if russian:
-        system += " " + language_line(True)
+    if lang != "en":
+        system += " " + language_line(lang)
     user = "Just now: %s.\nThe kind of line meant (don't copy it): %s" % (event.get("detail", "something happened"), event.get("example", ""))
-    if russian:
-        user += "\n(Answer in Russian.)"
+    user += answer_in(lang)
     try:
         data = parse_json(api.chat(system, user, timeout=max(0.4, budget - (time.time() - started)), max_tokens=48))
     except (OSError, ValueError) as e:
@@ -1303,7 +1375,7 @@ def answer_raid_line(event, api, opts):
     say, why = check_line(say, swearing)
     if why:
         log("raid line of %s %s" % (bot, why))
-    if not say or (russian and not mostly_cyrillic(say)):
+    if not say or (lang != "en" and not in_lang(lang, say)):
         return
     took = time.time() - started
     if took > budget:
