@@ -9,7 +9,7 @@ jobs:
     runs-on: windows-latest
     env:
       CMAKE_BUILD_TYPE: RelWithDebInfo
-      MYSQL_ROOT_DIR: C:/Program Files/MySQL/MySQL Server 8.0
+      MYSQL_ROOT_DIR: C:/mysql-8.4.11-winx64   # fork: same client library as the repack's libmysql.dll (TCE00011 otherwise)
       OPENSSL_ROOT_DIR: C:/libs/openssl
     steps:
     - uses: actions/checkout@v7
@@ -56,6 +56,15 @@ jobs:
 
         # Quick Openssl install test
         & ${{ env.OPENSSL_ROOT_DIR }}/bin/openssl.exe version
+
+    - name: Download MySQL 8.4.11 client (fork, matches the repack)
+      run: |
+        $zip = "$env:TEMP\mysql.zip"
+        $urls = @("https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.11-winx64.zip",
+                  "https://dev.mysql.com/get/Downloads/MySQL-8.4/mysql-8.4.11-winx64.zip")
+        foreach ($u in $urls) { try { Invoke-WebRequest -Uri $u -OutFile $zip -UseBasicParsing; break } catch { Write-Host "failed: $u" } }
+        Expand-Archive -Path $zip -DestinationPath C:/ -Force
+        Get-Content "${{ env.MYSQL_ROOT_DIR }}/include/mysql_version.h" | Select-String "MYSQL_VERSION_ID"
 
     - name: Download and install Boost
       uses: MarkusJx/install-boost@v2
