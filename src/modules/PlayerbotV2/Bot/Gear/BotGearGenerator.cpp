@@ -1269,6 +1269,13 @@ ItemTemplate const* PickLivePiece(GearGenerationContext const& ctx, uint8 slot, 
             continue;
         if (HunterRangedRefused(ctx.cls, slot, tpl))
             continue;
+        // The live pool is every class's pieces: a mage or priest drew another class's libram, idol or totem for its ranged slot and
+        // was left with no wand, so it fought in melee once out of mana (Arathi and Alterac 20 Dec: 585 mage auto attacks, 9 wand
+        // shots; slot 17 picks 23198, 23200, 23203, 22395, 22400). Same class checks as the pool builder.
+        if (tpl->GetInventoryType() == INVTYPE_RELIC && !RelicFitsClass(tpl->GetSubClass(), ctx.cls))
+            continue;
+        if (tpl->GetClass() == ITEM_CLASS_WEAPON && (tpl->GetSubClass() > 31 || !(WeaponMaskForClass(ctx.cls) & (1u << tpl->GetSubClass()))))
+            continue;
         if (rules.shield_tank && slot == EQUIPMENT_SLOT_MAINHAND && tpl->GetInventoryType() == INVTYPE_2HWEAPON)
             continue;
         if (rules.shield_tank && slot == EQUIPMENT_SLOT_OFFHAND && tpl->GetInventoryType() != INVTYPE_SHIELD)

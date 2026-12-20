@@ -3744,6 +3744,75 @@ bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bo
         }
     }
 
+    // (2a'') Battleground healer in front of its damage dealers: a healer standing closer to the enemy players than the friend it
+    // heals is the first one they reach (Alterac 20 Dec: the lone healer died in the first push). With an enemy player within 22 y
+    // and a damage dealer within 6-40 y standing nearer the enemies than itself, it steps 8 y behind that friend, away from the
+    // enemies' centre (with no such friend, behind the nearest one). Not while casting, rooted or carrying.
+    if (s.in_battleground() && !i_am_carrier && ai.effective_role(s) == Role::Healer && !s.is_rooted() && !s.is_stunned()
+        && !s.is_casting())
+    {
+        float x, y, z; s.position(x, y, z);
+        float ex = 0.f, ey = 0.f; int en = 0;
+        float nearest_e = 1e9f;
+        for (auto const& e : s.nearby_enemies())
+        {
+            if (!in_play(e) || !e.is_player) continue;
+            float const d2 = PvpDist2(s, e);
+            if (d2 > 35.0f * 35.0f) continue;
+            ex += e.x; ey += e.y; ++en;
+            nearest_e = std::min(nearest_e, d2);
+        }
+        if (en && nearest_e < 22.0f * 22.0f)
+        {
+            ex /= float(en); ey /= float(en);
+            float const my_d = std::hypot(x - ex, y - ey);
+            NearbyUnit const* shield = nullptr;
+            float best = 1e9f;
+            for (auto const& f : s.nearby_friends())
+            {
+                if (f.hp <= 0 || f.guid == s.guid() || !f.is_player || f.role == Role::Healer) continue;
+                float const d2 = PvpDist2(s, f);
+                if (d2 < 6.0f * 6.0f || d2 > 40.0f * 40.0f) continue;
+                if (std::hypot(f.x - ex, f.y - ey) + 4.0f > my_d) continue;   // the friend must stand nearer the enemy than the healer
+                if (d2 < best) { best = d2; shield = &f; }
+            }
+            // Nobody between: the healer is the front line. A friend further back takes it there instead (behind that friend).
+            if (!shield)
+            {
+                bool front = true;
+                for (auto const& f : s.nearby_friends())
+                    if (f.hp > 0 && f.guid != s.guid() && f.is_player && f.role != Role::Healer && PvpDist2(s, f) < 40.0f * 40.0f
+                        && std::hypot(f.x - ex, f.y - ey) < my_d + 2.0f) { front = false; break; }
+                if (front)
+                    for (auto const& f : s.nearby_friends())
+                    {
+                        if (f.hp <= 0 || f.guid == s.guid() || !f.is_player || f.role == Role::Healer) continue;
+                        float const d2 = PvpDist2(s, f);
+                        if (d2 > 40.0f * 40.0f) continue;
+                        if (d2 < best) { best = d2; shield = &f; }
+                    }
+            }
+            if (shield && std::hypot(shield->x - ex, shield->y - ey) + 4.0f <= my_d)
+                shield = nullptr;   // already behind it
+            if (shield)
+            {
+                float dx = shield->x - ex, dy = shield->y - ey;
+                float const len = std::max(0.5f, std::hypot(dx, dy));
+                float const sx = shield->x + dx / len * 8.0f, sy = shield->y + dy / len * 8.0f;
+                float const step = std::hypot(sx - x, sy - y);
+                if (step > 3.0f && PvpStepDue(s, 2500) && emit.move_to(sx, sy, shield->z, /*run*/ true, /*direct*/ false, /*drop*/ false, /*follow_drop*/ false,
+                                                /*max_walk*/ 2.0f * step + 8.0f))
+                {
+                    if (PvpLogDue(s, 11))
+                        TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} healer_behind: {} enemy players, nearest {:.0f} y; steps behind {} ({:.0f} y)",
+                                    s.name(), en, std::sqrt(nearest_e), shield->guid.GetCounter(), step);
+                    ai.set_last_rule_fired("combat:pvp_healer_behind");
+                    return true;
+                }
+            }
+        }
+    }
+
     // (2a) A duel, or players fought with no friend near: the duellist's play (PvpDuelPlay).
     {
         bool lone = duel;

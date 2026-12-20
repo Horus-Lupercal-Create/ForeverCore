@@ -636,6 +636,30 @@ inline int32 HealerStandDownPatientPct(BotSnapshotView const& s, GroupSnapshotVi
     return kHealerStandDownPatientPct;
 }
 
+// Battleground heal priorities (guides: keep the flag carrier and the base defenders up, healers next). Added to the heal score of a
+// patient that is not yet in an emergency: the friendly flag carrier +40 (Warsong), a friend within 25 y of a node we hold while
+// enemy players stand at it +20 (Arathi, Alterac), another healer +12. Zero outside battlegrounds.
+inline float BgHealBonus(BotSnapshotView const& s, ObjectGuid guid, float px, float py, bool healer)
+{
+    if (!s.in_battleground())
+        return 0.0f;
+    float bonus = 0.0f;
+    if (!s.bg_friendly_flag_carrier().IsEmpty() && guid == s.bg_friendly_flag_carrier())
+        bonus += 40.0f;
+    uint8 const team = s.team();
+    for (auto const& n : s.bg_node_states())
+    {
+        if (n.owner_team != team || n.is_destroyed) continue;
+        uint8 const enemies = team == 1 ? n.horde_players_near : n.alliance_players_near;
+        if (!enemies && !n.is_contested) continue;
+        float const dx = n.x - px, dy = n.y - py;
+        if (dx * dx + dy * dy <= 25.0f * 25.0f) { bonus += 20.0f; break; }
+    }
+    if (healer)
+        bonus += 12.0f;
+    return bonus;
+}
+
 // Best heal target for this healer (PartyMemberToHeal::Calculate). Returns
 // the bot itself with valid == false and hp_pct 100 when nobody needs a heal.
 inline Patient PickPatient(BotSnapshotView const& s, GroupSnapshotView const& g, float range = kHealRange)
@@ -658,7 +682,7 @@ inline Patient PickPatient(BotSnapshotView const& s, GroupSnapshotView const& g,
     std::vector<ObjectGuid> const& heal_only = s.raw().heal_only;
     auto const focus_heal_skips = [&](ObjectGuid guid)
     { return !heal_only.empty() && guid != s.guid() && std::find(heal_only.begin(), heal_only.end(), guid) == heal_only.end(); };
-    auto consider = [&](Patient const& raw, bool assigned, bool own = false)
+    auto consider = [&](Patient const& raw, bool assigned, bool own = false, float bg_bonus = 0.0f)
     {
         if (!raw.valid || raw.max_hp <= 0) return;
         if (focus_heal_skips(raw.guid)) return;
@@ -693,7 +717,9 @@ inline Patient PickPatient(BotSnapshotView const& s, GroupSnapshotView const& g,
         // off each tank that picked up a Molten Giant - 1.0-1.25k a swing -
         // until it fell under 50%, and every tank died 6-8 s after its
         // pickup). Heal threat on a tank's mob is the tank's to out-threat.
-        float const score = HealScore(p.hp_pct, p.tank, assigned, ReceivingHeal(s, g, p.guid), p.tank && BossOn(s, p.guid), raid);
+        float score = HealScore(p.hp_pct, p.tank, assigned, ReceivingHeal(s, g, p.guid), p.tank && BossOn(s, p.guid), raid);
+        if (score > -1000.0f && bg_bonus > 0.0f && p.hp_pct >= kEmergencyPct)
+            score += bg_bonus;
         if (score > -1000.0f && !focus_guid.IsEmpty() && p.guid == focus_guid)
             focus_p = p;
         if (own && score > own_score)
@@ -719,7 +745,7 @@ inline Patient PickPatient(BotSnapshotView const& s, GroupSnapshotView const& g,
             if (m.guid == s.guid())
             {
                 self_seen = true;
-                consider(SelfPatient(s, g), focus == m.guid, HealGroupHas(own_groups, m.subgroup));
+                consider(SelfPatient(s, g), focus == m.guid, HealGroupHas(own_groups, m.subgroup), BgHealBonus(s, s.guid(), bx, by, false));
                 continue;
             }
             // A member at 0 health is no patient either (as a pet at 0 health, GroupSnapshotBuilder pet_alive): no heal lands on it.
@@ -732,7 +758,7 @@ inline Patient PickPatient(BotSnapshotView const& s, GroupSnapshotView const& g,
             // A warlock's own Life Tap is intentional damage: not a reason for a heal until he is low (playtest, live MC 2026-10-10).
             if (raid && LifeTapSkip(m.cls == CLASS_WARLOCK, tank, mp.actual_pct, mp.incoming))
                 continue;
-            consider(mp, focus == m.guid, HealGroupHas(own_groups, m.subgroup));
+            consider(mp, focus == m.guid, HealGroupHas(own_groups, m.subgroup), BgHealBonus(s, m.guid, m.x, m.y, m.role == Role::Healer));
         }
         // Pets (hunter, warlock): healed like a non-tank member, but only once they are under kPetHealPct, so a pet never
         // outbids a player above that line and the raid healers' mana rules (opening hold, stand-down) apply to it the same way.
