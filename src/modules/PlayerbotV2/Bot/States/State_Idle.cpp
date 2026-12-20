@@ -7739,6 +7739,62 @@ struct NotAloneClock { uint32 wait_since = 0; uint32 last_seen = 0; uint32 last_
 std::unordered_map<uint64, NotAloneClock> g_not_alone;
 }
 
+// Arathi Basin: an attack on a base is made by a group, not one by one (Roland 2026-12-20: 60 of 192 deaths in the open between two
+// bases, the bots crossed alone or in pairs and met the enemy one at a time). A bot sent to attack a base it does not hold, more than
+// 80 y away, leaves with at least two friends within 25 y; otherwise it joins the nearest friend within 90 y, or waits where it stands
+// (a held base or the graveyard) for at most 15 s. The rest of the attack group catches up the same way. Logs [bg_group_up].
+namespace {
+std::mutex g_group_up_mu;
+std::unordered_map<uint64, NotAloneClock> g_group_up;
+}
+static bool BgGroupUp(BotSnapshotView const& s, BotAI& ai, BotIntentEmitter& emit, float tx, float ty)
+{
+    float x, y, z; s.position(x, y, z);
+    if ((tx - x) * (tx - x) + (ty - y) * (ty - y) <= 80.0f * 80.0f)
+        return false;
+    int company = 0;
+    NearbyUnit const* buddy = nullptr;
+    float best = 90.0f * 90.0f;
+    for (auto const& f : s.nearby_friends())
+    {
+        if (!f.is_player || f.hp <= 0 || f.guid == s.guid()) continue;
+        float const d2 = (f.x - x) * (f.x - x) + (f.y - y) * (f.y - y);
+        if (d2 <= 25.0f * 25.0f) { ++company; continue; }
+        if (d2 < best) { best = d2; buddy = &f; }
+    }
+    if (company >= 2)
+        return false;
+    uint32 const now = s.published_at_ms();
+    bool log = false, give_up = false;
+    {
+        std::lock_guard<std::mutex> lock(g_group_up_mu);
+        if (g_group_up.size() > 8192) g_group_up.clear();
+        NotAloneClock& c = g_group_up[s.guid().GetCounter()];
+        if (c.wait_since == 0 || now - c.last_seen > 3000u)
+            c.wait_since = now;
+        c.last_seen = now;
+        give_up = now - c.wait_since >= 15000u;
+        if (now - c.last_log >= 10000u) { c.last_log = now; log = true; }
+    }
+    if (give_up)
+        return false;
+    if (buddy)
+    {
+        BgRouteMove(s, ai, emit, buddy->x, buddy->y, buddy->z, /*run=*/true);
+        if (log)
+            TC_LOG_INFO("playerbot.v2", "[bg_group_up] {} joins {} ({:.0f} y) before attacking ({} friends with it)", s.name(),
+                        buddy->guid.GetCounter(), std::sqrt(best), company);
+        ai.set_last_rule_fired("idle:bg_group_up_join");
+        return true;
+    }
+    if (log)
+        TC_LOG_INFO("playerbot.v2", "[bg_group_up] {} waits for the attack group ({} friends with it)", s.name(), company);
+    if (s.raw().movement.is_moving)
+        emit.stop_movement();
+    ai.set_last_rule_fired("idle:bg_group_up_wait");
+    return true;
+}
+
 static bool BgSlowClass(BotSnapshotView const& s, BotAI const& ai)
 {
     switch (s.cls())
@@ -15106,6 +15162,39 @@ bool BgDispatch(BotSnapshotView const& s, BotAI& ai,
                 }
                 recovery_safe = !enemy_close;
             }
+            // Battleground drink (Roland 2026-12-20, Arathi: mages and priests ended the fights hitting with their staff, out of mana).
+            // A mana user under 60% with nobody near gets off its mount and drinks before it rides on, as players do between fights
+            // (MaintainOocFood below never ran for a mounted bot, and in a battleground a bot rides almost all the time).
+            if (recovery_safe && !s.bg_in_prep() && s.max_power(0) > 0 && !s.recently_in_combat(3000) &&
+                s.bg_friendly_flag_carrier() != s.guid())
+            {
+                Classic::RecoveryPick const bp = Classic::PickRecovery(s, 50, 60);
+                if (bp.item || bp.hold)
+                {
+                    if (bp.hold)
+                    {
+                        ai.set_last_rule_fired("idle:bg_drink_hold");
+                        return true;
+                    }
+                    if (s.raw().movement.is_mounted && !s.on_vehicle())
+                    {
+                        emit.dismount();
+                        ai.set_last_rule_fired("idle:bg_drink_dismount");
+                        return true;
+                    }
+                    if (s.raw().movement.is_moving)
+                    {
+                        emit.stop_movement();
+                        ai.set_last_rule_fired("idle:bg_drink_stop");
+                        return true;
+                    }
+                    emit.emit(UseItemByEntryIntent{bp.item, ObjectGuid::Empty});
+                    TC_LOG_INFO("playerbot.v2", "[bg_drink] {} {} at {}% mana {}% health", s.name(), bp.drink ? "drinks" : "eats",
+                                s.power_pct(0), s.hp_pct());
+                    ai.set_last_rule_fired("idle:bg_drink");
+                    return true;
+                }
+            }
             if (recovery_safe)
             {
                 if (MaintainOocFood(s, ai, emit))
@@ -17327,6 +17416,16 @@ bool BgDispatch(BotSnapshotView const& s, BotAI& ai,
                     }
                     else
                     {
+                        // Arathi: an attack on a base we do not hold leaves as a group.
+                        if (s.raw().bg.current_type_id == 3 && ord.kind == BgOrd::AttackNode)
+                        {
+                            bool ours = false;
+                            for (auto const& n : s.bg_node_states())
+                                if ((n.x - ord.x) * (n.x - ord.x) + (n.y - ord.y) * (n.y - ord.y) < 30.0f * 30.0f)
+                                    ours = n.owner_team == s.team() && !n.is_contested;
+                            if (!ours && BgGroupUp(s, ai, emit, ord.x, ord.y))
+                                return true;
+                        }
                         // Never alone on a far march (slow classes and healers): join a friend or wait for one.
                         if (ord.kind != BgOrd::PickupFlag && ord.kind != BgOrd::CarryHome && BgNotAlone(s, ai, emit, ord.x, ord.y,
                                                     /*may_wait=*/ord.kind != BgOrd::DefendNode))
