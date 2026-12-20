@@ -3418,6 +3418,11 @@ void WorldBotSpawner::DriveGatherings(uint32 now_ms, std::vector<Anchor> const& 
                 Pt const st = Seat(c, seated, n, r.sit ? kSitRadius : kStandRadius, face);
                 float const sz = cs[i].p->GetMap()->GetHeight(cs[i].p->GetPhaseShift(), st.x, st.y, cz + 4.0f, true, 10.0f);
                 if (sz <= INVALID_HEIGHT || std::fabs(sz - cz) > 3.0f) { ++seated; continue; }   // that seat is a rock or a hole: leave it empty
+                // A seat behind a wall or inside the gate's door (playtest 2026-12-20: bots of the Stormwind gate ring stood inside the
+                // door leaf): the line from the middle of the ring to it, at chest height, must be clear of the map and of gameobjects.
+                if (!cs[i].p->GetMap()->isInLineOfSight(cs[i].p->GetPhaseShift(), c.x, c.y, cz + 1.5f, st.x, st.y, sz + 1.5f,
+                                                        LINEOFSIGHT_ALL_CHECKS, VMAP::ModelIgnoreFlags::Nothing))
+                { ++seated; continue; }
                 board.Set(cs[i].id, Spot{ uint32(ci), ring, st.x, st.y, sz, face, r.sit });
                 r.members.push_back(cs[i].id);
                 cs.erase(cs.begin() + std::ptrdiff_t(i));
