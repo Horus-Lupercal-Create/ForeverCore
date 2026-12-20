@@ -5294,7 +5294,16 @@ void DispatchInCombat(BotAI& ai,
                         victim_at_node = vdx * vdx + vdy * vdy <= 30.0f * 30.0f;
                         break;
                     }
-                if (!victim_at_node)
+                // Not when it is the one being hit: a defender on its way to the node (from the graveyard) that turned its back on
+                // whoever attacked it died walking (Arathi 2026-12-20: 25 of 192 deaths with this rule, 617 leash turns).
+                bool hit_on = false;
+                for (auto const& e : snapshot.raw().combat.nearby_enemies)
+                    if (e.hp > 0 && e.victim == snapshot.guid() && (e.is_player || e.player_owned))
+                    {
+                        float const edx = e.x - bx, edy = e.y - by;
+                        if (edx * edx + edy * edy <= 30.0f * 30.0f) { hit_on = true; break; }
+                    }
+                if (!victim_at_node && !hit_on)
                 {
                     emit.stop_attack();
                     emit.move_to(ord.x, ord.y, ord.z, /*run=*/true);

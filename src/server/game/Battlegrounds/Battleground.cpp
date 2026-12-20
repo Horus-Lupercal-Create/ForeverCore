@@ -20,6 +20,7 @@
 #include "BattlegroundPackets.h"
 #include "BattlegroundScore.h"
 #include "BattlegroundScript.h"
+#include "Chat.h"
 #include "ChatTextBuilder.h"
 #include "Config.h"
 #include "Creature.h"
@@ -905,10 +906,25 @@ void Battleground::EndBattleground(Team winner)
         // Classic 1.60: winners get the win mark spell (3 marks), losers the lose spell (1 mark) after a 10 minute battle (1.8.4)
         if (classicMarks && isBattleground())
         {
+            // The marks come from a create-item spell, whose only notice is the client's loot line: a real player read nothing at the end
+            // of the battle (2026-12-20). A system line says how many marks were won and how many the player now has.
+            uint32 const markItem = classicMarks->MapId == 30 ? 20560u : classicMarks->MapId == 489 ? 20558u : 20559u;
+            uint32 const before = player->GetItemCount(markItem, true);
             if (team == winner)
                 player->CastSpell(player, classicMarks->Win, true);
             else if (GetInProgressDuration() >= 10min)
                 player->CastSpell(player, classicMarks->Lose, true);
+            uint32 const after = player->GetItemCount(markItem, true);
+            if (after > before && player->GetSession() && !player->GetSession()->IsBot())
+                if (ItemTemplate const* tpl = sObjectMgr->GetItemTemplate(markItem))
+                {
+                    LocaleConstant const loc = player->GetSession()->GetSessionDbcLocale();
+                    std::string const name = tpl->GetName(loc);
+                    if (loc == LOCALE_frFR)
+                        ChatHandler(player->GetSession()).PSendSysMessage("Vous recevez %u %s (vous en avez maintenant %u).", after - before, name.c_str(), after);
+                    else
+                        ChatHandler(player->GetSession()).PSendSysMessage("You receive %u %s (you now have %u).", after - before, name.c_str(), after);
+                }
         }
 
         // Classic 1.60: rank points for the battle (winners more, losers less), see classicPvPRankFaction above
