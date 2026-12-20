@@ -121,10 +121,8 @@ INSERT INTO `tmp_fr_ri` (`ID`,`fr`) VALUES
 (4382,'La table du pylône vous permet de combiner des cristaux de puissance verts avec des cristaux de puissance bleus.$B$BD''après le manuel de J.D., cette combinaison peut servir à augmenter votre esprit.'),
 (4383,'La table du pylône vous permet de combiner des cristaux de puissance verts avec des cristaux de puissance rouges.$B$BD''après le manuel de J.D., cette combinaison peut servir à renforcer votre protection contre les dégâts physiques.'),
 (4384,'La table du pylône vous permet de combiner des cristaux de puissance rouges avec des cristaux de puissance bleus.$B$BD''après le manuel de J.D., cette combinaison peut servir à affaiblir les défenses d''un ennemi.'),
-(4385,'La table du pylône vous permet de combiner des cristaux de puissance rouges avec des cristaux de puissance jaunes.$B$BD''après le manuel de J.D., cette combinaison peut servir à créer une grande explosion qui inflige des dégâts à vos ennemis.
-'),
-(4386,'La table du pylône vous permet de combiner des cristaux de puissance bleus avec des cristaux de puissance jaunes.$B$BD''après le manuel de J.D., cette combinaison peut servir à créer un bouclier qui inflige des dégâts aux ennemis.
-'),
+(4385,'La table du pylône vous permet de combiner des cristaux de puissance rouges avec des cristaux de puissance jaunes.$B$BD''après le manuel de J.D., cette combinaison peut servir à créer une grande explosion qui inflige des dégâts à vos ennemis.\n'),
+(4386,'La table du pylône vous permet de combiner des cristaux de puissance bleus avec des cristaux de puissance jaunes.$B$BD''après le manuel de J.D., cette combinaison peut servir à créer un bouclier qui inflige des dégâts aux ennemis.\n'),
 (4401,'Vous avez trouvé une version maladive et corrompue de ce qui ressemble à une chantefleur. Une odeur âcre et malsaine émane de la plante. Elle a désespérément besoin de soins pour retrouver son état normal.'),
 (4403,'Vous avez trouvé une version maladive et corrompue de ce qui ressemble à une fleur-de-vent. Les baies qui pendent de la plante semblent pourries et vénéneuses. Elle a désespérément besoin de soins pour retrouver son état normal.'),
 (4443,'Vous avez trouvé une version maladive et corrompue de ce qui ressemble à une fouetracine. Les racines visibles de la plante semblent dures et coriaces, et une pellicule visqueuse en pend. Elle a désespérément besoin de soins pour retrouver son état normal.'),
@@ -157,15 +155,11 @@ INSERT INTO `tmp_fr_ri` (`ID`,`fr`) VALUES
 (4786,'Un instant, $n...'),
 (4801,'Au Berceau-de-l''Hiver, tu vas combattre de grands félins appelés sabres-de-givre. Ces bêtes ont une vitesse et une ruse incroyables. Si tu veux gagner la vitesse du sabre-de-givre, apporte-moi les E''ko que tu trouves sur eux.$B$BRappelle-toi, tu dois avoir la cache de Mau''ari dans ton inventaire si tu veux chasser les E''ko.'),
 (4802,'Au Berceau-de-l''Hiver, tu vas combattre des créatures égarées appelées furbolgs Tombe-hiver. Par la volonté de leur chef, ils ont gagné une force incroyable. Si tu veux gagner la puissance des Tombe-hiver, apporte-moi les E''ko que tu trouves sur eux.$B$BRappelle-toi, tu dois avoir la cache de Mau''ari dans ton inventaire si tu veux chasser les E''ko.'),
-(4803,'Au Berceau-de-l''Hiver, tu trouveras de grands ours à la peau extrêmement épaisse. Ces ours Dents-d''éclat tirent une grande protection de leur résistance. Si tu veux gagner la résistance au feu, apporte-moi les E''ko que tu trouves sur les Dents-d''éclat.$B$BRappelle-toi, tu dois avoir la cache de Mau''ari dans ton inventaire si tu veux chasser les E''ko.
-'),
-(4804,'Au Berceau-de-l''Hiver, tu vas combattre de grandes créatures volantes appelées Vent-glacial. Ces bêtes maîtrisent la magie du givre. Si tu veux gagner la résistance au givre, apporte-moi les E''ko que tu trouves sur les Vent-glacial.$B$BRappelle-toi, tu dois avoir la cache de Mau''ari dans ton inventaire si tu veux chasser les E''ko.
-'),
-(4805,'Au Berceau-de-l''Hiver, tu vas combattre de grandes créatures appelées yétis Chardon-de-glace. Ces bêtes sont lentes, mais leur épaisse fourrure les protège et leur permet d''esquiver bien des coups. Si tu veux gagner la capacité d''esquiver les attaques, apporte-moi les E''ko que tu trouves sur eux.$B$BRappelle-toi, tu dois avoir la cache de Mau''ari dans ton inventaire si tu veux chasser les E''ko.
-'),
+(4803,'Au Berceau-de-l''Hiver, tu trouveras de grands ours à la peau extrêmement épaisse. Ces ours Dents-d''éclat tirent une grande protection de leur résistance. Si tu veux gagner la résistance au feu, apporte-moi les E''ko que tu trouves sur les Dents-d''éclat.$B$BRappelle-toi, tu dois avoir la cache de Mau''ari dans ton inventaire si tu veux chasser les E''ko.\n'),
+(4804,'Au Berceau-de-l''Hiver, tu vas combattre de grandes créatures volantes appelées Vent-glacial. Ces bêtes maîtrisent la magie du givre. Si tu veux gagner la résistance au givre, apporte-moi les E''ko que tu trouves sur les Vent-glacial.$B$BRappelle-toi, tu dois avoir la cache de Mau''ari dans ton inventaire si tu veux chasser les E''ko.\n'),
+(4805,'Au Berceau-de-l''Hiver, tu vas combattre de grandes créatures appelées yétis Chardon-de-glace. Ces bêtes sont lentes, mais leur épaisse fourrure les protège et leur permet d''esquiver bien des coups. Si tu veux gagner la capacité d''esquiver les attaques, apporte-moi les E''ko que tu trouves sur eux.$B$BRappelle-toi, tu dois avoir la cache de Mau''ari dans ton inventaire si tu veux chasser les E''ko.\n'),
 (4806,'Au Berceau-de-l''Hiver, tu as combattu les grands géants de glace appelés Cogne-givre. Ils disposent d''une puissance et d''une force brutes. Si tu veux gagner la force des Cogne-givre, apporte-moi les E''ko que tu trouves sur eux.$B$BRappelle-toi, tu dois avoir la cache de Mau''ari dans ton inventaire si tu veux chasser les E''ko.'),
-(4807,'Au Berceau-de-l''Hiver, tu vas combattre de puissantes créatures qui semblent posséder un don inné pour la magie. Ces sélénides peuvent utiliser des magies puissantes. Si tu veux augmenter ton intelligence, apporte-moi les E''ko que tu trouves sur les chouettards de là-bas.$B$BRappelle-toi, tu dois avoir la cache de Mau''ari dans ton inventaire si tu veux chasser les E''ko.
-'),
+(4807,'Au Berceau-de-l''Hiver, tu vas combattre de puissantes créatures qui semblent posséder un don inné pour la magie. Ces sélénides peuvent utiliser des magies puissantes. Si tu veux augmenter ton intelligence, apporte-moi les E''ko que tu trouves sur les chouettards de là-bas.$B$BRappelle-toi, tu dois avoir la cache de Mau''ari dans ton inventaire si tu veux chasser les E''ko.\n'),
 (4811,'Qu''avez-vous à signaler sur ce cristal rouge ? Existe-t-il seulement ?'),
 (4904,'Thalia Peau-d''ambre :'),
 (4961,'Vous allez devoir tuer ce démon pour débarrasser l''orbe de sa présence à jamais, $n.'),
@@ -229,8 +223,7 @@ INSERT INTO `tmp_fr_ri` (`ID`,`fr`) VALUES
 (6643,'Malheur à ceux qui tentent le destin dans le Cœur du Magma. La mort y frappe vite, et le châtiment tombe sans pitié.$B$BBien des membres de la Confrérie ont péri en cherchant des noyaux ardents.$B$BOffrez 1 noyau ardent et la faveur de la Confrérie vous sera accordée.'),
 (6644,'La Confrérie du thorium compatit à votre sort, $R. C''est pourquoi Lokthos a reçu le pouvoir de marchander.$B$BOffrez 1 noyau de lave et la faveur de la Confrérie vous sera accordée.'),
 (6645,'Bien des recettes sacrées exigent la peau des animaux favoris de Ragnaros.$B$BOffrez 2 cuirs du Magma, prélevés sur les cadavres fumants des chiens du Magma du Cœur du Magma, et la faveur de la Confrérie vous sera accordée.'),
-(6646,'Les larmes du seigneur du Feu sont une trouvaille bien rare.$B$BOffrez 1 sang de la montagne et la faveur de la Confrérie vous sera accordée. 
-'),
+(6646,'Les larmes du seigneur du Feu sont une trouvaille bien rare.$B$BOffrez 1 sang de la montagne et la faveur de la Confrérie vous sera accordée. \n'),
 (6701,'Cela fait des années que nous menons une guerre de tranchées contre le Syndicat. Ce qui leur manque en talent, ils le compensent par le nombre. Impossible d''en tuer assez vite pour faire baisser leurs effectifs de façon visible !$B$BNous avons découvert que le meilleur moyen de lutter contre leur nombre, c''est de dérober leurs emblèmes. Une fois son emblème volé, le membre déshonoré est « traité » en interne.$B$BFaites-leur les poches et rapportez-moi les emblèmes, à moi ou à l''un des autres gardes.$B$BCommencez par Fort-de-Durn, au sud d''ici.'),
 (6741,'Il me faut plus de débris d''armure, $n ! Vous en avez ?'),
 (6781,'$n, il nous faut plus de débris d''armure pour approvisionner nos troupes !'),
@@ -240,20 +233,8 @@ INSERT INTO `tmp_fr_ri` (`ID`,`fr`) VALUES
 (6826,'Vous avez bien travaillé, $n, mais nous ne faisons que commencer !$b$bMes chevaucheurs de guerre doivent goûter la chair de leurs cibles. Cela garantira une frappe chirurgicale contre nos ennemis !$b$bMa flotte est la deuxième plus puissante de notre commandement aérien. Elle frappera donc les plus puissants de nos adversaires. Pour cela, il lui faut la chair des lieutenants Foudrepique.$b$bFaites vite, $gsoldat:soldate; !'),
 (6827,'J''ai été enfermé pendant des jours dans un trou à rats nain. Vous pouvez être sûr que je veux me venger !$b$bNous devons préparer soigneusement notre plan.$b$bD''abord, mes chevaucheurs de guerre ont besoin de cibles, des cibles prioritaires. Je vais devoir les nourrir avec la chair des commandants Foudrepique. Malheureusement, ces petites vermines sont retranchées loin derrière les lignes ennemies ! Vous avez du pain sur la planche.'),
 (6846,'Mes troupes sont ravitaillées et prêtes à l''assaut. Il ne nous manque que les ordres de Noreg Foudrepique et je les envoie dans la mêlée !'),
-(6861,'J''ai autant hâte que vous d''essayer mon déchiqueteur portable, $r, mais avant de fabriquer le kit, il me faut des matériaux, beaucoup de matériaux ! 
-
-Plus précisément, il me faut une montagne de thorium, de mithril et de fer. Il me faudra aussi une scie à vapeur par unité. Il faudra aller les chercher à la scierie. 
-
-Quand je fouinais par ici (avant ma capture), j''ai remarqué une pile de scies à vapeur au camp de bûcherons Foudrepique. 
-
-Le maître ingénieur Zinfizzlex veut que vous lui apportiez ceci :'),
-(6862,'J''ai autant hâte que vous d''essayer mon déchiqueteur portable, $r, mais avant de fabriquer le kit, il me faut des matériaux, beaucoup de matériaux ! 
-
-Plus précisément, il me faut une montagne de thorium, de mithril et de fer. Il me faudra aussi une scie à vapeur par unité. Il faudra aller les chercher à la scierie. 
-
-Quand je fouinais par ici (avant ma capture), j''ai remarqué une pile de scies à vapeur au camp de bûcherons Foudrepique. 
-
-Le maître ingénieur Zinfizzlex veut que vous lui apportiez ceci :'),
+(6861,'J''ai autant hâte que vous d''essayer mon déchiqueteur portable, $r, mais avant de fabriquer le kit, il me faut des matériaux, beaucoup de matériaux ! \n\nPlus précisément, il me faut une montagne de thorium, de mithril et de fer. Il me faudra aussi une scie à vapeur par unité. Il faudra aller les chercher à la scierie. \n\nQuand je fouinais par ici (avant ma capture), j''ai remarqué une pile de scies à vapeur au camp de bûcherons Foudrepique. \n\nLe maître ingénieur Zinfizzlex veut que vous lui apportiez ceci :'),
+(6862,'J''ai autant hâte que vous d''essayer mon déchiqueteur portable, $r, mais avant de fabriquer le kit, il me faut des matériaux, beaucoup de matériaux ! \n\nPlus précisément, il me faut une montagne de thorium, de mithril et de fer. Il me faudra aussi une scie à vapeur par unité. Il faudra aller les chercher à la scierie. \n\nQuand je fouinais par ici (avant ma capture), j''ai remarqué une pile de scies à vapeur au camp de bûcherons Foudrepique. \n\nLe maître ingénieur Zinfizzlex veut que vous lui apportiez ceci :'),
 (6881,'Le clan Loup-de-givre est protégé par une souillure d''énergie élémentaire. Leurs chamans jouent avec des puissances qui finiront par tous nous détruire si personne ne les arrête.$B$BLes dégâts sont devenus trop grands pour que le Cercle puisse les maîtriser ! Il faut appeler Ivus à notre secours.$B$BLes soldats Loup-de-givre portent des charmes élémentaires appelés cristaux de tempête. Nous pouvons nous servir de ces charmes pour invoquer Ivus. Partez récupérer ces cristaux, $n !'),
 (6941,'Il faut s''occuper des unités d''élite Loup-de-givre qui gardent les lignes, $gsoldat:soldate; ! Je vous charge d''éclaircir les rangs de ce troupeau de sauvages. Rapportez-moi les médailles de leurs lieutenants et de leurs légionnaires. Quand j''estimerai qu''on s''est occupé de suffisamment de cette racaille, je lancerai la frappe aérienne.'),
 (6942,'Mes griffons sont prêts à frapper les lignes de front, mais ils ne peuvent pas attaquer tant que ces lignes ne sont pas éclaircies.$B$BLes guerriers Loup-de-givre chargés de tenir le front portent fièrement des médailles de service sur la poitrine. Arrachez ces médailles de leurs cadavres pourris et rapportez-les ici.$B$BQuand le front sera suffisamment éclairci, je donnerai l''ordre de décoller ! La mort venue du ciel !'),
@@ -271,8 +252,7 @@ Le maître ingénieur Zinfizzlex veut que vous lui apportiez ceci :'),
 (7169,'Toute la base bruisse de vos exploits au champ de la Discorde ! Vous avez porté de rudes coups à notre ennemi, au point de briser son moral ! Pour cela, vous avez gagné un grade d''honneur parmi les Foudrepique.$B$BPrésentez votre insigne.'),
 (7170,'Il faut que je sache, $n. Quand vous regardez l''ennemi droit dans les yeux, y voyez-vous de la peur ? Est-ce qu''ils tremblent en votre présence ? Ils doivent comprendre qu''ils sont vaincus !$B$BVous avez gagné la vénération de la Garde. Présentez votre insigne !'),
 (7171,'Devant moi se tient $gun héros exalté:une héroïne exaltée; de l''Alliance.$B$B<Le lieutenant Haggerdin salue.>$B$BRares sont ceux qui ont gagné un tel grade parmi les Foudrepique. J''ai vu l''ennemi tomber devant vous. J''ai vu sa résolution s''effondrer en votre présence. Quand vous entrez dans la mêlée, vous devenez la lueur d''espoir de nos forces !$B$BPrésentez votre insigne.'),
-(7172,'Faites-leur entendre votre voix, $gcommandant:commandante; $n ! Qu''ils connaissent la peur. Montrez-leur la puissance que les Foudrepique ont dans leurs rangs !$B$BPrésentez votre insigne.
-'),
+(7172,'Faites-leur entendre votre voix, $gcommandant:commandante; $n ! Qu''ils connaissent la peur. Montrez-leur la puissance que les Foudrepique ont dans leurs rangs !$B$BPrésentez votre insigne.\n'),
 (7281,'Comme il doit souffrir de rester parmi les vivants alors que son frère bien-aimé s''est élevé à la perfection.'),
 (7282,'C''est le cœur lourd que je donne un tel ordre, $gsoldat:soldate;.'),
 (7301,'Quelque chose qui pourrait m''intéresser ?'),
@@ -287,8 +267,7 @@ Le maître ingénieur Zinfizzlex veut que vous lui apportiez ceci :'),
 (7366,'Benedictus ! Je ne suis qu''un grain de poussière dans l''ombre de sa grandeur. Gloire à lui !'),
 (7382,'Avez-vous tué Korra le Ragesang, $c ? Les éclaireurs l''ont signalé aux alentours du champ de la Discorde.'),
 (7385,'Vous pouvez offrir de plus grandes quantités du sang prélevé sur nos ennemis. J''accepterai volontiers des offrandes au gallon, $n.'),
-(7386,'Il peut arriver que vous restiez engagé dans la bataille pendant des jours ou des semaines. Pendant ces longues périodes, vous risquez d''amasser de gros amas de cristaux de tempête des Loup-de-givre.$B$BLe Cercle accepte de telles offrandes, $n. 
-'),
+(7386,'Il peut arriver que vous restiez engagé dans la bataille pendant des jours ou des semaines. Pendant ces longues périodes, vous risquez d''amasser de gros amas de cristaux de tempête des Loup-de-givre.$B$BLe Cercle accepte de telles offrandes, $n. \n'),
 (7401,'Je fais dans l''ironie en gros, $gsoldat:soldate;.'),
 (7402,'Il vous faut une pince pour arracher les dents ?'),
 (7421,'Ils cherchent à nous exterminer ? C''est eux qui seront exterminés.'),
@@ -441,18 +420,15 @@ Le maître ingénieur Zinfizzlex veut que vous lui apportiez ceci :'),
 (8164,'$n, les Profanateurs vous confient une mission permanente : retourner au bassin Arathi, vous procurer d''autres caisses de ressources et me les rapporter.'),
 (8165,'$n, les Profanateurs vous confient une mission permanente : retourner au bassin Arathi, vous procurer d''autres caisses de ressources et me les rapporter.'),
 (8184,'Zanza peut créer les anciens enchantements trolls avec les bons composants. $B$BLe premier est une idole hakkari primordiale, qu''il faut prendre sur les plus puissants lieutenants de Hakkar : Jin''do et le seigneur sanglant.$B$BLe second est une poupée vaudou percée. On en trouve dans les tas de détritus qui jonchent cet endroit infâme. Fouillez les tas de hoodoo maudits.$B$BApportez-moi ces choses et je créerai pour vous un puissant enchantement !'),
-(8185,'Zanza peut créer les anciens enchantements trolls avec les bons composants.$B$BLe premier est une idole hakkari primordiale, qu''il faut prendre sur les plus puissants lieutenants de Hakkar : Jin''do et le seigneur sanglant.$B$BLe second est une poupée vaudou percée. On en trouve dans les tas de détritus qui jonchent cet endroit infâme. Fouillez les tas de hoodoo maudits.$B$BApportez-moi ces choses et je créerai pour vous un puissant enchantement !
-'),
+(8185,'Zanza peut créer les anciens enchantements trolls avec les bons composants.$B$BLe premier est une idole hakkari primordiale, qu''il faut prendre sur les plus puissants lieutenants de Hakkar : Jin''do et le seigneur sanglant.$B$BLe second est une poupée vaudou percée. On en trouve dans les tas de détritus qui jonchent cet endroit infâme. Fouillez les tas de hoodoo maudits.$B$BApportez-moi ces choses et je créerai pour vous un puissant enchantement !\n'),
 (8186,'Zanza peut créer les anciens enchantements trolls avec les bons composants. $B$BLe premier est une idole hakkari primordiale, qu''il faut prendre sur les plus puissants lieutenants de Hakkar : Jin''do et le seigneur sanglant.$B$BLe second est une poupée vaudou percée. On en trouve dans les tas de détritus qui jonchent cet endroit infâme. Fouillez les tas de hoodoo maudits.$B$BApportez-moi ces choses et je créerai pour vous un puissant enchantement !'),
-(8187,'Zanza peut créer les anciens enchantements trolls avec les bons composants.$B$BLe premier est une idole hakkari primordiale, qu''il faut prendre sur les plus puissants lieutenants de Hakkar : Jin''do et le seigneur sanglant.$B$BLe second est une poupée vaudou percée. On en trouve dans les tas de détritus qui jonchent cet endroit infâme. Fouillez les tas de hoodoo maudits.$B$BApportez-moi ces choses et je créerai pour vous un puissant enchantement !
-'),
+(8187,'Zanza peut créer les anciens enchantements trolls avec les bons composants.$B$BLe premier est une idole hakkari primordiale, qu''il faut prendre sur les plus puissants lieutenants de Hakkar : Jin''do et le seigneur sanglant.$B$BLe second est une poupée vaudou percée. On en trouve dans les tas de détritus qui jonchent cet endroit infâme. Fouillez les tas de hoodoo maudits.$B$BApportez-moi ces choses et je créerai pour vous un puissant enchantement !\n'),
 (8188,'Zanza peut créer les anciens enchantements trolls avec les bons composants. $B$BLe premier est une idole hakkari primordiale, qu''il faut prendre sur les plus puissants lieutenants de Hakkar : Jin''do et le seigneur sanglant.$B$BLe second est une poupée vaudou percée. On en trouve dans les tas de détritus qui jonchent cet endroit infâme. Fouillez les tas de hoodoo maudits.$B$BApportez-moi ces choses et je créerai pour vous un puissant enchantement !'),
 (8189,'Zanza peut créer les anciens enchantements trolls avec les bons composants. $B$BLe premier est une idole hakkari primordiale, qu''il faut prendre sur les plus puissants lieutenants de Hakkar : Jin''do et le seigneur sanglant.$B$BLe second est une poupée vaudou percée. On en trouve dans les tas de détritus qui jonchent cet endroit infâme. Fouillez les tas de hoodoo maudits.$B$BApportez-moi ces choses et je créerai pour vous un puissant enchantement !'),
 (8190,'Zanza peut créer les anciens enchantements trolls avec les bons composants. $B$BLe premier est une idole hakkari primordiale, qu''il faut prendre sur les plus puissants lieutenants de Hakkar : Jin''do et le seigneur sanglant.$B$BLe second est une poupée vaudou percée. On en trouve dans les tas de détritus qui jonchent cet endroit infâme. Fouillez les tas de hoodoo maudits.$B$BApportez-moi ces choses et je créerai pour vous un puissant enchantement !'),
 (8191,'Zanza peut créer les anciens enchantements trolls avec les bons composants. $B$BLe premier est une idole hakkari primordiale, qu''il faut prendre sur les plus puissants lieutenants de Hakkar : Jin''do et le seigneur sanglant.$B$BLe second est une poupée vaudou percée. On en trouve dans les tas de détritus qui jonchent cet endroit infâme. Fouillez les tas de hoodoo maudits.$B$BApportez-moi ces choses et je créerai pour vous un puissant enchantement !'),
 (8192,'Zanza peut créer les anciens enchantements trolls avec les bons composants. $B$BLe premier est une idole hakkari primordiale, qu''il faut prendre sur les plus puissants lieutenants de Hakkar : Jin''do et le seigneur sanglant.$B$BLe second est une poupée vaudou percée. On en trouve dans les tas de détritus qui jonchent cet endroit infâme. Fouillez les tas de hoodoo maudits.$B$BApportez-moi ces choses et je créerai pour vous un puissant enchantement !'),
-(8193,'Aujourd''hui, entre 14 h et 16 h, nous organisons un concours pour désigner le plus grand pêcheur de tous ! Il suffit d''être la PREMIÈRE PERSONNE à m''apporter 40 poissons savoureux pêchés dans les bancs de poissons savoureux le long de la côte de Strangleronce, avant tout le monde, et vous serez $gproclamé:proclamée; $gmaître pêcheur:maîtresse pêcheuse; ! $B$B Si vous n''êtes pas la première personne à m''apporter 40 poissons, mon apprentie ici présente vous récompensera quand même en argent pour chaque lot de 5 poissons savoureux que vous lui apporterez.$B$B Oh, et ne traînez pas, les poissons savoureux s''abîment vite !
-'),
+(8193,'Aujourd''hui, entre 14 h et 16 h, nous organisons un concours pour désigner le plus grand pêcheur de tous ! Il suffit d''être la PREMIÈRE PERSONNE à m''apporter 40 poissons savoureux pêchés dans les bancs de poissons savoureux le long de la côte de Strangleronce, avant tout le monde, et vous serez $gproclamé:proclamée; $gmaître pêcheur:maîtresse pêcheuse; ! $B$B Si vous n''êtes pas la première personne à m''apporter 40 poissons, mon apprentie ici présente vous récompensera quand même en argent pour chaque lot de 5 poissons savoureux que vous lui apporterez.$B$B Oh, et ne traînez pas, les poissons savoureux s''abîment vite !\n'),
 (8194,'Même si nous avons déjà un gagnant, je vous achèterai quand même vos poissons savoureux à un prix raisonnable. Qu''en dites-vous ?'),
 (8195,'Je cherche les Parangons de puissance qu''on appelle les pièces des tribus. C''est la monnaie qu''utilisent les divers habitants de Zul''Gurub, et chacune est imprégnée d''un mojo subtil mais puissant.$B$BIl en existe neuf sortes différentes. Certaines sont recherchées par mes compatriotes pour les diverses armures qu''ils offrent aux héros des Zandalar. Si vous en avez en trop, je vous échangerai un de nos jetons d''honneur contre un lot de trois. Vous pourrez utiliser ces jetons auprès de Rin''wosho le marchand ; il propose à nos héros des objets spéciaux en échange.'),
 (8196,'La très puissante mangue d''essence pousse sur bon nombre d''îles des mers du Sud. Une seule mangue revigore ceux qui la mangent, aussi bien physiquement que mentalement. Si vous n''en avez jamais mangé, vous vous privez de quelque chose !$B$BNous en avons assez ici sur l''île pour vous en offrir une poignée en échange d''un jeton d''honneur Zandalar. Parlez à Vinchaxa si vous devez apprendre comment obtenir des jetons ; sinon, passons aux affaires !'),
@@ -464,8 +440,7 @@ Le maître ingénieur Zinfizzlex veut que vous lui apportiez ceci :'),
 (8238,'Je cherche les Parangons de puissance qu''on appelle les pièces des tribus. C''est la monnaie qu''utilisent les divers habitants de Zul''Gurub, et chacune est imprégnée d''un mojo subtil mais puissant.$B$BIl en existe neuf sortes différentes. Certaines sont recherchées par mes compatriotes pour les diverses armures qu''ils offrent aux héros des Zandalar. Si vous en avez en trop, je vous échangerai un de nos jetons d''honneur contre un lot de trois. Vous pourrez utiliser ces jetons auprès de Rin''wosho le marchand ; il propose à nos héros des objets spéciaux en échange.'),
 (8239,'Je cherche les Parangons de puissance qu''on appelle les pièces des tribus. C''est la monnaie qu''utilisent les divers habitants de Zul''Gurub, et chacune est imprégnée d''un mojo subtil mais puissant.$B$BIl en existe neuf sortes différentes. Certaines sont recherchées par mes compatriotes pour les diverses armures qu''ils offrent aux héros des Zandalar. Si vous en avez en trop, je vous échangerai un de nos jetons d''honneur contre un lot de trois. Vous pourrez utiliser ces jetons auprès de Rin''wosho le marchand ; il propose à nos héros des objets spéciaux en échange.'),
 (8241,'Ne gaspillons pas mon précieux temps en bavardages, $r. Il est temps de nous concentrer sur la reconstitution de notre réserve de fondant ardent, qui s''amenuise.$B$BVoici ce qu''il me faut de votre part :$B$B* Des écailles d''incendosaure.$B$B* Des barres de fer.$B$B* Du charbon.$B$BJe prendrai tout ce que vous pourrez m''offrir !$B$BEt vous avez intérêt à faire vite si vous voulez vous faire bien voir de la Confrérie.'),
-(8242,'Ne gaspillons pas mon précieux temps en bavardages, $r. Il est temps de nous concentrer sur la reconstitution de notre réserve de fondant ardent, qui s''amenuise.$B$BVoici ce qu''il me faut de votre part :$B$B* Des écailles d''incendosaure.$B$B* Du cuir lourd.$B$B* Du charbon.$B$BJe prendrai tout ce que vous pourrez m''offrir !$B$BEt vous avez intérêt à faire vite si vous voulez vous faire bien voir de la Confrérie.
-'),
+(8242,'Ne gaspillons pas mon précieux temps en bavardages, $r. Il est temps de nous concentrer sur la reconstitution de notre réserve de fondant ardent, qui s''amenuise.$B$BVoici ce qu''il me faut de votre part :$B$B* Des écailles d''incendosaure.$B$B* Du cuir lourd.$B$B* Du charbon.$B$BJe prendrai tout ce que vous pourrez m''offrir !$B$BEt vous avez intérêt à faire vite si vous voulez vous faire bien voir de la Confrérie.\n'),
 (8243,'Avec votre nouveau rang au sein de la tribu, vous avez accès à quelques-uns de nos breuvages les plus puissants. Voyez... ces breuvages sont riches en mojo, bénis par Zanza et dignes d''aventuriers de tous horizons !$B$BJe vous laisse en choisir un parmi les trois que je propose ; en échange, j''exige un jeton d''honneur Zandalar. Notez que les effets d''un seul d''entre eux peuvent parcourir votre esprit à la fois.$B$BDites-moi quand vous serez $gprêt:prête; à marchander !'),
 (8246,'$n, pour quelqu''un d''aussi $gexalté:exaltée; que vous chez les Zandalar, j''ai quelque chose de très spécial. Tout droit de notre patrie des mers du Sud... les sceaux des Zandalar ! Ces sceaux servent à améliorer n''importe quelle pièce d''épaules que vous possédez. Que vous cherchiez la puissance, le mojo ou la sérénité, j''ai ce qu''il vous faut !$b$bJe demande quinze jetons d''honneur Zandalar en échange du sceau de votre choix. Si vous avez les jetons, je suis prêt à conclure l''affaire !'),
 (8249,'Mes voleurs doivent perfectionner leur crochetage, et il me faut des serrures assez difficiles ; ce que Zan nous fabrique ne convient qu''aux néophytes les plus débutants.$b$bJe vous propose un marché : si vous m''apportez 5 boîtes de camelote lourdes, je vous fournirai quelques-uns des meilleurs couteaux de lancer que les voleurs aient jamais connus.$b$bVous pouvez ouvrir les boîtes et les fouiller, mais il faudra y laisser au moins quelques pièces... même un voleur en formation a besoin de motivation.'),
@@ -621,8 +596,7 @@ Le maître ingénieur Zinfizzlex veut que vous lui apportiez ceci :'),
 (9125,'Vous avez fait un travail exemplaire avec le premier ballot, $n. Si vous en avez d''autres, je les prends maintenant. Pour chaque ballot que vous me remettrez, je vous récompenserai avec un autre insigne.'),
 (9127,'Dans mon métier, on n''a jamais trop de fragments d''os, $n. Chaque fois que vous en aurez en trop, apportez-les-moi et je vous récompenserai avec un autre insigne.'),
 (9129,'À vrai dire, je me sers de ces noyaux pour fabriquer l''armure Givrefeu. C''est l''armure que portent les mages qui combattent à Naxxramas. Sans vous et les gens comme vous, nous serions sans aucun doute en train de perdre cette guerre.$b$bCela dit, apportez-moi d''autres noyaux et je vous accorderai d''autres insignes.'),
-(9132,'Pour chaque brassée de débris, je vous donne un insigne ; plus il y en a, mieux c''est. Maintenant, disparaissez de ma vue avant que je vous coupe en deux !
-'),
+(9132,'Pour chaque brassée de débris, je vous donne un insigne ; plus il y en a, mieux c''est. Maintenant, disparaissez de ma vue avant que je vous coupe en deux !\n'),
 (9137,'Pour chaque botte de frondes que vous me livrerez, je vous paierai avec l''insigne de votre choix, de l''Aube ou de la Croisade.$B$BLes insignes peuvent être remis à l''intendant contre diverses récompenses.'),
 (9142,'Vous connaissez la chanson, gamin. Un jeton de bravoure vous vaut une commission d''artisan.'),
 (9165,'Nom, grade et matricule !'),
@@ -791,11 +765,7 @@ Le maître ingénieur Zinfizzlex veut que vous lui apportiez ceci :'),
 (91908,'Encore une livraison ! Fantastique. Posez-la là-bas près du tas et nous pourrons parler de votre rémunération.'),
 (91923,'Avez-vous trouvé Celastrus ?'),
 (92009,'Vous n''êtes pas $gpassé:passée; par le Berceau-de-l''Hiver non plus, hein ? Pas grave, j''ai largement de quoi faire par ici en attendant !'),
-(92011,'<Kaylaena parle toute seule en fouillant son atelier.>
-
-... Où est-ce que j''ai mis cette micro-clé ?
-
-Oh, ne faites pas attention à moi, j''ai déjà stabilisé les cellules de mana. La clé, c''est pour le PROCHAIN travail !'),
+(92011,'<Kaylaena parle toute seule en fouillant son atelier.>\n\n... Où est-ce que j''ai mis cette micro-clé ?\n\nOh, ne faites pas attention à moi, j''ai déjà stabilisé les cellules de mana. La clé, c''est pour le PROCHAIN travail !'),
 (92017,'Les hippogriffes cèdent leurs plumes sans difficulté, mais soyez $gprudent:prudente; : les chimères sont sujettes à la corruption, attirées qu''elles sont par les vapeurs sulfureuses. Elles peuvent être deux fois plus féroces que les oiseaux plus petits.'),
 (92020,'Qu''est-ce que c''est que ce livre ?'),
 (92065,'Mon sang bout quand je pense aux souffrances que nous avons endurées de la main de Varrox. Son règne sur les Legashi doit prendre fin.'),
@@ -842,9 +812,7 @@ Oh, ne faites pas attention à moi, j''ai déjà stabilisé les cellules de mana
 (93041,'Je ne m''attendais pas à vous revoir si tôt. C''est un mauvais présage ?'),
 (93044,'Faites vite, $n. Nerlokh ne doit pas rester longtemps sans surveillance.'),
 (93066,'Ah. Vous devez être l''étranger qui rend des services à Orgrul.$B$BQuelle chance vous avez d''être aussi $gnul:nulle; pour vous faufiler. Si mes éclaireurs ne vous avaient pas vu traîner vos gros sabots pour son compte, votre tête serait sur une pique ensanglantée.'),
-(93176,'Je dois dire, quand même, que rien ne vaut le frisson de découvrir de nouveaux spécimens. Autrefois, je prenais plaisir à fouiller pour les trouver dans toutes sortes de boue et de crasse, mais j''en ai rarement l''occasion de nos jours.
-
-En ce sens, ma petite couvée est à la fois une bénédiction et une malédiction. Comme elle demande énormément d''attention, je ne peux pas m''éloigner du marais.'),
+(93176,'Je dois dire, quand même, que rien ne vaut le frisson de découvrir de nouveaux spécimens. Autrefois, je prenais plaisir à fouiller pour les trouver dans toutes sortes de boue et de crasse, mais j''en ai rarement l''occasion de nos jours.\n\nEn ce sens, ma petite couvée est à la fois une bénédiction et une malédiction. Comme elle demande énormément d''attention, je ne peux pas m''éloigner du marais.'),
 (93197,'On dirait que vous avez quelque chose pour moi !'),
 (93224,'Êtes-vous $grevenu:revenue; avec les totems ?'),
 (93225,'Êtes-vous $grevenu:revenue; avec les totems ?'),
@@ -867,9 +835,7 @@ En ce sens, ma petite couvée est à la fois une bénédiction et une malédicti
 (93574,'<Kog''thug a une lame sur votre gorge avant que vous ayez pu dire un mot.>'),
 (93604,'Toi revenu ? Toi apporter sang, ou Kog''thug verser le tien !'),
 (93606,'<Quolga vous regarde d''un air perplexe, en louchant presque.>$B$BQuoi toi vouloir à Quolga ? Kog''thug t''envoyer aussi ?'),
-(93609,'<Mithera regarde vers les jardins. Elle ne vous a pas $gvu:vue; approcher, du moins pas avant que vous entriez dans son champ de vision.>
-
-Rebonjour, $n. Je suis heureuse de vous revoir, même si je suppose que vous n''apportez pas de bonnes nouvelles.'),
+(93609,'<Mithera regarde vers les jardins. Elle ne vous a pas $gvu:vue; approcher, du moins pas avant que vous entriez dans son champ de vision.>\n\nRebonjour, $n. Je suis heureuse de vous revoir, même si je suppose que vous n''apportez pas de bonnes nouvelles.'),
 (93615,'Avez-vous trouvé mes petits ?'),
 (93617,'Nous ne sommes plus de simples proies !'),
 (93644,'Vous avez besoin de quelque chose ?'),
@@ -885,12 +851,7 @@ Rebonjour, $n. Je suis heureuse de vous revoir, même si je suppose que vous n''
 (93833,'Les chouettes, élégantes et sereines, sont capables d''ôter la vie en un instant avec férocité. Sois sur tes gardes !'),
 (93834,'Difficiles à voir avant de marcher dessus, et là, elles filent !'),
 (93862,'Vous venez chercher ou déposer ?'),
-(93925,'Toi montrer force, mais confiance venir lentement. Certains regardent encore avec yeux durs. Moi pouvoir aider toi gagner leur approbation.
-
-Les Mort-bois portent des cordons enfilés de fines perles de terre rare, de pierres lisses et de durs présents de la montagne. Ces perles marquent le rang dans leur tribu. Apporte-moi ces signes pour prouver tes actes.
-
-Pour chaque lot de huit perles que tu apportes, ton nom pèsera plus chez nous.
-Va maintenant, et que le bois voie ta volonté.'),
+(93925,'Toi montrer force, mais confiance venir lentement. Certains regardent encore avec yeux durs. Moi pouvoir aider toi gagner leur approbation.\n\nLes Mort-bois portent des cordons enfilés de fines perles de terre rare, de pierres lisses et de durs présents de la montagne. Ces perles marquent le rang dans leur tribu. Apporte-moi ces signes pour prouver tes actes.\n\nPour chaque lot de huit perles que tu apportes, ton nom pèsera plus chez nous.\nVa maintenant, et que le bois voie ta volonté.'),
 (94004,'Quoi ?'),
 (94212,'Venez, réchauffez-vous près du feu.'),
 (94213,'Bonjour, $R. J''apprécie la compagnie, mais mon attention est ailleurs. Si nous n''avons pas d''affaires à traiter, passez votre chemin, je vous prie.'),
@@ -1038,11 +999,7 @@ Va maintenant, et que le bois voie ta volonté.'),
 (94890,'Quel meilleur rapport qu''une victoire totale ?'),
 (94891,'Votre expédition a été un succès, j''espère ?'),
 (94892,'Avez-vous trouvé le maréchal ?'),
-(94893,'Je suppose que ce n''était qu''une question de temps avant que quelqu''un vienne poser des questions sur Ryan. 
-
-Quand sa famille a été tuée pendant l''invasion des orcs, quelque chose a changé en lui. Sa vendetta contre la Horde est passée du sens du devoir à une haine dévorante. J''ai essayé de le convaincre de venir vivre avec mes parents et moi ici, à Hurlevent, mais il n''a pas voulu bouger. Il a juré de rester jusqu''à avoir purgé son foyer des orcs.
-
-Nous ne nous sommes plus parlé depuis.'),
+(94893,'Je suppose que ce n''était qu''une question de temps avant que quelqu''un vienne poser des questions sur Ryan. \n\nQuand sa famille a été tuée pendant l''invasion des orcs, quelque chose a changé en lui. Sa vendetta contre la Horde est passée du sens du devoir à une haine dévorante. J''ai essayé de le convaincre de venir vivre avec mes parents et moi ici, à Hurlevent, mais il n''a pas voulu bouger. Il a juré de rester jusqu''à avoir purgé son foyer des orcs.\n\nNous ne nous sommes plus parlé depuis.'),
 (94894,'Des nouvelles de Farholde, hein ? Après tout ce temps, le chevalier-commandant a-t-il enfin entendu raison ?'),
 (94923,'Ooh... Ellie va être tellement en colère si elle découvre que j''ai perdu ce chapeau.'),
 (94925,'Les lions chassent en meute, $c. Prenez garde à ne pas vous faire encercler.'),
@@ -1094,35 +1051,19 @@ Nous ne nous sommes plus parlé depuis.'),
 (95288,'Comment se passe l''entraînement ? C''est juste trancher quelques gorges. J''ai de grands espoirs pour toi, gamin.'),
 (95293,'T''as de la chance que j''te fende pas de la proue à la poupe pour avoir mis les pieds sur mon navire, marin d''eau douce ! Donne-moi une seule raison de pas te faire passer sous la quille tout de suite !'),
 (95296,'Une livraison du port de Mèche-poudre, hein ? Et de la part de Friz, en plus. Bonne chance avec ça, mon pote. Faut se lever de bonne heure pour me la faire, celle-là !'),
-(95317,'Beurk, les odeurs qui sortent de ce coin me brûlent les narines. On dirait qu''il y a quatre zones distinctes en activité dans ce camp de démonistes, mais je n''arrive pas à m''approcher assez pour voir ce qu''ils y font.
-
-J''espère que vous trouverez quelque chose qui nous dira ce qu''ils fabriquent ici. Ces invocateurs de démons n''ont pas l''air très malins.
-
-Quoi qu''ils fassent, ce n''est certainement pas naturel, raison de plus pour les faire déguerpir au plus vite.'),
-(95318,'Ah, vous voilà de retour.
-
-<Gangrepichenette ricane de plaisir.>
-
-Dites-moi, ces hurlements que j''entends ont-ils un rapport avec la petite tâche que je vous ai confiée ?'),
+(95317,'Beurk, les odeurs qui sortent de ce coin me brûlent les narines. On dirait qu''il y a quatre zones distinctes en activité dans ce camp de démonistes, mais je n''arrive pas à m''approcher assez pour voir ce qu''ils y font.\n\nJ''espère que vous trouverez quelque chose qui nous dira ce qu''ils fabriquent ici. Ces invocateurs de démons n''ont pas l''air très malins.\n\nQuoi qu''ils fassent, ce n''est certainement pas naturel, raison de plus pour les faire déguerpir au plus vite.'),
+(95318,'Ah, vous voilà de retour.\n\n<Gangrepichenette ricane de plaisir.>\n\nDites-moi, ces hurlements que j''entends ont-ils un rapport avec la petite tâche que je vous ai confiée ?'),
 (95319,'Vous m''avez apporté les cristaux ?'),
 (95321,'O-oh ! $gJustement le:Justement la; $r que je cherchais !'),
 (95326,'Alors ? Vous avez découvert qui a pris mes affaires ?'),
 (95327,'Ce serait pas une livraison de Ruzzgot s''il y avait pas un peu de sang dessus. Je suppose que vous vous êtes bien $gamusé:amusée; ?'),
 (95328,'Vous avez quelque chose pour moi, $C ?'),
 (95330,'On dirait que vous avez une livraison pour moi.'),
-(95378,'Vous êtes de retour ? Déjà ?
-
-Vous les avez tués ?
-
-J''ai eu l''impression que les protections de la cage se sont dissipées, mais je suis enfermé ici depuis si longtemps que c''est difficile à dire. Surtout avec toute cette énergie gangrenée autour.'),
-(95380,'C''est toi, foule-la-terre ? Tu as une mine affreuse, et bien plus couverte de vase qu''avant.
-
-Mais j''espère que tu as apporté la vase, hein ?'),
+(95378,'Vous êtes de retour ? Déjà ?\n\nVous les avez tués ?\n\nJ''ai eu l''impression que les protections de la cage se sont dissipées, mais je suis enfermé ici depuis si longtemps que c''est difficile à dire. Surtout avec toute cette énergie gangrenée autour.'),
+(95380,'C''est toi, foule-la-terre ? Tu as une mine affreuse, et bien plus couverte de vase qu''avant.\n\nMais j''espère que tu as apporté la vase, hein ?'),
 (95383,'Beurk, pas besoin de me dire d''où vous venez. Vous empestez le port de Mèche-poudre.'),
 (95418,'Alors, le Marteau du crépuscule a trouvé quelque chose dans la terre ? Vous avez eu raison de bannir ce mal, $n. Si ça intéresse ces fanatiques, il ne faut pas s''y fier.'),
-(95420,'<L''ogre massif vous rote au visage.>
-
-Quoi minuscule créature apporter à Clugfist ?'),
+(95420,'<L''ogre massif vous rote au visage.>\n\nQuoi minuscule créature apporter à Clugfist ?'),
 (95424,'Toi pas écraser, toi pas rester !'),
 (95425,'Toi vouloir quoi ? Apporte Cogne-crâne maintenant !'),
 (95426,'Alors... ? Du succès avec ces fournitures ?'),
@@ -1141,17 +1082,11 @@ Quoi minuscule créature apporter à Clugfist ?'),
 (95646,'Ces eaux abritent une vie unique, dans une saumure qui donne autant qu''elle prend.'),
 (95682,'Nous sommes ici pour accomplir une tâche importante. Si vous pouvez aider, prouvez-le.'),
 (95697,'Sangliers d''élevage, rampants d''élevage... et quoi ensuite, des raptors d''élevage ?'),
-(95748,'Avez-vous trouvé la tablette ?
-
-J''espère que les Scalpessang ne vous ont pas causé trop d''ennuis. S''ils l''ont fait, j''espère que vous les avez tués pour ça.'),
+(95748,'Avez-vous trouvé la tablette ?\n\nJ''espère que les Scalpessang ne vous ont pas causé trop d''ennuis. S''ils l''ont fait, j''espère que vous les avez tués pour ça.'),
 (95769,'Du succès avec cette étoffe runique ?'),
 (95775,'$n ! Vous voilà de retour indemne, et à peu près en un seul morceau, semble-t-il. Venez vous asseoir et dites-moi : vous êtes-vous $gaventuré:aventurée; dans les ruines de la Cité engloutie ?'),
-(95787,'Je me demande si mes amis de la Ligue des explorateurs ont eu vent de cette île surgie des flots...
-
-Oh ! $n, vous voilà de retour. Avez-vous visité les ruines trolls ? Avez-vous trouvé de nouvelles légendes ?'),
-(95788,'Êtes-vous $gallé:allée; dans la légendaire Cité engloutie ? Qu''avez-vous trouvé ?
-
-Venez, je veux entendre tout ce que vous avez vu, dans les moindres détails, si vous avez le temps.'),
+(95787,'Je me demande si mes amis de la Ligue des explorateurs ont eu vent de cette île surgie des flots...\n\nOh ! $n, vous voilà de retour. Avez-vous visité les ruines trolls ? Avez-vous trouvé de nouvelles légendes ?'),
+(95788,'Êtes-vous $gallé:allée; dans la légendaire Cité engloutie ? Qu''avez-vous trouvé ?\n\nVenez, je veux entendre tout ce que vous avez vu, dans les moindres détails, si vous avez le temps.'),
 (95793,'Chaque démon qui tombe nous rapproche un peu plus de la paix dans ces montagnes.'),
 (95803,'Pourquoi vous adressez-vous à moi, $C ?'),
 (95805,'<La fumée de l''encens s''élève vers le ciel.>'),
@@ -1162,12 +1097,8 @@ Venez, je veux entendre tout ce que vous avez vu, dans les moindres détails, si
 (95885,'<La pierre d''offrande est d''un calme inquiétant.>'),
 (95912,'La menace orque semble sans fin, et la détermination de nos soldats faiblit. Si nous ne faisons pas bientôt quelque chose contre leurs chefs, je crains que ce combat soit fini avant même d''avoir commencé.'),
 (95913,'<Tessa ne lève pas les yeux, tandis qu''elle essaie désespérément d''endormir son bébé qui pleure.>$B$BChut, chut. $GLe gentil et fort:La gentille et forte; $c va nous aider pendant que papa est parti.'),
-(95926,'Bonjour, je peux vous aider ? Ah oui, $n.
-
-Pardonnez-moi, j''avais oublié votre course. Êtes-vous $grevenu:revenue; avec le fragment de cristal ?'),
-(95928,'Avez-vous apporté les cristaux ? J''ai lu les rapports d''un de nos confrères qui est passé par là. Il dit avoir vu des « raptors élémentaires ».
-
-De toute ma vie, je n''ai jamais rien vu de tel, mais je sens qu''il doit y avoir un lien entre les cristaux et ces créatures.'),
+(95926,'Bonjour, je peux vous aider ? Ah oui, $n.\n\nPardonnez-moi, j''avais oublié votre course. Êtes-vous $grevenu:revenue; avec le fragment de cristal ?'),
+(95928,'Avez-vous apporté les cristaux ? J''ai lu les rapports d''un de nos confrères qui est passé par là. Il dit avoir vu des « raptors élémentaires ».\n\nDe toute ma vie, je n''ai jamais rien vu de tel, mais je sens qu''il doit y avoir un lien entre les cristaux et ces créatures.'),
 (95934,'Pour être honnête, je ne suis pas sûr qu''on puisse arracher la draconia cubique du sol à mains nues. Si vous avez du mal à en obtenir, revenez ici et je vous prêterai de la dynamite.'),
 (95935,'Vous avez des brûlures partout. Comment vous vous êtes fait ça ?'),
 (95936,'Vous êtes $gcouvert:couverte; de brûlures et d''entailles, $C. Ça a dû être toute une bataille !'),
@@ -1207,11 +1138,7 @@ De toute ma vie, je n''ai jamais rien vu de tel, mais je sens qu''il doit y avoi
 (96137,'Qu''avez-vous là ?'),
 (96139,'Vous avez trouvé quelque chose ? Je n''ai pas grand espoir.'),
 (96252,'Je pleure que le sang de mes sœurs n''ait même pas refroidi avant qu''on arrache ces biens précieux à leurs corps.'),
-(96262,'Croa ?
-
-Ah, vous dégagez une fraîcheur de pin bien particulière ! Avez-vous ramassé les pommes de pin que je vous ai demandées ?
-
-<La corneille penche la tête sur le côté, l''air amusé.>'),
+(96262,'Croa ?\n\nAh, vous dégagez une fraîcheur de pin bien particulière ! Avez-vous ramassé les pommes de pin que je vous ai demandées ?\n\n<La corneille penche la tête sur le côté, l''air amusé.>'),
 (96264,'Déjà de retour ? T''as trouvé quoi ?'),
 (96294,'Qu''est-ce que c''est ?'),
 (96301,'La puissance du Puits d''éternité et ses divers effets semblent toujours changer.'),
@@ -1226,18 +1153,10 @@ Ah, vous dégagez une fraîcheur de pin bien particulière ! Avez-vous ramassé 
 (96393,'De quoi avez-vous besoin, $gcitoyen:citoyenne; ?'),
 (96403,'<Thom semble se frotter les mains machinalement en vous regardant.>'),
 (96435,'<Ce doit être le tas d''os dont parlait Gangrepichenette. Il semble bien y avoir de la vase en quantité.>'),
-(96603,'Cette perturbation de la magie nous inquiète tous énormément. Elle a été si importante que la barrière arcanique qui protégeait Dalaran pendant notre reconstruction est soudain devenue impossible à maintenir. Nous avons dressé des protections moindres, mais cela nous laisse tout de même dangereusement vulnérables.
-
-Nous espérons pouvoir découvrir bientôt la cause de cette perturbation. Toute aide que vous apporterez à cette entreprise améliorera sûrement votre réputation et l''estime que vous porte le Kirin Tor.'),
+(96603,'Cette perturbation de la magie nous inquiète tous énormément. Elle a été si importante que la barrière arcanique qui protégeait Dalaran pendant notre reconstruction est soudain devenue impossible à maintenir. Nous avons dressé des protections moindres, mais cela nous laisse tout de même dangereusement vulnérables.\n\nNous espérons pouvoir découvrir bientôt la cause de cette perturbation. Toute aide que vous apporterez à cette entreprise améliorera sûrement votre réputation et l''estime que vous porte le Kirin Tor.'),
 (96606,'Avoir les compétences pour survivre en pleine nature est essentiel. $gUn aventurier bien reposé et bien préparé:Une aventurière bien reposée et bien préparée; a bien plus de chances de survivre à ce mode de vie.'),
-(96609,'Mon peuple égaré suit une voie qui le mènera à sa perte, et je n''ai guère envie de retourner à Lune-d''argent pour constater de mes propres yeux à quel point nous sommes tombés bas.
-
-Pourtant, je dois avouer que certains raffinements de ma patrie me manquent.'),
-(96616,'Vous avez apporté les plantes ? Ma vue n''est plus ce qu''elle était depuis la guerre, et depuis ma blessure, je ne suis plus aussi solide sur mes jambes que quand j''étais un jeune orc.
-
-<Ortak sourit tristement.>
-
-Tel est le prix de la guerre et du temps.'),
+(96609,'Mon peuple égaré suit une voie qui le mènera à sa perte, et je n''ai guère envie de retourner à Lune-d''argent pour constater de mes propres yeux à quel point nous sommes tombés bas.\n\nPourtant, je dois avouer que certains raffinements de ma patrie me manquent.'),
+(96616,'Vous avez apporté les plantes ? Ma vue n''est plus ce qu''elle était depuis la guerre, et depuis ma blessure, je ne suis plus aussi solide sur mes jambes que quand j''étais un jeune orc.\n\n<Ortak sourit tristement.>\n\nTel est le prix de la guerre et du temps.'),
 (96627,'Vous êtes là pour apprendre à camper en pleine nature ?'),
 (96628,'Vous êtes là pour apprendre à camper en pleine nature ?'),
 (96629,'Un bon feu de camp est la base de tout bon campement.'),
@@ -1264,16 +1183,8 @@ Tel est le prix de la guerre et du temps.'),
 (96912,'J''espère bien ne pas apprendre que vous avez employé une stratégie minable de tricheur pour réussir ce défi. Seuls les nigauds truquent les duels !'),
 (96913,'Comment ça va, mon pote ?'),
 (96916,'Comment ça s''est passé ? Vous avez repoussé vos ennemis devant vous ? Entendu les lamentations de leurs femmes ? Tout le tralala ?'),
-(96957,'Avez-vous rassemblé les os que je vous ai demandés ? Je suis sûr que ça paraît une demande étrange.
-
-Certes, c''est bien plus lent pour quelqu''un comme moi de les ramasser. Je ne peux tenir délicatement qu''un nombre limité d''os dans mes serres avant de les réduire en poudre par accident.
-
-<Marrosis soupire, l''air agacé.>
-
-Et avant que vous ne demandiez : non, je n''ai aucune intention de construire un sanctuaire. C''était SON idée. C''est la dernière fois que je lui demande des idées, à elle ou à sa volée.'),
-(96971,'Oh, vous êtes déjà de retour ? Avez-vous eu l''occasion d''utiliser la fourrure de renard que je vous ai donnée ? Je vous promets que le résultat sera amusant.
-
-<Renalard vous sourit d''une bouche pleine de trop nombreuses dents.>'),
+(96957,'Avez-vous rassemblé les os que je vous ai demandés ? Je suis sûr que ça paraît une demande étrange.\n\nCertes, c''est bien plus lent pour quelqu''un comme moi de les ramasser. Je ne peux tenir délicatement qu''un nombre limité d''os dans mes serres avant de les réduire en poudre par accident.\n\n<Marrosis soupire, l''air agacé.>\n\nEt avant que vous ne demandiez : non, je n''ai aucune intention de construire un sanctuaire. C''était SON idée. C''est la dernière fois que je lui demande des idées, à elle ou à sa volée.'),
+(96971,'Oh, vous êtes déjà de retour ? Avez-vous eu l''occasion d''utiliser la fourrure de renard que je vous ai donnée ? Je vous promets que le résultat sera amusant.\n\n<Renalard vous sourit d''une bouche pleine de trop nombreuses dents.>'),
 (96979,'Je dois passer plus de temps dans les collines. Cet air raréfié exige beaucoup du corps.'),
 (96987,'Alors ? T''as trouvé leur bibliothèque ? Y a forcément quelque chose de bien là-dedans.'),
 (96988,'L''intérêt de ces noyaux, c''est qu''ils sont puissants. L''inconvénient, c''est que les assemblages le sont aussi. Bonne chance.'),
@@ -1284,14 +1195,10 @@ Et avant que vous ne demandiez : non, je n''ai aucune intention de construire un
 (97005,'Il nous a fallu nous y mettre à six pour vaincre une de ces créatures, et elle a quand même réussi à tous nous tuer sauf moi et un autre avant que nous puissions l''abattre.$B$BSi loin des terres de l''Alliance, je devrais laisser tomber. La Lumière sait que je ne perdrai pas le sommeil pour quelques taurens sauvages ou brutes orques. Mais l''honneur de mes frères tombés exige que j''agisse.'),
 (97009,'Les démons sont faits pour être tués. Avec leurs propres instruments cruels, nous hâterons leur mort.'),
 (97047,'<Le jeune homme dans la cage est en proie à la panique. Il arrive à peine à aligner deux mots.>'),
-(97049,'Bonjour, je peux vous aider ?
-
-Ah oui, $n. Avez-vous récolté l''essence de vase suintante dont je vous ai parlé ?'),
+(97049,'Bonjour, je peux vous aider ?\n\nAh oui, $n. Avez-vous récolté l''essence de vase suintante dont je vous ai parlé ?'),
 (97119,'J''ai l''impression de déjà sentir ces mini-burgers de cerf savoureux.'),
 (97130,'La magie du sang gurubashi est fort déplaisante, mais tout de même fascinante. Saviez-vous que les anciens empires trolls lançaient périodiquement un rituel appelé « Lune de sang », qui provoquait volontairement une folie et une soif de sang insatiables dans toute leur population ?$B$BPourquoi infliger délibérément une période de chaos et de carnage impitoyables à son propre peuple ? Dans quel but ? C''est profondément fascinant d''un point de vue universitaire, mais je frémis en pensant à la brutalité de la vie dans une telle culture.'),
-(97170,'Une fois que vous saurez monter à cheval, vous pourrez partir en voyage avec votre monture dans le monde entier.
-
-C''est sûrement plus rapide que de courir partout. Mais je ne vous en empêcherai pas si c''est ce que vous préférez.'),
+(97170,'Une fois que vous saurez monter à cheval, vous pourrez partir en voyage avec votre monture dans le monde entier.\n\nC''est sûrement plus rapide que de courir partout. Mais je ne vous en empêcherai pas si c''est ce que vous préférez.'),
 (97171,'Vous voilà de retour ! Avez-vous fait votre choix ? Ces chevaux sont parmi les meilleurs de ce côté des royaumes de l''Est.$B$BVous ne trouverez pas de destrier plus courageux.'),
 (97173,'Les focalisateurs de sorts peuvent nous en apprendre beaucoup sur la nature de la magie canalisée à travers eux. La magie laisse toujours une sorte d''« empreinte » persistante, pour ainsi dire.'),
 (97175,'Salut à toi, $c. Danitha m''a fait savoir que tu cherches un de mes encensoirs d''exorcisme spéciaux. Un petit don ira à une bonne œuvre ici. Les bouches à nourrir et les vêtements à raccommoder, ça manque pas, tu peux me croire.'),
@@ -1301,9 +1208,7 @@ C''est sûrement plus rapide que de courir partout. Mais je ne vous en empêcher
 (97196,'Les huranes Tête-de-Mort sont une épine dans notre pied depuis des années, en grande partie à cause des machinations de cette liche maudite.'),
 (97197,'L''idée d''un géant colossal entièrement fait de roche en fusion me fascine autant qu''elle me terrifie.'),
 (97198,'La magie élémentaire n''est ni bonne ni mauvaise ; elle reflète simplement la volonté de celui qui la canalise. Étudier les outils et les méthodes de ceux qui cherchent à corrompre l''ordre naturel nous aidera à devenir toujours plus efficaces pour combattre de telles forces.'),
-(97203,'Une fois que vous saurez monter un cheval squelette, vous pourrez partir en voyage avec votre monture dans le monde entier.
-
-C''est sûrement plus rapide que de courir partout. Mais je ne vous en empêcherai pas si c''est ce que vous préférez.'),
+(97203,'Une fois que vous saurez monter un cheval squelette, vous pourrez partir en voyage avec votre monture dans le monde entier.\n\nC''est sûrement plus rapide que de courir partout. Mais je ne vous en empêcherai pas si c''est ce que vous préférez.'),
 (97220,'Vous voulez remplir une caisse de nos meilleures meules affinées ?'),
 (97223,'Les Serres-sanglantes sont connues pour leur ruse et leur vélocité, et font d''excellents compagnons quand on les élève de l''œuf à l''âge adulte.$B$BMalheureusement, les raptors adultes sont très difficiles à dresser, et j''ai essayé plus d''une fois de capturer la matriarche. Mais elle était devenue trop dangereuse ces derniers temps.$B$BJ''espère tout de même préserver son héritage en élevant ses petits comme compagnons ici, à Sen''jin.'),
 (97225,'Avez-vous trouvé nos idoles de loa, $n ? Nous devons bientôt reprendre nos rituels.'),
@@ -1320,9 +1225,7 @@ C''est sûrement plus rapide que de courir partout. Mais je ne vous en empêcher
 (97292,'Pour les crimes d''Othmar contre la Dame noire, le placer sous ce spécimen suintant est le moins qu''il mérite.$B$BEt c''est drôle...'),
 (97327,'Avez-vous retrouvé des affaires de mon peuple ?'),
 (97328,'Vous avez l''air $gperdu:perdue;. $gÉgaré:Égarée; ?'),
-(97329,'Écoutez, je vous aime bien et tout, mais vous planter là nous donne l''air suspect ! Si vous n''avez pas la clé, alors, je sais pas, ALLEZ LA CHERCHER !
-
-S''il vous plaît ?'),
+(97329,'Écoutez, je vous aime bien et tout, mais vous planter là nous donne l''air suspect ! Si vous n''avez pas la clé, alors, je sais pas, ALLEZ LA CHERCHER !\n\nS''il vous plaît ?'),
 (97331,'Je vous demanderais bien si vous venez livrer quelque chose, mais je ne vois pas de caisse. Quelle affaire nous amène ?'),
 (97332,'Vous ne voyez pas que je suis occupé ?'),
 (97413,'Vous voilà de retour et je vois dans vos yeux que vous avez beaucoup à me raconter, $n. Occupons-nous d''abord de votre récompense.'),
@@ -1337,11 +1240,7 @@ S''il vous plaît ?'),
 (97617,'Alors ?'),
 (97663,'Vous avez eu de la chance ?'),
 (97821,'Hein ? C''était quoi, ça ?'),
-(97884,'Ah, vous voilà de retour. Avez-vous réussi à récupérer le tome de ma famille ? Dans quel état est Clairbois ?
-
-La dernière fois que j''ai vu ma vieille ville, elle était en train d''être réduite en cendres.
-
-J''ai rejoint l''armée de Hurlevent et je suis monté jusqu''ici, en Lordaeron, pour mourir pendant la deuxième guerre ; je n''ai donc jamais eu l''occasion d''y retourner. J''ai entendu parler d''efforts pour reconstruire Clairbois, mais je ne suis pas sûr qu''ils aient jamais abouti.'),
+(97884,'Ah, vous voilà de retour. Avez-vous réussi à récupérer le tome de ma famille ? Dans quel état est Clairbois ?\n\nLa dernière fois que j''ai vu ma vieille ville, elle était en train d''être réduite en cendres.\n\nJ''ai rejoint l''armée de Hurlevent et je suis monté jusqu''ici, en Lordaeron, pour mourir pendant la deuxième guerre ; je n''ai donc jamais eu l''occasion d''y retourner. J''ai entendu parler d''efforts pour reconstruire Clairbois, mais je ne suis pas sûr qu''ils aient jamais abouti.'),
 (97903,'Je pourrai vous enseigner une fois que vous aurez acquis un peu de savoir-faire dans votre métier.'),
 (97904,'Je pourrai vous enseigner une fois que vous aurez acquis un peu de savoir-faire en tant que $gpêcheur:pêcheuse;.'),
 (97914,'Vous sentez la mer, l''ami !$B$B<Baros rit.>$B$BQu''est-ce qui vous amène à Hurlevent ?'),
@@ -1375,13 +1274,7 @@ J''ai rejoint l''armée de Hurlevent et je suis monté jusqu''ici, en Lordaeron,
 (98209,'Bienvenue à Auberdine, $C. Comment pouvons-nous vous aider dans vos voyages ?'),
 (98216,'La pierre a-t-elle fait quelque chose ?!'),
 (98221,'Les guerres se gagnent, et se perdent, grâce à l''information. Vous feriez bien de vous en souvenir.'),
-(98233,'Flûte ! J''aurais dû ne pas me laisser entraîner par mes amis. Ils m''ont dit que je n''avais aucune chance d''affronter seul une de ces infâmes vases. Naturellement, dans mon état...
-
-<Jameson s''éclaircit la gorge.>
-
-... de sobriété totale, j''ai trouvé que c''était une bonne idée de leur prouver le contraire.
-
-Visiblement, ça ne s''est pas passé comme je l''imaginais. Ça m''apprendra à me battre et à faire la fête le même soir.'),
+(98233,'Flûte ! J''aurais dû ne pas me laisser entraîner par mes amis. Ils m''ont dit que je n''avais aucune chance d''affronter seul une de ces infâmes vases. Naturellement, dans mon état...\n\n<Jameson s''éclaircit la gorge.>\n\n... de sobriété totale, j''ai trouvé que c''était une bonne idée de leur prouver le contraire.\n\nVisiblement, ça ne s''est pas passé comme je l''imaginais. Ça m''apprendra à me battre et à faire la fête le même soir.'),
 (98240,'De passage, $C ?'),
 (98245,'Vous avez réussi à arracher ces dents ? Il me les faut entières pour qu''elles ne cassent pas tout de suite sur les écailles.'),
 (98248,'Bonjour, $gvoyageur:voyageuse;. Que puis-je faire pour vous ?'),
@@ -1431,12 +1324,8 @@ Visiblement, ça ne s''est pas passé comme je l''imaginais. Ça m''apprendra à
 (99187,'Je vous remercie de votre aide, $ghéros:héroïne;.'),
 (99191,'Le Haut ordre accepte actuellement les dons d''étoffe de laine.$B$BUne offrande de soixante étoffes, c''est exactement ce qu''il nous faut en ce moment, et l''Ordre l''appréciera pleinement.$B$BSi vous avez soixante étoffes de laine et que vous êtes $gprêt:prête; à en faire don, je les accepterai volontiers dès maintenant.'),
 (99192,'Fournir à nos mages tout ce dont ils ont besoin a sévèrement vidé nos réserves de soie. Nous ne pouvons compter que sur la générosité des citoyens et des héros de passage. Voudriez-vous faire un don ?$B$BUn don aussi généreux que de la soie renforcera sûrement votre réputation auprès de notre ordre ! Si vous avez soixante étoffes de soie, je les accepterai avec gratitude dès maintenant.'),
-(99193,'Nos mages sont captivés par l''étude des propriétés de cette étoffe de « tisse-mage », si courante ici sur Azeroth. Si vous pouviez faire un don de soixante étoffes de tisse-mage, ce serait une aubaine des plus bienvenues pour nos études. Une telle générosité serait sûrement remarquée par le Haut ordre, elle aussi !
-
-Si vous avez les soixante étoffes de tisse-mage sur vous et que vous êtes $gprêt:prête; à en faire don, je peux les prendre dès maintenant.'),
-(99194,'$n, merci pour vos précédentes contributions au Haut ordre. Alors que nous travaillons dur pour répondre à la demande d''étoffe de notre peuple, l''étoffe runique vient particulièrement à manquer. Nous espérons sincèrement que vous pourrez nous aider comme vous l''avez fait par le passé !
-
-Si vous le voulez bien, apportez-moi l''étoffe runique dont vous pouvez vous passer. Nous accepterons d''abord un seul don de soixante, et nous verrons ensuite.'),
+(99193,'Nos mages sont captivés par l''étude des propriétés de cette étoffe de « tisse-mage », si courante ici sur Azeroth. Si vous pouviez faire un don de soixante étoffes de tisse-mage, ce serait une aubaine des plus bienvenues pour nos études. Une telle générosité serait sûrement remarquée par le Haut ordre, elle aussi !\n\nSi vous avez les soixante étoffes de tisse-mage sur vous et que vous êtes $gprêt:prête; à en faire don, je peux les prendre dès maintenant.'),
+(99194,'$n, merci pour vos précédentes contributions au Haut ordre. Alors que nous travaillons dur pour répondre à la demande d''étoffe de notre peuple, l''étoffe runique vient particulièrement à manquer. Nous espérons sincèrement que vous pourrez nous aider comme vous l''avez fait par le passé !\n\nSi vous le voulez bien, apportez-moi l''étoffe runique dont vous pouvez vous passer. Nous accepterons d''abord un seul don de soixante, et nous verrons ensuite.'),
 (99196,'Nous acceptons actuellement les dons d''étoffe de laine. Un don de soixante étoffes de laine vous vaudra toute la reconnaissance d''Orgrimmar pour votre générosité. Nos réserves de laine sont telles qu''il ne nous faudrait que soixante étoffes de votre part en tout ; nous devrions pouvoir en obtenir assez auprès d''autres habitants du royaume pour mener à bien notre collecte.$B$BSi vous avez les soixante étoffes de laine sur vous et que vous êtes $gprêt:prête; à en faire don, je peux les prendre dès maintenant.'),
 (99217,'Avez-vous fait votre choix ? Ces kodos portent nos ancêtres à travers les plaines depuis des générations. Ce sont des bêtes robustes et puissantes.$B$BVous ne trouverez pas de monture plus fidèle et plus noble pour vos voyages.'),
 (99257,'Je vous assure que je ne cherche pas à saboter l''un de nos seuls moyens de défense. Si un protecteur n''a pas l''air aussi vif et bien nourri que ceux de notre temple, c''est qu''il en est à la centaine d''années qui lui reste à vivre, ou à peu près. Si on y réfléchit, c''est une mise à mort par miséricorde.'),
@@ -1765,20 +1654,14 @@ INSERT INTO `tmp_fr_or` (`ID`,`fr`) VALUES
 (65593,'Comme prévu. Excellent travail, $n.$B$B$B$BLes imbéciles.'),
 (65597,'Impressionnant. Très impressionnant. Les sayaad sont spécialisés dans la chasse aux mortels. Bien des $C se sont crus assez forts pour en commander un, pour finir par être eux-mêmes commandés.$B$BCette épreuve ne vous a pas $gbrisé:brisée;, $n, et vos efforts ont mérité leur récompense. Je vais vous enseigner le sort pour invoquer l''incube.'),
 (78088,'Vous avez eu raison de m''apporter ceci.'),
-(78143,'Merci, $n. Notre savoir s''enrichit grâce à vos efforts.
-
-Si vous découvrez d''autres ouvrages magiques qui pourraient profiter à la bibliothèque, apportez-les-moi, je vous prie.'),
+(78143,'Merci, $n. Notre savoir s''enrichit grâce à vos efforts.\n\nSi vous découvrez d''autres ouvrages magiques qui pourraient profiter à la bibliothèque, apportez-les-moi, je vous prie.'),
 (78150,'Grâce à vos dons, la bibliothèque prospère.$B$BJe vous en prie, prenez ceci.'),
 (78261,'<Vous placez la Corne de Xelthos dans le coffre.>'),
 (78270,'Beau travail, $n. J''imagine que c''était du gâteau pour quelqu''un de votre métier.$B$BComme promis, voici la marchandise.'),
 (78676,'<Vous placez l''Œil de Bhossca dans le coffre.>'),
 (78823,'Eh bien. Voilà qui est fort intéressant...'),
-(78830,'Voilà une plume à votre chapeau ! Bien joué, $n.
-
-Vous pouvez vous reposer ici un moment, si vous voulez. Je suis sûr que votre traversée du désert a été éprouvante.'),
-(79096,'Merci, $n. Notre savoir s''enrichit grâce à vos efforts.
-
-Si vous découvrez d''autres ouvrages magiques qui pourraient profiter à la bibliothèque, apportez-les-moi, je vous prie.'),
+(78830,'Voilà une plume à votre chapeau ! Bien joué, $n.\n\nVous pouvez vous reposer ici un moment, si vous voulez. Je suis sûr que votre traversée du désert a été éprouvante.'),
+(79096,'Merci, $n. Notre savoir s''enrichit grâce à vos efforts.\n\nSi vous découvrez d''autres ouvrages magiques qui pourraient profiter à la bibliothèque, apportez-les-moi, je vous prie.'),
 (79229,'Ah, alors vous en avez trouvé un autre...'),
 (79362,'Merci, $n.'),
 (79363,'Merci, $n.'),
@@ -1795,9 +1678,7 @@ Si vous découvrez d''autres ouvrages magiques qui pourraient profiter à la bib
 (81917,'Intéressant... oui, je peux travailler avec ça.'),
 (81949,'Merci, $n. Notre savoir s''enrichit grâce à vos efforts.$B$BSi vous découvrez d''autres ouvrages magiques qui pourraient profiter à la bibliothèque, apportez-les-moi, je vous prie.'),
 (82084,'Votre grimoire est prêt, $N. Puissiez-vous remplir ses pages de secrets arcaniques dignes des anciennes bibliothèques d''Elun''dris et de Zuldazar.'),
-(82208,'Grâce à vos dons, la bibliothèque prospère.
-
-Je vous en prie, prenez ceci.'),
+(82208,'Grâce à vos dons, la bibliothèque prospère.\n\nJe vous en prie, prenez ceci.'),
 (83934,'Hé ! C''est génial ! $B$BSi vous trouvez d''autres de nos pièces, venez me voir. On a un grand choix de marchandises et on sera ravis de faire du troc !'),
 (84155,'Ah, oui. Mux va être très content de ceci. Ces brassards faisaient partie d''un ensemble d''armure plus grand. Si vous voulez bien m''aider davantage, je serais prêt à envisager de vous céder le reste.'),
 (84156,'Ah, oui. Mux va être très content de ceci. Ces brassards faisaient partie d''un ensemble d''armure plus grand. Si vous voulez bien m''aider davantage, je serais prêt à envisager de vous céder le reste.'),
@@ -1815,27 +1696,15 @@ Je vous en prie, prenez ceci.'),
 (84401,'Merci, $n. Notre savoir s''enrichit grâce à vos efforts.$B$BSi vous découvrez d''autres ouvrages magiques qui pourraient profiter à la bibliothèque, apportez-les-moi, je vous prie.'),
 (84402,'Merci, $n. Notre savoir s''enrichit grâce à vos efforts.$B$BSi vous découvrez d''autres ouvrages magiques qui pourraient profiter à la bibliothèque, apportez-les-moi, je vous prie.'),
 (86574,'Vous avez retrouvé la livraison disparue ?$B$BOh, je ne savais pas que la coursière n''était pas arrivée. C''est... vraiment tragique...$B$BJe ferai bon usage de ces fournitures pour que sa perte ne soit pas vaine.'),
-(86577,'Ah, ces échantillons sont... gluants.
-
-Vous voyez comme ils sont couverts de tumeurs et de pustules ? Ces animaux souffraient atrocement. C''est sans doute ce qui les rend agressifs.
-
-Mais je ne sais pas comment les guérir. Je soupçonne que la solution se trouve sur Hyjal, et que nous ne faisons que subir les conséquences.'),
+(86577,'Ah, ces échantillons sont... gluants.\n\nVous voyez comme ils sont couverts de tumeurs et de pustules ? Ces animaux souffraient atrocement. C''est sans doute ce qui les rend agressifs.\n\nMais je ne sais pas comment les guérir. Je soupçonne que la solution se trouve sur Hyjal, et que nous ne faisons que subir les conséquences.'),
 (86612,'Fascinant ! Cette gemme a absorbé une part de la puissance gangrenée contenue dans les eaux maudites qui descendent vers Gangrebois. Il faudra d''autres recherches, mais je pourrai peut-être en tirer... quelque chose. Si c''était un artefact sacré d''avant la guerre, il a peut-être son propre pouvoir et, combiné à la souillure démoniaque, il est prometteur.$B$BBien joué, $c !'),
 (86613,'Nos outils !$B$BQuand les troggs ont envahi le camp, nous avons dû laisser la plupart de nos outils. Ils nous seront d''une grande aide quand nous aurons maîtrisé cette invasion et pourrons reprendre le travail !'),
 (86614,'Ma barrette ! Je la croyais perdue pour de bon !$B$BAvec un peu de travail, elle va briller comme neuve. Merci de me l''avoir apportée ! Vous ne le regretterez pas.'),
-(86615,'Vous l''avez trouvée ! Laissez-moi juste vérifier que tout y est... on n''est jamais trop prudent en diplomatie !
-
-On dirait que rien n''a été égaré. Ça aurait pu être un incident diplomatique majeur ! Merci de votre aide, $c.'),
-(86616,'Ah, excellent. Je vais neutraliser la puissance de ces totems Vilebranche et la rendre à la nature. Cela libérera les élémentaires pour qu''ils nous aident, et sapera la puissance des trolls.
-
-Bon travail, <Class>.'),
-(86620,'Ahh, voilà du bon travail. Tant de petits qui ont maintenant une chance d''avoir un meilleur avenir. Nous leur donnerons un nid bien chaud et beaucoup de nourriture, et ils feront de bons compagnons.
-
-Bien joué, $c.'),
+(86615,'Vous l''avez trouvée ! Laissez-moi juste vérifier que tout y est... on n''est jamais trop prudent en diplomatie !\n\nOn dirait que rien n''a été égaré. Ça aurait pu être un incident diplomatique majeur ! Merci de votre aide, $c.'),
+(86616,'Ah, excellent. Je vais neutraliser la puissance de ces totems Vilebranche et la rendre à la nature. Cela libérera les élémentaires pour qu''ils nous aident, et sapera la puissance des trolls.\n\nBon travail, <Class>.'),
+(86620,'Ahh, voilà du bon travail. Tant de petits qui ont maintenant une chance d''avoir un meilleur avenir. Nous leur donnerons un nid bien chaud et beaucoup de nourriture, et ils feront de bons compagnons.\n\nBien joué, $c.'),
 (86667,'Ce bocal est pour moi ?$B$BDe la neige ! Grenhild l''a fait ! Elle a envoyé la neige que je lui avais demandée !$B$BDommage, j''espérais qu''elle viendrait me rendre visite en personne.$B$BEnfin, merci pour vos efforts. C''est une vraie aide pour mon travail.'),
-(86746,'Merci. Les Legashi sont nombreux, mais chacun d''eux tué est une vie de furbolg sauvée.
-
-Si vous le pouvez, il y a encore beaucoup à faire dans notre lutte contre les satyres. Vous prouveriez aussi que vous êtes $gun allié:une alliée; pour les autres furbolgs d''Ursolan.'),
+(86746,'Merci. Les Legashi sont nombreux, mais chacun d''eux tué est une vie de furbolg sauvée.\n\nSi vous le pouvez, il y a encore beaucoup à faire dans notre lutte contre les satyres. Vous prouveriez aussi que vous êtes $gun allié:une alliée; pour les autres furbolgs d''Ursolan.'),
 (86747,'Vous vous êtes encore une fois $gmontré un allié fidèle:montrée une alliée fidèle;. Je répandrai la nouvelle de vos nobles actes parmi les furbolgs d''Ursolan !'),
 (86757,'Excellent travail, $n.$B$BJe déplore la situation qui nous oblige à recourir à ce genre de violence, mais si on n''arrête pas les orcs, ils envahiront Astranaar et abattront toute la forêt. Au moins, nous pourrons réutiliser le métal de leurs armes grossières pour fabriquer nos propres défenses.'),
 (86758,'Ha ! Vous l''avez fait ! Je n''aurais jamais cru que ce vieux croco aurait ce qu''il mérite, mais voilà qui est fait !$B$BOh, ah... vous savez, j''ai dû me trouver un autre couteau, mais celui-là vous portera peut-être chance. Pourquoi ne pas le garder ?'),
@@ -1847,23 +1716,11 @@ Si vous le pouvez, il y a encore beaucoup à faire dans notre lutte contre les s
 (86804,'Voilà qui est prometteur.'),
 (86925,'Papier en main, penché au-dessus du chaudron, vous commencez à comprendre les instructions griffonnées du satyre.'),
 (87288,'Oh, elles sont magnifiques. C''est dommage de devoir user de violence contre des animaux aussi majestueux, mais il est important de garder les routes sûres, et ces peaux feront de belles couvertures et de beaux châles.$B$BTenez, laissez-moi vous donner quelque chose en souvenir d''eux. C''est à la fois doux et solide.'),
-(87295,'Ils ont l''air parfaits ! Ils feront un beau lot de boucliers pour les soldats du coin.
-
-Tenez, vous l''avez mérité.'),
+(87295,'Ils ont l''air parfaits ! Ils feront un beau lot de boucliers pour les soldats du coin.\n\nTenez, vous l''avez mérité.'),
 (87318,'C''est Corma qui vous envoie ? C''est une excellente nouvelle !$B$BQuand les Sombrefer nous ont tendu une embuscade, nous avons été séparés ; je me suis cogné la tête et je ne savais plus dans quelle direction j''allais. J''ai fini ici, et je vis sur les provisions de mon sac depuis quelques jours. Mais maintenant que vous avez réussi à passer les Sombrefer, je pourrai peut-être m''échapper.$B$BIl faut juste que je rassemble mes affaires et que je reprenne mes esprits, et je trouverai un moyen de m''enfuir !$B$BElle n''a jamais renoncé à moi. Quel cœur adorable.'),
 (87346,'Impressionnant, $r. Sans leur chef, les Mort-bois restants devraient être en pleine débandade. Comme promis, les guerriers libérés grâce à vos efforts combattront à vos côtés contre les Legashi.'),
-(87492,'Voyons voir ça !
-
-Il présente de fines fissures et laisse échapper de minuscules grains de poudre, mais le plus intéressant, ce sont ces stries. Ce cristal ne ressemble en rien à la pierre naturelle qu''on trouve sous le sol ici. Ces excroissances... ont quelque chose de contre-nature. Je ne sais pas ce que c''est, mais on dirait que quelque chose a fait pousser ces cristaux dans toute la région.
-
-Inquiétant, mais qu''est-ce que ça peut signifier ?'),
-(87494,'Quelle étrange écaille vous avez trouvée !
-
-On dirait que la créature a ingéré tellement de poussière de cristal qu''elle a commencé à imprégner sa couche d''écailles. C''est sans doute le résultat d''un repas pris près d''un cristal brisé, où la poussière s''est déposée sur les plantes avant d''être ingérée.
-
-Je soupçonne que de plus fortes doses auraient un effet profond et visible. Cette bête a eu la chance de ne pas en ingérer trop.
-
-Je vais l''ajouter à ma collection.'),
+(87492,'Voyons voir ça !\n\nIl présente de fines fissures et laisse échapper de minuscules grains de poudre, mais le plus intéressant, ce sont ces stries. Ce cristal ne ressemble en rien à la pierre naturelle qu''on trouve sous le sol ici. Ces excroissances... ont quelque chose de contre-nature. Je ne sais pas ce que c''est, mais on dirait que quelque chose a fait pousser ces cristaux dans toute la région.\n\nInquiétant, mais qu''est-ce que ça peut signifier ?'),
+(87494,'Quelle étrange écaille vous avez trouvée !\n\nOn dirait que la créature a ingéré tellement de poussière de cristal qu''elle a commencé à imprégner sa couche d''écailles. C''est sans doute le résultat d''un repas pris près d''un cristal brisé, où la poussière s''est déposée sur les plantes avant d''être ingérée.\n\nJe soupçonne que de plus fortes doses auraient un effet profond et visible. Cette bête a eu la chance de ne pas en ingérer trop.\n\nJe vais l''ajouter à ma collection.'),
 (87760,'Ce fut un long voyage, $n, mais il en valait la peine.$B$BVous avez enfin arraché aux nagas le sceptre qu''ils utilisent pour soumettre les créatures marines à leur service. Je veillerai à ce qu''il soit détruit, et les batteurs et les tortues de mer pourront enfin vivre en paix.$B$BEncore merci. Votre persévérance a enfin été récompensée, et je vous en suis personnellement $greconnaissant:reconnaissante;.'),
 (88758,'Elle est vivante ? Elle est vivante !$B$BFaites voir ce mot... « Chère Corma... » mmh... oh, jour béni ! Merci, Lumière !$B$BJe ne vous remercierai jamais assez de nous avoir réunis. J''ai hâte qu''elle revienne ici !$B$BVous nous avez rendu à tous deux un merveilleux service.'),
 (88807,'Un premier pas louable, <Class>. Maintenant, attaquons les ruines elles-mêmes.'),
@@ -1874,16 +1731,8 @@ Je vais l''ajouter à ma collection.'),
 (89015,'Regardez-vous ! $gUn vrai pêcheur:Une vraie pêcheuse; de la frontière ! Chapeau bas, l''ami.'),
 (89053,'<Les artefacts que vous avez rassemblés pour Saria sont dans le sac à dos devant vous.>'),
 (89228,'Parfait, ça va être délicieux une fois cuit !'),
-(90487,'Ah... vous venez de loin.
-
-Hyjal souffre de la souillure gangrenée qui pleut du sommet. Les terres sauvages... sont dangereuses pour les mortels.
-
-Soyez $gprudent:prudente;, $gvoyageur:voyageuse;. La montagne n''a jamais été sûre pour les vôtres... et les dangers sont plus grands maintenant.'),
-(90647,'<Tiala étudie la baguette enchantée pendant que vous lui racontez ce qui s''est passé jusqu''ici.>
-
-Ketharas l''a créée... pour combattre Ve''han Serre-poigne ? C''est un moment incroyablement opportun, $N. Ve''han et les forces du Pacte de Noirépine sèment la pagaille ici, au sommet, ces derniers temps.
-
-Je crois savoir exactement comment tester cette magie.'),
+(90487,'Ah... vous venez de loin.\n\nHyjal souffre de la souillure gangrenée qui pleut du sommet. Les terres sauvages... sont dangereuses pour les mortels.\n\nSoyez $gprudent:prudente;, $gvoyageur:voyageuse;. La montagne n''a jamais été sûre pour les vôtres... et les dangers sont plus grands maintenant.'),
+(90647,'<Tiala étudie la baguette enchantée pendant que vous lui racontez ce qui s''est passé jusqu''ici.>\n\nKetharas l''a créée... pour combattre Ve''han Serre-poigne ? C''est un moment incroyablement opportun, $N. Ve''han et les forces du Pacte de Noirépine sèment la pagaille ici, au sommet, ces derniers temps.\n\nJe crois savoir exactement comment tester cette magie.'),
 (90702,'Je n''arrive pas bien à lire le nom, mais le nom Belle me dit quelque chose...$B$BJe suis désolé, $n. Les années ont passé et ma mémoire n''est plus ce qu''elle était. Je vais garder ceci pour l''instant. Peut-être que ça me reviendra.'),
 (90813,'Oho, t''as vraiment mis la main sur quelque chose, là ! Seuls les plus grands prospecteurs peuvent espérer miner quelque chose sur un satané géant !$B$BCe que tu tiens, c''est un morceau d''azsharite brute, plus pure que ce que les géants... excrètent d''habitude. Une trouvaille rare, et qui vaut cher !$B$BJe t''en donnerais un joli magot, si t''es d''accord pour l''échanger.'),
 (90865,'Merci mille fois, $n. Leurs guetteurs éliminés, ce n''est plus qu''une question de temps avant que la présence du Fléau qui reste disparaisse.'),
@@ -1893,17 +1742,9 @@ Je crois savoir exactement comment tester cette magie.'),
 (91608,'Ha ha ! Apportez-nous un tonneau, $n. Nous allons bien boire ce soir.'),
 (91610,'Une belle prise ! Ça va être délicieux une fois cuit.'),
 (91611,'Par les esprits, quelle prise ! Chapeau bas, $c. Vous êtes $gun vrai maître:une vraie maîtresse; de la mer.'),
-(91688,'Ouais, on est au courant pour les survivants du village.
-
-Fandral nous a donné des instructions précises pour ne pas avoir affaire à eux.
-
-Non, je ne sais pas pourquoi. Fandral dit beaucoup de choses avec lesquelles je ne suis pas d''accord. Non pas que je suive toujours les règles... il m''est arrivé de déposer un peu de nourriture juste à l''extérieur du village quand personne ne regardait.
-
-Mais il ne nous laisse pas les aider à descendre de la montagne. Il ne veut pas qu''ils « interfèrent » avec ce qui se passe ici. Je suppose qu''il a d''autres projets.'),
+(91688,'Ouais, on est au courant pour les survivants du village.\n\nFandral nous a donné des instructions précises pour ne pas avoir affaire à eux.\n\nNon, je ne sais pas pourquoi. Fandral dit beaucoup de choses avec lesquelles je ne suis pas d''accord. Non pas que je suive toujours les règles... il m''est arrivé de déposer un peu de nourriture juste à l''extérieur du village quand personne ne regardait.\n\nMais il ne nous laisse pas les aider à descendre de la montagne. Il ne veut pas qu''ils « interfèrent » avec ce qui se passe ici. Je suppose qu''il a d''autres projets.'),
 (91696,'Goma, une de nos matriarches, a ramené son petit à l''abri de la tanière il y a quelques instants. Ton odeur a été partagée, et c''est toi que nous devons remercier pour sa vie.$B$B<Elle lève une patte résolue en signe de confiance.>$B$BPrends ceci. Un cadeau est peu de chose. Une vie, non.'),
-(91697,'<L''ancien vous renifle.>
-
-Toi devoir travailler cette odeur. Trop propre. Baies te donnent odeur sucrée.'),
+(91697,'<L''ancien vous renifle.>\n\nToi devoir travailler cette odeur. Trop propre. Baies te donnent odeur sucrée.'),
 (91724,'On dirait que tout fonctionne correctement. Merci, $n.'),
 (91732,'Oh, très joli. Vous voyez cet éclat ? Vraiment, on n''en fait plus des comme ça.'),
 (91734,'Ah, alors vous avez été en contact avec Andron, hein ? Eh bien, passons directement aux affaires.'),
@@ -1917,11 +1758,7 @@ Toi devoir travailler cette odeur. Trop propre. Baies te donnent odeur sucrée.'
 (91753,'La théorie et la pratique sont les deux faces d''une même pièce, $n. Souvenez-vous-en.'),
 (91754,'Oh, merci ! Je vais tout de suite en faire des cataplasmes pour que Fraxinus se sente mieux.'),
 (91755,'Magnifique ! Avec ça, je peux préparer des remèdes pour Fraxinus qui aideront à extraire les toxines qui l''empoisonnent.'),
-(91770,'Mmm... hrm... c''est... apaisant.
-
-Mes racines et mes branches sont faibles, mais pour un petit moment, au moins, elles ne souffrent plus.
-
-Peut-être qu''au lieu d''« $gétranger:étrangère; », je pourrais vous appeler « $gami:amie; » ?'),
+(91770,'Mmm... hrm... c''est... apaisant.\n\nMes racines et mes branches sont faibles, mais pour un petit moment, au moins, elles ne souffrent plus.\n\nPeut-être qu''au lieu d''« $gétranger:étrangère; », je pourrais vous appeler « $gami:amie; » ?'),
 (91794,'Ha, magnifique. Ces symboles de la Horde, c''est un super moyen de garder tout le monde motivé, et de montrer à l''Alliance qu''elle a intérêt à se rappeler qui est le plus fort !'),
 (91858,'C''est Danitha qui vous envoie ? Dans ce cas, je sais déjà pourquoi vous êtes là. Vous venez de mettre les pieds dans un sacré pétrin, $c.'),
 (91859,'Je n''aime peut-être pas trop les paladins, mais je dois dire que vous tombez à pic. Mieux vaut avoir de la chance que du talent, je suppose ?'),
@@ -1929,21 +1766,9 @@ Peut-être qu''au lieu d''« $gétranger:étrangère; », je pourrais vous appel
 (91861,'Vous êtes $gun:une; des Réprouvés, n''est-ce pas ? Pouvez-vous m''aider à me libérer ? $B$BJ''ai bien peur que le temps me soit compté. Je vous en prie, faites vite !'),
 (91862,'Merci, $C. Malheureusement, nous ne sommes pas encore hors de danger.'),
 (91877,'Loramus a tout à fait raison. Archimonde a été détruit, mais certaines de ses troupes ont survécu. Après la guerre, l''Alliance et la Horde avaient trop d''autres problèmes à régler. Personne n''a pris la peine de vérifier et de se rendre compte que ces créatures malfaisantes ressortaient de l''ombre en rampant.'),
-(91881,'Je suis surpris de voir que quelqu''un a bravé les dangers de la montagne pour atteindre Elderwild.
-
-Nous n''avons pas vu d''étranger depuis... je ne sais pas combien de temps. Vous pouvez vous abriter en sécurité derrière nos murs.'),
-(91882,'Oui, nous sommes les survivants que vous cherchez. Comme vous le voyez, nous avons été obligés de cohabiter... difficilement.
-
-Une fois la menace d''Archimonde écartée, les vieilles hostilités ont refait surface. L''Alliance et la Horde peuvent coopérer face au Fléau, mais nous n''oublions pas nos anciens conflits, et nous ne pardonnons pas.
-
-C''est la survie qui nous lie, pas l''amitié.'),
-(91883,'Merci de m''avoir rendu ma lance. Je suis content d''avoir un meilleur moyen de me défendre contre les Aile-de-ver.
-
-Elle me permet de mieux canaliser mes sorts, alors sans elle, j''avais l''impression qu''il me manquait un morceau de moi-même.
-
-Quel soulagement d''avoir cette lance de nouveau entre mes mains.
-
-Merci, <Class>.'),
+(91881,'Je suis surpris de voir que quelqu''un a bravé les dangers de la montagne pour atteindre Elderwild.\n\nNous n''avons pas vu d''étranger depuis... je ne sais pas combien de temps. Vous pouvez vous abriter en sécurité derrière nos murs.'),
+(91882,'Oui, nous sommes les survivants que vous cherchez. Comme vous le voyez, nous avons été obligés de cohabiter... difficilement.\n\nUne fois la menace d''Archimonde écartée, les vieilles hostilités ont refait surface. L''Alliance et la Horde peuvent coopérer face au Fléau, mais nous n''oublions pas nos anciens conflits, et nous ne pardonnons pas.\n\nC''est la survie qui nous lie, pas l''amitié.'),
+(91883,'Merci de m''avoir rendu ma lance. Je suis content d''avoir un meilleur moyen de me défendre contre les Aile-de-ver.\n\nElle me permet de mieux canaliser mes sorts, alors sans elle, j''avais l''impression qu''il me manquait un morceau de moi-même.\n\nQuel soulagement d''avoir cette lance de nouveau entre mes mains.\n\nMerci, <Class>.'),
 (91899,'Merci pour votre travail acharné, $n. Les brigands et les voleurs qui interceptent les routes commerciales se multiplient ces derniers temps. Si vous trouvez d''autres caisses qui traînent, apportez-les ici et nous nous occuperons du reste.$B$BVoici votre paie.'),
 (91900,'Merci pour votre travail acharné, $n. Les brigands et les voleurs qui interceptent les routes commerciales se multiplient ces derniers temps. Si vous trouvez d''autres caisses qui traînent, apportez-les ici et nous nous occuperons du reste.$B$BVoici votre paie.'),
 (91901,'Merci pour votre travail acharné, $n. Les brigands et les voleurs qui interceptent les routes commerciales se multiplient ces derniers temps. Si vous trouvez d''autres caisses qui traînent, apportez-les ici et nous nous occuperons du reste.$B$BVoici votre paie.'),
@@ -1954,89 +1779,41 @@ Merci, <Class>.'),
 (91906,'Merci pour votre travail acharné, $n. Les brigands et les voleurs qui interceptent les routes commerciales se multiplient ces derniers temps. Si vous trouvez d''autres caisses qui traînent, apportez-les ici et nous nous occuperons du reste.$B$BVoici votre paie.'),
 (91907,'Merci pour votre travail acharné, $n. Les brigands et les voleurs qui interceptent les routes commerciales se multiplient ces derniers temps. Si vous trouvez d''autres caisses qui traînent, apportez-les ici et nous nous occuperons du reste.$B$BVoici votre paie.'),
 (91908,'Merci pour votre travail acharné, $n. Les brigands et les voleurs qui interceptent les routes commerciales se multiplient ces derniers temps. Si vous trouvez d''autres caisses qui traînent, apportez-les ici et nous nous occuperons du reste.$B$BVoici votre paie.'),
-(91923,'Avec cette haie monstrueuse taillée, les sous-bois seront moins dangereux ici.
-
-Hyjal refleurira.'),
-(91952,'Greta a raison. La destruction d''Archimonde à la fin de la guerre a fait pleuvoir des cendres souillées par la gangrène sur toute la montagne. Je travaille à réhabiliter le paysage, mais les progrès sont lents. La nature finira par reprendre ses droits, mais cela pourrait prendre de nombreuses années.
-
-Malgré tout, c''est bon de savoir qu''il y a encore d''autres gens qui s''en soucient.'),
-(92008,'Oui, bien sûr que j''ai la commande de Kaylaena. Je me demandais quand elle viendrait la chercher !
-
-Chaque fois qu''elle fait récupérer une commande, c''est un nouveau visage que je vois faire ses courses ! Qu''est-ce qu''elle mijote encore ? Elle essaie toujours de fabriquer le bibelot parfait pour repousser les voleurs en duel ?'),
-(92009,'Hé, vous êtes $grevenu:revenue; en un seul morceau ! Je savais que vous y arriveriez, et cette caisse n''a pas l''air d''avoir souffert !
-
-Laissez-moi m''occuper de ces cellules de mana inversées, je sais combien c''est pénible de les expédier dans un colis. C''est... peut-être pour ça que je repoussais cette corvée depuis si longtemps.'),
-(92011,'Vous avez fait bien plus que je ne l''espérais ! C''est superbe ! Qui a besoin de minage et de forge quand on a de bonnes mains pour PRENDRE les choses, tout simplement !
-
-Pendant votre absence, j''ai presque fini les cellules de batterie et fait quelques améliorations pour pouvoir contrôler le lance-glaive depuis cette console. Ça, c''est un transfert de puissance !'),
+(91923,'Avec cette haie monstrueuse taillée, les sous-bois seront moins dangereux ici.\n\nHyjal refleurira.'),
+(91952,'Greta a raison. La destruction d''Archimonde à la fin de la guerre a fait pleuvoir des cendres souillées par la gangrène sur toute la montagne. Je travaille à réhabiliter le paysage, mais les progrès sont lents. La nature finira par reprendre ses droits, mais cela pourrait prendre de nombreuses années.\n\nMalgré tout, c''est bon de savoir qu''il y a encore d''autres gens qui s''en soucient.'),
+(92008,'Oui, bien sûr que j''ai la commande de Kaylaena. Je me demandais quand elle viendrait la chercher !\n\nChaque fois qu''elle fait récupérer une commande, c''est un nouveau visage que je vois faire ses courses ! Qu''est-ce qu''elle mijote encore ? Elle essaie toujours de fabriquer le bibelot parfait pour repousser les voleurs en duel ?'),
+(92009,'Hé, vous êtes $grevenu:revenue; en un seul morceau ! Je savais que vous y arriveriez, et cette caisse n''a pas l''air d''avoir souffert !\n\nLaissez-moi m''occuper de ces cellules de mana inversées, je sais combien c''est pénible de les expédier dans un colis. C''est... peut-être pour ça que je repoussais cette corvée depuis si longtemps.'),
+(92011,'Vous avez fait bien plus que je ne l''espérais ! C''est superbe ! Qui a besoin de minage et de forge quand on a de bonnes mains pour PRENDRE les choses, tout simplement !\n\nPendant votre absence, j''ai presque fini les cellules de batterie et fait quelques améliorations pour pouvoir contrôler le lance-glaive depuis cette console. Ça, c''est un transfert de puissance !'),
 (92017,'C''est un geste noble, $n. Votre propre révérence, votre volonté et votre but sont déjà liés à ces objets, unis à l''esprit de l''animal. Avec la sagesse du vent liée en eux, cela aidera notre encens à apaiser les airs de la peur et de l''horreur.'),
-(92020,'Un carnet de croquis et de notes sur... des lézards géants du cratère d''Un''Goro ?
-
-Franchement, je ne sais pas si quelqu''un a le temps de le lire en ce moment, mais l''auteur a l''œil. Les croquis, surtout, sont utiles et instructifs.
-
-Merci de l''avoir livré. Je veillerai à ce qu''il rejoigne les bibliothèques du savoir druidique sur le monde naturel.'),
-(92065,'Les mots me manquent pour exprimer ma gratitude, $n. 
-
-Nos luttes ne s''arrêtent pas là, car il nous faudra beaucoup de temps et de travail pour reconstruire. Il restera sans doute aussi quelques Legashi à mettre en déroute. Mais vous nous avez sauvés du bord de l''extinction.
-
-Les Gueule-noire se souviendront de vous pendant des générations.'),
+(92020,'Un carnet de croquis et de notes sur... des lézards géants du cratère d''Un''Goro ?\n\nFranchement, je ne sais pas si quelqu''un a le temps de le lire en ce moment, mais l''auteur a l''œil. Les croquis, surtout, sont utiles et instructifs.\n\nMerci de l''avoir livré. Je veillerai à ce qu''il rejoigne les bibliothèques du savoir druidique sur le monde naturel.'),
+(92065,'Les mots me manquent pour exprimer ma gratitude, $n. \n\nNos luttes ne s''arrêtent pas là, car il nous faudra beaucoup de temps et de travail pour reconstruire. Il restera sans doute aussi quelques Legashi à mettre en déroute. Mais vous nous avez sauvés du bord de l''extinction.\n\nLes Gueule-noire se souviendront de vous pendant des générations.'),
 (92066,'Loués soient les esprits ! Les totems sont intacts. Les Gueule-noire ont beaucoup perdu, mais nos histoires vivront. Merci, $R.'),
 (92069,'Bien joué, $n. Merci.'),
-(92070,'<La furbolg arrache le collier, en vous remarquant à peine. Le berçant dans une patte, elle passe l''autre sur chaque breloque et se met à marmonner.>
-
-Oh... non. Non. Non ! Nama n''aurait jamais perdu son collier. C''était son préféré. Elle a dû... elle a dû... non.
-
-<Juste avant que ses paroles ne tournent aux sanglots, elle se ressaisit.>
-
-Merci, $R. Mieux vaut connaître la vérité sur le sort de ma petite, je suppose. Mais je vous en prie, laissez-moi maintenant. J''aimerais être seule.'),
+(92070,'<La furbolg arrache le collier, en vous remarquant à peine. Le berçant dans une patte, elle passe l''autre sur chaque breloque et se met à marmonner.>\n\nOh... non. Non. Non ! Nama n''aurait jamais perdu son collier. C''était son préféré. Elle a dû... elle a dû... non.\n\n<Juste avant que ses paroles ne tournent aux sanglots, elle se ressaisit.>\n\nMerci, $R. Mieux vaut connaître la vérité sur le sort de ma petite, je suppose. Mais je vous en prie, laissez-moi maintenant. J''aimerais être seule.'),
 (92100,'Vous voyez un fourreau en cuir brodé, bien usé, posé discrètement sur la pierre.'),
 (92109,'Oh là là ! Regardez-moi ça ! Vous avez cueilli les herbes vous-même ?$B$BOuah, merci, m''sieur, je vais voir ce que je peux faire avec tout de suite ! Vous voulez regarder ?'),
 (92110,'Vous m''avez apporté des yeux de murloc ! Je suis tellement excitée pour ma première VRAIE potion que j''en ai le souffle coupé !$B$BJe suis sortie en douce chercher quelques herbes de plus pendant votre absence et j''ai trouvé des fioles vides en bas. Euh... c''est vous qui ferez le mélange cette fois.$B$B<L''enfant vous regarde mélanger les ingrédients avec enthousiasme, mais elle fronce le nez quand vous ajoutez les yeux. La mixture prend en quelques secondes une teinte orange maladive.>$B$BOuah ! Vous voyez, j''avais raison. Moi, je ne boirais pas ça, mais voici ma recette si vous voulez en refaire. Revenez un de ces jours !'),
-(92111,'Oui, je sentais qu''un nouveau visage devait être là. Ni fourrure ni croc, et une odeur toute fraîche à retenir.
-
-<Osi vous renifle d''un air pensif.>'),
-(92147,'Après de telles pertes, les Aile-de-ver réfléchiront sûrement à deux fois avant leurs attaques effrontées. J''espère qu''un jour ils se soumettront au jugement d''Aviana et expieront leurs crimes. D''ici là, nous ne tolérerons pas qu''ils vivent.
-
-Restez $gvigilant:vigilante;, $c. Ils resteront sans doute hostiles, surtout maintenant que nous leur avons rendu la monnaie de leur pièce.'),
-(92171,'C''est Ketharas qui vous envoie ? Il nous a quittés brusquement et s''est isolé pendant des années. Et voilà qu''il daigne demander l''aide de l''ordre druidique ?
-
-Non, je ne vous renverrai pas. La menace à laquelle vous faites face semble grave, et les druides de la Serre feront leur devoir envers la montagne.'),
-(92317,'Ah, c''est parfait. Merci, $n. Je suis impressionné que vous ayez pu rencontrer Marrosis. Il est souvent difficile de converser avec lui. Il a raison : c''est exactement ce qu''il nous fallait.
-
-Une fois ajoutée à notre sort, cette goutte de vie volée devrait renforcer sa capacité à extraire le pouvoir volé, en faisant contrepoids à l''essence de vie que nous avons déjà et aux étranges énergies du bâton.'),
-(92335,'Excellent, cette pincée de cendre fournit exactement le lien sympathique qu''il faut pour que cette magie fonctionne. Ça me dérange d''utiliser des restes démoniaques comme ingrédient, mais je peux mettre ça de côté pour le plus grand bien qu''elle peut apporter.
-
-Bien joué, $n.'),
+(92111,'Oui, je sentais qu''un nouveau visage devait être là. Ni fourrure ni croc, et une odeur toute fraîche à retenir.\n\n<Osi vous renifle d''un air pensif.>'),
+(92147,'Après de telles pertes, les Aile-de-ver réfléchiront sûrement à deux fois avant leurs attaques effrontées. J''espère qu''un jour ils se soumettront au jugement d''Aviana et expieront leurs crimes. D''ici là, nous ne tolérerons pas qu''ils vivent.\n\nRestez $gvigilant:vigilante;, $c. Ils resteront sans doute hostiles, surtout maintenant que nous leur avons rendu la monnaie de leur pièce.'),
+(92171,'C''est Ketharas qui vous envoie ? Il nous a quittés brusquement et s''est isolé pendant des années. Et voilà qu''il daigne demander l''aide de l''ordre druidique ?\n\nNon, je ne vous renverrai pas. La menace à laquelle vous faites face semble grave, et les druides de la Serre feront leur devoir envers la montagne.'),
+(92317,'Ah, c''est parfait. Merci, $n. Je suis impressionné que vous ayez pu rencontrer Marrosis. Il est souvent difficile de converser avec lui. Il a raison : c''est exactement ce qu''il nous fallait.\n\nUne fois ajoutée à notre sort, cette goutte de vie volée devrait renforcer sa capacité à extraire le pouvoir volé, en faisant contrepoids à l''essence de vie que nous avons déjà et aux étranges énergies du bâton.'),
+(92335,'Excellent, cette pincée de cendre fournit exactement le lien sympathique qu''il faut pour que cette magie fonctionne. Ça me dérange d''utiliser des restes démoniaques comme ingrédient, mais je peux mettre ça de côté pour le plus grand bien qu''elle peut apporter.\n\nBien joué, $n.'),
 (92346,'Vous avez trouvé un tunnel sous l''arbre-monde ? D''accord, je vous écoute.'),
 (92415,'Bien joué, $n. Merci.'),
-(92421,'Que ceux qui perdent la grâce de la reine banshee subissent notre justice !
-
-Avec ces pièces, nos frères et sœurs ont l''espoir de voir un autre jour. Vous faites honneur au capitaine Bandarion.'),
+(92421,'Que ceux qui perdent la grâce de la reine banshee subissent notre justice !\n\nAvec ces pièces, nos frères et sœurs ont l''espoir de voir un autre jour. Vous faites honneur au capitaine Bandarion.'),
 (92432,'Je vois que Jacques a réussi à trouver de l''aide.$B$BCe n''est pas vraiment permis, mais nous ne pouvons pas laisser notre fierté repousser des alliés en cette heure désespérée. Ne vous laissez pas tromper par les gardes. La situation est tout sauf sous contrôle.'),
-(92433,'Hé, c''est génial ! Merci ! On va bien manger aujourd''hui !
-
-D''habitude, je me contente de réchauffer des steaks de cerf au-dessus d''un seau d''eau. Tenez, je vous donne la recette.'),
+(92433,'Hé, c''est génial ! Merci ! On va bien manger aujourd''hui !\n\nD''habitude, je me contente de réchauffer des steaks de cerf au-dessus d''un seau d''eau. Tenez, je vous donne la recette.'),
 (92434,'Ce n''est sûrement pas un hasard si la Horde s''intéresse à ma ville en des temps aussi précaires.$B$BEn fait, je comptais là-dessus. J''ai une proposition à vous faire.'),
 (92449,'Nous avons perdu beaucoup des nôtres en essayant de tenir nos positions. Ceci suffira peut-être à progresser pour éliminer leur présence une bonne fois pour toutes.'),
 (92459,'Où avez-vous trouvé ceci ? Dans le salon ?$B$B<Le visage de l''archimage Celindra s''assombrit un instant avant qu''elle ne retrouve son calme.>$B$BJe pense qu''il vaut mieux chasser cela de vos pensées, l''ami. Pour l''instant, le Kirin Tor accueille $gun:une; $C aussi compétent que vous. Bienvenue à Dalaran.'),
 (92481,'Laissez-moi vous regarder. Oui, je crois que vous ferez $gun jeune:une jeune; $C de valeur. Le pouvoir de l''arcane a décliné chez notre peuple, mais certains cherchent à redécouvrir une grande partie de ce que nous avons perdu au cours des millénaires passés ici, parmi les nuages. Je suis sûre que vous serez à la tête de cette quête sans fin du savoir arcanique, et que vous finirez par nous rendre fiers.$B$BReparlez-moi si vous souhaitez passer à l''étape suivante.'),
 (92500,'Le joyau de l''Horizon ! Avec juste un soupçon de sa puissance, nous devrions pouvoir faire descendre la bénédiction d''Aviana sur notre travail.'),
-(92519,'Aucune bouteille cassée ? Oui, vous êtes vraiment un meilleur choix pour ça que les larbins de Jorell.
-
-Nous pourrons nous en servir pour soigner les maux de nos patients un moment encore.
-
-Puisque vous avez prouvé que le travail de terrain vous est naturel, je sais que les blessures font partie du métier. Choisissez parmi les fournitures, au moins vous en ferez bon usage.'),
+(92519,'Aucune bouteille cassée ? Oui, vous êtes vraiment un meilleur choix pour ça que les larbins de Jorell.\n\nNous pourrons nous en servir pour soigner les maux de nos patients un moment encore.\n\nPuisque vous avez prouvé que le travail de terrain vous est naturel, je sais que les blessures font partie du métier. Choisissez parmi les fournitures, au moins vous en ferez bon usage.'),
 (92533,'Une obscurité vous entoure tant que vous portez ces armes. Je vais vous en décharger et, avec la bénédiction de la Terre-mère, nous aurons peut-être une chance d''inverser cette malfaisance.'),
 (92594,'Merci de vous être $goccupé:occupée; de cette végétation envahissante. À en juger par les passagers clandestins collés à vos bottes, vous les avez bien écrasées, en plus !'),
 (92609,'Ça ira très bien.'),
-(92612,'Il me nomme « vieil ami » dans ce mot ? Elle est bien bonne. Enfin, le vieil ermite ne vous enverrait pas me demander de l''aide si ce n''était pas vraiment urgent. Son orgueil têtu ne le permettrait pas.
-
-<Dendrite examine la branche lumineuse.>
-
-Cette magie... elle est assurément de nature druidique, mais ce cristal ne va pas du tout. Il pue la magie gangrenée.'),
-(92743,'Regarde ça ! Regarde-moi ça ! Quelle couronne ! Digne d''un khan... mais portée par Warug. Je suis content.
-
-Es-tu $gprêt:prête; à apprendre la nouvelle arme des Magram contre nos ennemis ?'),
+(92612,'Il me nomme « vieil ami » dans ce mot ? Elle est bien bonne. Enfin, le vieil ermite ne vous enverrait pas me demander de l''aide si ce n''était pas vraiment urgent. Son orgueil têtu ne le permettrait pas.\n\n<Dendrite examine la branche lumineuse.>\n\nCette magie... elle est assurément de nature druidique, mais ce cristal ne va pas du tout. Il pue la magie gangrenée.'),
+(92743,'Regarde ça ! Regarde-moi ça ! Quelle couronne ! Digne d''un khan... mais portée par Warug. Je suis content.\n\nEs-tu $gprêt:prête; à apprendre la nouvelle arme des Magram contre nos ennemis ?'),
 (92745,'Bien joué, $n. Mais je crains que la source du poison se trouve ailleurs...'),
 (92747,'Qu''est-ce que c''est que tout ça ?'),
 (92748,'Besoin de faire sauter quelque chose ?'),
@@ -2048,68 +1825,26 @@ Es-tu $gprêt:prête; à apprendre la nouvelle arme des Magram contre nos ennemi
 (92754,'Ah, tu as tenu parole. Le clan Magram n''oubliera jamais ce que tu as fait. Quand nous régnerons sur la Désolace, toi et les tiens serez épargnés par notre colère.'),
 (92811,'Une sage décision, $gétranger:étrangère;. Votre générosité ne passera pas inaperçue.'),
 (92812,'Je vais les ajouter à notre collection. Notre puissance grandit grâce à vos contributions, mais le chemin est encore long si nous voulons l''emporter sur le clan Magram.'),
-(92817,'Hm. Je suppose que je n''ai pas été assez précis dans ma demande. Il y a peut-être encore quelque chose à apprendre en étudiant ceci.
-
-Quoi qu''il en soit, vous continuez à aider les Gelkis, alors j''informerai les autres de votre aide.'),
+(92817,'Hm. Je suppose que je n''ai pas été assez précis dans ma demande. Il y a peut-être encore quelque chose à apprendre en étudiant ceci.\n\nQuoi qu''il en soit, vous continuez à aider les Gelkis, alors j''informerai les autres de votre aide.'),
 (92819,'Je ne sais pas quoi dire, $n. Penser que Hurlevent ferait passer ses ambitions militaires avant le gagne-pain de son peuple...'),
-(92834,'Le Haut ordre se targue de son pragmatisme et de sa logique, et la logique veut qu''éviter le conflit et les pertes humaines soit l''option la plus prudente dans la plupart des situations.
-
-<Les yeux d''Elaadrin se mettent à luire et à crépiter d''énergie arcanique.>
-
-... mais le culte a pris notre prudence pour de la faiblesse, et il n''est pas du tout prêt à payer le prix de cette erreur.'),
+(92834,'Le Haut ordre se targue de son pragmatisme et de sa logique, et la logique veut qu''éviter le conflit et les pertes humaines soit l''option la plus prudente dans la plupart des situations.\n\n<Les yeux d''Elaadrin se mettent à luire et à crépiter d''énergie arcanique.>\n\n... mais le culte a pris notre prudence pour de la faiblesse, et il n''est pas du tout prêt à payer le prix de cette erreur.'),
 (92841,'Bien joué, $n. Merci.'),
 (92842,'Avec le recul, venir ici était sans doute une mauvaise idée.'),
-(92844,'<Orgrul commence à compter les os, mais se met à sauter des nombres quand ils passent à deux chiffres et finit par perdre le compte. Il recommence, mais vous jette un regard noir en plein milieu quand votre visage se crispe en l''observant.>
-
-Bah. Je les compterai plus tard. Ça a l''air suffisant. Tu as intérêt à ne pas me tromper.
-
-Je vais les garder.'),
-(92846,'Bwahaha, j''ai entendu leurs cris d''ici !
-
-Les Gelkis devraient apprendre à massacrer eux-mêmes ceux des leurs qui trahissent leur héritage. S''ils ne le font pas, c''est à nous de nettoyer leurs saletés, et je ne suis pas ici pour faire le ménage derrière un clan inférieur.
-
-Si tu en vois d''autres, éteins bien la lumière dans leurs yeux. Gelkis un jour, Gelkis toujours.'),
-(92847,'Seulement trois ? Hmmph, Warug est pingre comme toujours. Laisse-moi un moment pour fabriquer les bâtons.
-
-J''en prendrai un. Le deuxième ira au nécrokhan qui patrouille le long du goulet vers les ruines elfiques.
-
-Le troisième est pour toi. Tu fais partie de cette guerre, maintenant plus que jamais.'),
+(92844,'<Orgrul commence à compter les os, mais se met à sauter des nombres quand ils passent à deux chiffres et finit par perdre le compte. Il recommence, mais vous jette un regard noir en plein milieu quand votre visage se crispe en l''observant.>\n\nBah. Je les compterai plus tard. Ça a l''air suffisant. Tu as intérêt à ne pas me tromper.\n\nJe vais les garder.'),
+(92846,'Bwahaha, j''ai entendu leurs cris d''ici !\n\nLes Gelkis devraient apprendre à massacrer eux-mêmes ceux des leurs qui trahissent leur héritage. S''ils ne le font pas, c''est à nous de nettoyer leurs saletés, et je ne suis pas ici pour faire le ménage derrière un clan inférieur.\n\nSi tu en vois d''autres, éteins bien la lumière dans leurs yeux. Gelkis un jour, Gelkis toujours.'),
+(92847,'Seulement trois ? Hmmph, Warug est pingre comme toujours. Laisse-moi un moment pour fabriquer les bâtons.\n\nJ''en prendrai un. Le deuxième ira au nécrokhan qui patrouille le long du goulet vers les ruines elfiques.\n\nLe troisième est pour toi. Tu fais partie de cette guerre, maintenant plus que jamais.'),
 (92858,'Je vois ; bien joué.$B $BComme promis, je vous accorde volontiers cette récompense. Vous avez rendu un grand service à tout Féralas.'),
-(92859,'D''accord, je vais mélanger tout ça et vous pourrez l''essayer !
-
-Maintenant, souvenez-vous : ça ne marchera qu''au Berceau-de-l''Hiver. Et ce n''est pas une invisibilité parfaite, alors ne vous approchez pas trop !
-
-Quoi, vous pensiez que j''allais l''essayer moi-même ? J''ai une boutique à faire tourner !
-
-Si ça marche, j''ajouterai votre nom en petits caractères ! Sinon... eh bien, je garderai un bon souvenir de vous. Bonne chance !'),
+(92859,'D''accord, je vais mélanger tout ça et vous pourrez l''essayer !\n\nMaintenant, souvenez-vous : ça ne marchera qu''au Berceau-de-l''Hiver. Et ce n''est pas une invisibilité parfaite, alors ne vous approchez pas trop !\n\nQuoi, vous pensiez que j''allais l''essayer moi-même ? J''ai une boutique à faire tourner !\n\nSi ça marche, j''ajouterai votre nom en petits caractères ! Sinon... eh bien, je garderai un bon souvenir de vous. Bonne chance !'),
 (92860,'Je suis désolé d''apprendre ce qui est arrivé à Belathaan. C''était en fait mon cousin, et c''était un bon mage et un fidèle serviteur de Zephras. Nous le vengerons.$B$BVous semblez $gimpatient:impatiente; de nous aider tout de suite. Venez, parlons plus en détail de la situation actuelle.'),
 (92872,'Les torches de cette salle ont brûlé plus vivement quand vous avez jeté cette petite bourse dans la mer, et c''est ainsi que nous savons que vous avez fidèlement accompli les rites simples mais importants qu''on vous avait confiés.'),
-(92878,'<Blaise laisse échapper un rire gargouillant ; le son vient de son cou. Il range le sabot de Namida dans son sac avant de griffonner une nouvelle ligne sous son premier message.>
-
-Bien fait pour elle !'),
+(92878,'<Blaise laisse échapper un rire gargouillant ; le son vient de son cou. Il range le sabot de Namida dans son sac avant de griffonner une nouvelle ligne sous son premier message.>\n\nBien fait pour elle !'),
 (92893,'Bien joué, $n. Merci.'),
-(92914,'Apprendre que le cristal du temple brille vivement m''ôte un poids immense des épaules. J''avais peur que les centaures aient aussi pénétré dans l''enceinte du temple. Il semble que ce qui s''y trouve continue de les rebuter.
-
-Quant aux autres pylônes, si des élémentaires veillent encore sur eux, ils peuvent tout à fait être restaurés.
-
-J''espère que les habitants du temple ne vous ont pas $geffrayé:effrayée;. Ils sont plutôt amicaux, simplement amers. Amers, et on les comprend.'),
-(92960,'Des spécimens fascinants. Plus ils sont proches les uns des autres, plus ils bourdonnent fort. Comme s''ils s''attiraient. Il est sans doute dangereux de les mêler à d''autres objets ou énergies magiques, mais on pourra peut-être en faire quelque chose seuls.
-
-Regardons-les de plus près.'),
-(93016,'J''espère que cette explication a dissipé les inquiétudes que vous auriez pu avoir, $n. Comme vous le voyez, je n''agissais pas avec de mauvaises intentions, et si je n''ai pas bien expliqué la situation dès le départ, c''est uniquement par enthousiasme à l''idée de voir de nouveau briller les cristaux.
-
-J''ai hâte de retourner au temple de Shen''dralas, même s''il me faudra peut-être un certain temps pour trouver le courage de parler aux Shen''dralar qui s''y trouvent.
-
-Vous, en revanche...'),
+(92914,'Apprendre que le cristal du temple brille vivement m''ôte un poids immense des épaules. J''avais peur que les centaures aient aussi pénétré dans l''enceinte du temple. Il semble que ce qui s''y trouve continue de les rebuter.\n\nQuant aux autres pylônes, si des élémentaires veillent encore sur eux, ils peuvent tout à fait être restaurés.\n\nJ''espère que les habitants du temple ne vous ont pas $geffrayé:effrayée;. Ils sont plutôt amicaux, simplement amers. Amers, et on les comprend.'),
+(92960,'Des spécimens fascinants. Plus ils sont proches les uns des autres, plus ils bourdonnent fort. Comme s''ils s''attiraient. Il est sans doute dangereux de les mêler à d''autres objets ou énergies magiques, mais on pourra peut-être en faire quelque chose seuls.\n\nRegardons-les de plus près.'),
+(93016,'J''espère que cette explication a dissipé les inquiétudes que vous auriez pu avoir, $n. Comme vous le voyez, je n''agissais pas avec de mauvaises intentions, et si je n''ai pas bien expliqué la situation dès le départ, c''est uniquement par enthousiasme à l''idée de voir de nouveau briller les cristaux.\n\nJ''ai hâte de retourner au temple de Shen''dralas, même s''il me faudra peut-être un certain temps pour trouver le courage de parler aux Shen''dralar qui s''y trouvent.\n\nVous, en revanche...'),
 (93034,'Voici la vallée des Ossements. Maudite à jamais, un lieu sur lequel même le grand Theradras ne sourirait pas. Aucun clan n''avait osé y poser le sabot depuis des générations, et pourtant les Magram semblent l''avoir revendiquée !$B$BJe suis mal entraîné et mal équipé pour le combat ; ces arches sont la limite où j''irai. Toi, $n, tu dois combattre au nom des Gelkis.$B$BTu as beaucoup fait pour nous, mais ton travail ne fait que commencer.'),
 (93037,'<Nerlokh vous prend vivement l''étoffe et les accessoires, et son visage se glace. Après en avoir examiné seulement quelques-uns, il met le reste de côté.>$B$B$n. Ces nécromanciens mineurs sont des Gelkis.$B$BJe comprends maintenant pourquoi notre clan semble perdre des membres plus souvent que nos escarmouches ne le laisseraient penser. Certains d''entre nous font défection, sans doute pour impressionner les Magram.$B$BNotre clan est en train de perdre cette guerre.'),
-(93041,'<Uthek a écouté votre explication d''un air sceptique, jusqu''à ce que vous présentiez les preuves matérielles.>
-
-J''avais remarqué que nos effectifs diminuaient, $N, mais jamais je ne me serais attendu à ça ! La nécromancie... maniée sans vergogne par ces infâmes Magram. Et j''apprends maintenant que mon clan y est mêlé lui aussi ?
-
-<Uthek crache, à peine à côté de vous.>
-
-Je parlerai au khan. Pour l''instant, prépare-toi à retourner en première ligne.'),
+(93041,'<Uthek a écouté votre explication d''un air sceptique, jusqu''à ce que vous présentiez les preuves matérielles.>\n\nJ''avais remarqué que nos effectifs diminuaient, $N, mais jamais je ne me serais attendu à ça ! La nécromancie... maniée sans vergogne par ces infâmes Magram. Et j''apprends maintenant que mon clan y est mêlé lui aussi ?\n\n<Uthek crache, à peine à côté de vous.>\n\nJe parlerai au khan. Pour l''instant, prépare-toi à retourner en première ligne.'),
 (93044,'Je suis reconnaissant que Mulara ait pu venir à notre aide. Je savais qu''elle essaierait de nous aider, mais je craignais qu''elle n''ait pas de cristaux à céder.$B$BPrends un moment pour te vider l''esprit. Je t''expliquerai bientôt mon plan.'),
 (93062,'C''est un poids en moins sur mes épaules de savoir que tu as rendu la paix à tant de corps.$B$BToute ma vie, je m''attendais à ce que nos guerres de clans finissent inévitablement dans la brutalité et le sang. Jamais je n''aurais imaginé regarder la mort en face, et la voir me regarder en retour.$B$BMerci encore, $n.'),
 (93066,'Je suis désolé que tu aies fait tout ce chemin, $gétranger:étrangère;, mais on n''a pas besoin de toi sur le front magram. Tu m''as déjà assez distrait pour retarder notre travail.$B$BRetourne voir Orgrul et dis-lui...$B$BÀ la réflexion, j''ai bien quelque chose pour $gun soldat jetable:une soldate jetable; comme toi. Ce sera rapide, pour le meilleur ou pour le pire.'),
@@ -2117,51 +1852,17 @@ Je parlerai au khan. Pour l''instant, prépare-toi à retourner en première lig
 (93089,'Je suis heureux d''apprendre que nous avons la bénédiction du haut-ancien Chantelombre pour notre expédition. Maintenant que le culte a été vaincu et que les préparatifs sont faits, je pense que le moment est enfin venu.$B$BAnsirem a travaillé avec ardeur pour nous aider à établir un transport stable en fend-le-ciel entre la cité de Dalaran et l''île de Zephras. Nous avons fait autant de tests que possible, et le moment est venu pour notre avant-garde de partir.'),
 (93125,'Rokren, oui ! Nous avons brièvement parlé quand il est passé. Je suis reconnaissant qu''il soit sain et sauf.$B$BEntre les autres Gelkis que tu as sauvés et Rokren, je sens renaître en moi l''espoir et le courage. Les vrais effectifs de notre clan sont plus élevés que nous le pensions, et tant de « parias » ici étaient des Gelkis attirés au-dehors et retenus contre leur gré.$B$BLes Gelkis ont une chance de survivre à tout ça, $n.'),
 (93128,'Le khan Jehn a été tué !?$B$BJe n''y crois pas. Je ne peux pas y croire. C''était effronté ! Insensé ! Nerlokh n''avait aucune autorité pour proposer une telle attaque !$B$BEt pourtant, si tu dis la vérité, je ne peux nier que la défaite de Jehn augure bien de l''avenir de notre clan. Un nouveau khan prendra bientôt sa place, mais nous avons le temps de préparer notre prochain coup.$B$BJe parlerai à notre khan. Pour l''instant, ton travail ici est terminé. Savoure la victoire d''aujourd''hui, mais ne tente pas davantage le destin.'),
-(93176,'Ils sont tout simplement ravissants ! Regardez les pattes avant de celui-ci ! La couleur de la carapace de celui-là ! Oh, et les mandibules de celui-ci !
-
-Je ne vous aurais pas cru $gentomologiste:entomologiste;, mais vous avez l''œil.
-
-Tenez, prenez ceci. Je crois qu''il vous a pris en affection, et j''ai déjà répertorié cette espèce en particulier.
-
-Maintenant, si vous voulez bien m''excuser, je dois retourner à mes recherches. Vous m''avez donné beaucoup à étudier !'),
-(93197,'Alors, toutes les dernières nouvelles de la montagne ! Je vais mettre ça au courrier et l''envoyer aux bonnes personnes.
-
-En attendant, puisque vous êtes là...'),
+(93176,'Ils sont tout simplement ravissants ! Regardez les pattes avant de celui-ci ! La couleur de la carapace de celui-là ! Oh, et les mandibules de celui-ci !\n\nJe ne vous aurais pas cru $gentomologiste:entomologiste;, mais vous avez l''œil.\n\nTenez, prenez ceci. Je crois qu''il vous a pris en affection, et j''ai déjà répertorié cette espèce en particulier.\n\nMaintenant, si vous voulez bien m''excuser, je dois retourner à mes recherches. Vous m''avez donné beaucoup à étudier !'),
+(93197,'Alors, toutes les dernières nouvelles de la montagne ! Je vais mettre ça au courrier et l''envoyer aux bonnes personnes.\n\nEn attendant, puisque vous êtes là...'),
 (93224,'Je ne suis pas un centaure, mais ça m''a l''air d''un lot de totems suffisant. À leur place, je serais ravi qu''on m''offre ça. J''ai même réussi à en obtenir quelques autres pendant votre absence.$B$BParlez-moi quand vous serez $gprêt:prête; à faire la livraison ; je vous fais confiance pour faire le bon choix quant au clan que nous soutiendrons.'),
 (93225,'Ils sont magnifiques ; j''avais sous-estimé la créativité des centaures. Je n''aurais jamais imaginé qu''une race aussi pleine de brutalité et de cruauté puisse apprécier des histoires racontées par des sculptures.$B$BJe suppose qu''il faut bien moins d''efforts pour les apprécier que pour les sculpter. Je reformule : je n''aurais jamais imaginé les centaures assez patients pour sculpter autant de récits dans le bois. Où trouvent-ils le bois, d''ailleurs ?$B$BQuoi qu''il en soit, parlez-moi quand vous serez $gprêt:prête; à faire votre livraison.'),
-(93226,'<Les yeux de Gorhak s''écarquillent quand vous lui présentez le lot de totems sculptés, mais il fronce les sourcils en relevant les yeux vers vous.>
-
-Je ne suis pas un imbécile, $gétranger:étrangère;. Ce don n''est pas sans raison. Tu veux quelque chose, de moi ou de notre clan. Je ne sais pas quoi.
-
-<D''un seul revers de main, l''intendant s''empare du sac.>
-
-Et aujourd''hui, peu m''importe ton arrière-pensée.
-
-Bienvenue au village Magram, $gétranger:étrangère;.'),
+(93226,'<Les yeux de Gorhak s''écarquillent quand vous lui présentez le lot de totems sculptés, mais il fronce les sourcils en relevant les yeux vers vous.>\n\nJe ne suis pas un imbécile, $gétranger:étrangère;. Ce don n''est pas sans raison. Tu veux quelque chose, de moi ou de notre clan. Je ne sais pas quoi.\n\n<D''un seul revers de main, l''intendant s''empare du sac.>\n\nEt aujourd''hui, peu m''importe ton arrière-pensée.\n\nBienvenue au village Magram, $gétranger:étrangère;.'),
 (93227,'<Molkar jette un œil dans le sac. Un sourire en coin étire ses lèvres, qui ne s''interrompt qu''un bref instant quand il aperçoit un totem manifestement faux. Il fait semblant de ne pas le voir.>$B$BJe ne sais pas ce qui a poussé $gun étranger:une étrangère; à offrir un tel présent à notre clan. C''est une aubaine pour notre peuple, car le clan Magram s''est montré particulièrement féroce ces derniers temps.$B$BTu n''as plus besoin de marcher sur des œufs dans notre village. J''informerai Uthek, qui parlera au khan.'),
-(93269,'Ah, vous revenez avec du courrier de l''étranger ! Je veillerai à ce qu''il soit distribué aux bonnes personnes. Merci beaucoup.
-
-Nous sommes tous tellement occupés par les problèmes d''ici que personne n''a le temps de s''occuper des détails ordinaires !'),
-(93341,'<Mithera écoute en silence votre explication de la situation.>
-
-Le piédestal est vide ? Mon collier a... disparu ?
-
-<Une grande tristesse envahit son visage.>
-
-J''aurais dû m''en douter. Les huranes et les centaures ravagent ces terres depuis si peu de temps, mais les dégâts qu''ils ont déjà causés sont incommensurables.
-
-$n, même si la magie a quitté le collier, je garde l''espoir de le récupérer. Accepteriez-vous de m''aider ?'),
+(93269,'Ah, vous revenez avec du courrier de l''étranger ! Je veillerai à ce qu''il soit distribué aux bonnes personnes. Merci beaucoup.\n\nNous sommes tous tellement occupés par les problèmes d''ici que personne n''a le temps de s''occuper des détails ordinaires !'),
+(93341,'<Mithera écoute en silence votre explication de la situation.>\n\nLe piédestal est vide ? Mon collier a... disparu ?\n\n<Une grande tristesse envahit son visage.>\n\nJ''aurais dû m''en douter. Les huranes et les centaures ravagent ces terres depuis si peu de temps, mais les dégâts qu''ils ont déjà causés sont incommensurables.\n\n$n, même si la magie a quitté le collier, je garde l''espoir de le récupérer. Accepteriez-vous de m''aider ?'),
 (93362,'Je pense que les jardins finiront par refleurir magnifiquement. Ces fleurs que vous avez coupées aujourd''hui se rendront à la terre. Cela prendra peut-être du temps, peut-être quelques générations, mais un jour ils seront restaurés.$B$BVous avez fait une très bonne action, $n. Vous avez ma gratitude personnelle.'),
-(93394,'C''est remarquable de voir que la puissance des pylônes brûle de nouveau avec éclat. Je suis surpris de ne pas l''avoir remarqué avant votre arrivée. Je commençais à penser que celui-ci connaîtrait bientôt le même sort, et que nous serions perdus dans les limbes du temps.
-
-Merci de nous avoir pleinement reliés à Shen''dralas. Essayez de rencontrer certains de nos habitants. Ils se méfieront peut-être de vous, mais ça passera.'),
-(93404,'<Les flammes qui consumaient la forme fantomatique de l''arbre se sont éteintes. Pourtant, son regard reste creux. Il lui faut plusieurs instants d''immobilité avant de remarquer votre présence.>
-
-Mon tourment a pris fin. La paix approche.
-
-Pas le temps pour les adieux. Pas le temps d''attendre ceux qui m''ont oublié.
-
-$GVoyageur:Voyageuse;, j''ai une dernière chose à dire. Un dernier espoir pour votre quête.'),
+(93394,'C''est remarquable de voir que la puissance des pylônes brûle de nouveau avec éclat. Je suis surpris de ne pas l''avoir remarqué avant votre arrivée. Je commençais à penser que celui-ci connaîtrait bientôt le même sort, et que nous serions perdus dans les limbes du temps.\n\nMerci de nous avoir pleinement reliés à Shen''dralas. Essayez de rencontrer certains de nos habitants. Ils se méfieront peut-être de vous, mais ça passera.'),
+(93404,'<Les flammes qui consumaient la forme fantomatique de l''arbre se sont éteintes. Pourtant, son regard reste creux. Il lui faut plusieurs instants d''immobilité avant de remarquer votre présence.>\n\nMon tourment a pris fin. La paix approche.\n\nPas le temps pour les adieux. Pas le temps d''attendre ceux qui m''ont oublié.\n\n$GVoyageur:Voyageuse;, j''ai une dernière chose à dire. Un dernier espoir pour votre quête.'),
 (93406,'Hé, vous avez retrouvé tout le courrier disparu !'),
 (93407,'Avec ces graines, nous pourrons faire pousser une défense plus solide.'),
 (93422,'$n, ceci aurait été très préjudiciable à nos efforts de ralliement contre le Roi sauvage s''il avait été livré ! Nous tirerons le peu que nous pourrons de ce message et nous informerons nos druides. Merci.'),
@@ -2171,65 +1872,29 @@ $GVoyageur:Voyageuse;, j''ai une dernière chose à dire. Un dernier espoir pour
 (93444,'Le ciel et les collines seront bien plus sûrs maintenant. Merci, $n. Nous souffrons de ce venin depuis trop longtemps.'),
 (93464,'Bien joué, $n. Merci.'),
 (93521,'Voilà qui explique beaucoup de choses. Les notes de Ve''han décrivent comment le Roi sauvage a négocié un accord avec les démonistes du Règne cendré. Il a combiné leurs prisons d''âmes avec sa magie druidique pour piéger les dieux sauvages et siphonner leur puissance.$B$BVe''han semble avoir essayé d''imiter cette magie pour lui-même. Si ce dont nous avons été témoins n''était qu''une imitation maladroite, je frémis en pensant à ce dont le véritable architecte de cette magie pourrait être capable.'),
-(93546,'Ouah, quelle récolte ! Vous êtes d''une aide formidable pour quelqu''un qui doit gaspiller un tiers de sa vie à dormir. Où trouvez-vous le temps d''aider un inconnu ?
-
-Ah, une récompense ? Vous vous attendiez à une récompense ?
-
-Non, je ne crois pas être tout à fait prêt à vous en offrir une pour l''instant.'),
+(93546,'Ouah, quelle récolte ! Vous êtes d''une aide formidable pour quelqu''un qui doit gaspiller un tiers de sa vie à dormir. Où trouvez-vous le temps d''aider un inconnu ?\n\nAh, une récompense ? Vous vous attendiez à une récompense ?\n\nNon, je ne crois pas être tout à fait prêt à vous en offrir une pour l''instant.'),
 (93568,'Ceci appartenait à Dahlia, ma meilleure amie et ma féline préférée. Dahlia... je n''ai jamais été inventive pour les noms. Mais ça lui allait bien, c''était une fleur éclatante et épanouie dans ma vie.$B$BSon origine n''a rien de très palpitant. Je passais près de quelques dahlias dans le jardin quand ce petit chaton m''a sauté dessus ! D''une menace si joueuse. Elle m''a suivie jusqu''au temple et... voilà !$B$BPas besoin de rester pendant que je me remémore tout ça. Voici quelque chose pour votre peine ; merci d''avoir fait ressurgir de vieux souvenirs.'),
 (93574,'<Les yeux de l''huran filent vers la carapace qui dépasse de votre sac à dos. Il renifle une fois. Deux fois. Trois fois même, avant de retirer sa lame.>$B$BGros Ver mort ?$B$BGros Ver creuser à travers terre Hérisse-dos. Manger nos morts. Dévorer nos petits.$B$BGros Ver mort. Grand Mort-vivant héros des Hérisse-dos. Grand Mort-vivant autorisé en terre huran. Pour l''instant.$B$BQuoi Grand Mort-vivant vouloir ?'),
-(93584,'Quel gâchis. Des druides obligés de combattre d''autres druides... Je n''aurais jamais cru qu''on en arriverait là.
-
-Espérons qu''on pourra régler tout ça bientôt.'),
+(93584,'Quel gâchis. Des druides obligés de combattre d''autres druides... Je n''aurais jamais cru qu''on en arriverait là.\n\nEspérons qu''on pourra régler tout ça bientôt.'),
 (93594,'Il est trop tard. Pour ces jardins.$B$BJe suis le dernier gardien de ma génération. Sans le don, personne d''autre ne peut prendre ma place.$B$BLes mauvaises herbes ont envahi la terre. Les fleurs sont agitées. Les arbres dépérissent.$B$B<Woodwyrd se tourne lentement vers l''ancien colossal qui illumine le ciel de son feu sans fin.>'),
 (93601,'Grand Mort-vivant vouloir collier ? Eh bien, Grand Mort-vivant pas pouvoir avoir !$B$BTisse-épines avoir besoin collier. Terre plus morte que morte. Épines pas pousser sans collier ! Centaures passer là où épines pas pousser. Voir problème, ou Grand Mort-vivant aveugle ?$B$B<Kog''thug interrompt son discours condescendant et renifle d''un air pensif.>$B$BKog''thug avoir idée. Vouloir échanger ?'),
-(93604,'<Le visage de l''huran s''est illuminé dès qu''il a aperçu les fioles remplies de sang. Son émotion était si intense qu''elle a fait glisser le casque posé de travers sur son front.>
-
-Sang d''Agamaggan ! Toi l''avoir !
-
-... Kog''thug s''attendre à toi mourir. Pas s''attendre à retour. $GGrand:Grande; $r mettre Kog''thug dans situation compliquée.'),
+(93604,'<Le visage de l''huran s''est illuminé dès qu''il a aperçu les fioles remplies de sang. Son émotion était si intense qu''elle a fait glisser le casque posé de travers sur son front.>\n\nSang d''Agamaggan ! Toi l''avoir !\n\n... Kog''thug s''attendre à toi mourir. Pas s''attendre à retour. $GGrand:Grande; $r mettre Kog''thug dans situation compliquée.'),
 (93606,'Je vois. Kog''thug jamais dire pardon en face. Toujours envoyer quelqu''un parler pour lui. Ces fleurs viennent de lui ? Ou Kog''thug t''a aussi envoyé les chercher ?$B$B<Quolga écoute votre explication un peu trop honnête de la situation. La tisse-épines n''est pas du tout amusée par les faits et pousse un soupir.>$B$BStupide sanglier.$B$BCe bibelot n''a plus de pouvoir depuis des semaines et ne nous sert plus à rien. $B$BIl est à toi maintenant. Laisse le sang. Garde les fleurs.$B$BVa-t''en.'),
-(93609,'C''est le collier de ma fille ? Oh, $n... je m''attendais au pire.
-
-Vous dites que les huranes l''avaient ? Je suis vraiment surprise qu''ils en aient pris si bien soin. Mais...
-
-Je ne sens plus la magie qu''il renfermait. C''est une terrible nouvelle, $n, mais nous pouvons y remédier. Pour l''instant, je dois réfléchir à nos options... et rassembler mes émotions.
-
-<Mithera examine le collier, au bord des larmes, mais se ressaisit vite.>
-
-Revenez me voir plus tard. Pour l''instant, j''ai besoin de temps pour réfléchir.'),
+(93609,'C''est le collier de ma fille ? Oh, $n... je m''attendais au pire.\n\nVous dites que les huranes l''avaient ? Je suis vraiment surprise qu''ils en aient pris si bien soin. Mais...\n\nJe ne sens plus la magie qu''il renfermait. C''est une terrible nouvelle, $n, mais nous pouvons y remédier. Pour l''instant, je dois réfléchir à nos options... et rassembler mes émotions.\n\n<Mithera examine le collier, au bord des larmes, mais se ressaisit vite.>\n\nRevenez me voir plus tard. Pour l''instant, j''ai besoin de temps pour réfléchir.'),
 (93615,'Ah, les petits sont turbulents et curieux. Étant nés de la magie sauvage, ils n''ont pas non plus l''instinct de peur des créatures mortelles, ce qui rend leur éducation... délicate. Bientôt, ils dormiront, et rêveront, puis ils feront de nouveau des bêtises.$B$BEn signe de mon estime, je vous offre cette griffe tombée. Gardez-en des souvenirs bien aiguisés.'),
-(93617,'Assez ! Vous avez prouvé que les miens et moi ne faisons pas le poids face à votre brutalité.
-
-Vous cherchez à nous renvoyer à nos vies timides et à nos morts violentes ? Soit. Mais ceci est MON domaine, et même si vous avez montré que vous n''avez aucun mal à blesser les miens, vous n''êtes pas $gle bienvenu:la bienvenue; pour en faire ouvertement vos proies. Vous feriez mieux de quitter cet endroit, $gmortel:mortelle;.
-
-Allez donc, filez retrouver votre maîtresse aux plumes sombres. Dites-lui que nous céderons... pour l''instant.'),
-(93644,'Mon journal ? Certainement pas, il a été perdu il y a des siècles.
-
-<Mordent récupère le tome sale et examine la couverture. Il hausse les sourcils, surpris, mais son visage retombe quand il l''ouvre.>
-
-Vous avez bel et bien trouvé mon journal, mais hélas, tout ce que j''avais écrit a disparu. Je n''ai pas oublié ce qu''il contenait, mais je ne souhaite pas en dire un mot à voix haute.
-
-Si ses pages ont elles aussi survécu d''une façon ou d''une autre, vous avez ma permission d''essayer de le restaurer.'),
+(93617,'Assez ! Vous avez prouvé que les miens et moi ne faisons pas le poids face à votre brutalité.\n\nVous cherchez à nous renvoyer à nos vies timides et à nos morts violentes ? Soit. Mais ceci est MON domaine, et même si vous avez montré que vous n''avez aucun mal à blesser les miens, vous n''êtes pas $gle bienvenu:la bienvenue; pour en faire ouvertement vos proies. Vous feriez mieux de quitter cet endroit, $gmortel:mortelle;.\n\nAllez donc, filez retrouver votre maîtresse aux plumes sombres. Dites-lui que nous céderons... pour l''instant.'),
+(93644,'Mon journal ? Certainement pas, il a été perdu il y a des siècles.\n\n<Mordent récupère le tome sale et examine la couverture. Il hausse les sourcils, surpris, mais son visage retombe quand il l''ouvre.>\n\nVous avez bel et bien trouvé mon journal, mais hélas, tout ce que j''avais écrit a disparu. Je n''ai pas oublié ce qu''il contenait, mais je ne souhaite pas en dire un mot à voix haute.\n\nSi ses pages ont elles aussi survécu d''une façon ou d''une autre, vous avez ma permission d''essayer de le restaurer.'),
 (93678,'<Magtoor commence à étudier les notes avec attention.>$B$BC''est très éclairant. Mais cette sphère de draenéthyste dont parlent ces notes, je ne l''ai jamais vue moi-même. J''imagine qu''on ne pourrait pas en trouver dans un endroit pareil, de toute façon.$B$BSi nos simples éclats font déjà tant pour nous, je me demande ce que nous pourrions faire avec un objet d''une puissance bien plus grande. Peut-être qu''en trouvant cette sphère, nous trouverions aussi le salut.$B$BIl y a beaucoup à étudier et à méditer ici. Il se passera peut-être un moment avant que nous nous reparlions. D''ici là, je vous remercie profondément.'),
 (93679,'Alors, il y a un autre des nôtres qui cherche lui aussi une sphère de draenéthyste ? Voilà qui est très curieux...'),
 (93680,'Une clé des égouts ? Eh bien, heureusement que ce n''est pas moi qui m''en servirai.$B$BMais nous avons du travail avant de pouvoir l''utiliser sans danger.'),
 (93759,'Merveilleux. Profitons de ce que la nature a à offrir.'),
-(93773,'C''est terrible. Pourquoi un druide ferait-il ça à un dieu sauvage ?
-
-Quant à ce « Pacte »... j''ai entendu des rumeurs sur un groupe de druides apostats qui se sont séparés du Cercle. Le Pacte de Noirépine, ils s''appellent... mais je n''aurais jamais imaginé qu''ils seraient capables d''une chose pareille.
-
-C''est terrible. Vraiment terrible.'),
+(93773,'C''est terrible. Pourquoi un druide ferait-il ça à un dieu sauvage ?\n\nQuant à ce « Pacte »... j''ai entendu des rumeurs sur un groupe de druides apostats qui se sont séparés du Cercle. Le Pacte de Noirépine, ils s''appellent... mais je n''aurais jamais imaginé qu''ils seraient capables d''une chose pareille.\n\nC''est terrible. Vraiment terrible.'),
 (93786,'Bien joué, $n. Merci.'),
-(93787,'Ça sent la terre et la racine, hein ? Pas agréable, mais on fait ce qu''il faut pour survivre.
-
-Jeter ça dans un chaudron bouillant avec du poisson et de l''herbe sauvage fait reculer la faim comme de lâches chiens d''humains.'),
+(93787,'Ça sent la terre et la racine, hein ? Pas agréable, mais on fait ce qu''il faut pour survivre.\n\nJeter ça dans un chaudron bouillant avec du poisson et de l''herbe sauvage fait reculer la faim comme de lâches chiens d''humains.'),
 (93788,'Bien joué, $n. Merci.'),
 (93791,'Ah, vous devez être $n ? C''est encourageant de voir de jeunes mages désireux d''apprendre nos traditions et notre histoire. Venez, je vais vous expliquer les prochaines étapes de la fabrication de votre focalisateur de sorts.'),
 (93797,'Merci, $n. Je sens en effet dans ce rameau les énergies élémentaires qui attendent d''être exploitées par ceux qui ont le don de le faire. Ce sera un excellent focalisateur de sorts.$B$BCette branche vous a-t-elle chanté, peut-être ? Il arrive souvent que ce soit la branche qui choisisse $gle:la; $C, et pas l''inverse.'),
-(93825,'<Suma Crin-de-mousse inspire lentement.>
-
-C''est de la mousse saine et vigoureuse.'),
+(93825,'<Suma Crin-de-mousse inspire lentement.>\n\nC''est de la mousse saine et vigoureuse.'),
 (93826,'La forêt dort maintenant.'),
 (93827,'Tu apportes les gemmes des sorcières du ciel. Bien. Leur tempête va s''apaiser, et nos protections tiendront.'),
 (93830,'<Fennar renifle fortement l''outre.> Ahh, merci, $gbon ami:bonne amie;. Comme tu vois, même une seule outre, c''est beaucoup à partager pour notre petite source.'),
@@ -2238,15 +1903,9 @@ C''est de la mousse saine et vigoureuse.'),
 (93833,'Beau plumage, et tu n''as pas abîmé leurs corps, en plus. Tu montres de la sincérité, $gjeune:jeune;.'),
 (93834,'Dégoûtant. Miam !'),
 (93835,'J''ai envoyé quelques-uns de nos derniers mages s''assurer que Valennia et ses forces avaient pu s''échapper elles aussi. Elle devrait se reposer à la résidence du haut-ancien Chantelombre à présent.$B$BAnsirem a dû retourner sur Azeroth, mais lui et moi avons discuté des prochaines étapes pour le Haut ordre avant son départ. Nous avons survécu à cette journée, mais Zephras est désormais dangereusement vulnérable et nous devons préparer la suite.'),
-(93848,'Je suis soulagé de savoir que la magie que nous avons créée a été efficace. Il semble que ce « vieux-roc » avait encore au moins un peu de magie utile en lui. J''examinerai aussi l''offre de Tiala... peut-être. 
-
-Nous avons fait du bon travail ensemble, et j''espère que vous n''oublierez pas cette leçon : la nature sauvage est généreuse et belle, et elle mérite d''être protégée.
-
-Je vous offre un dernier présent, un souvenir du temps passé ensemble.'),
+(93848,'Je suis soulagé de savoir que la magie que nous avons créée a été efficace. Il semble que ce « vieux-roc » avait encore au moins un peu de magie utile en lui. J''examinerai aussi l''offre de Tiala... peut-être. \n\nNous avons fait du bon travail ensemble, et j''espère que vous n''oublierez pas cette leçon : la nature sauvage est généreuse et belle, et elle mérite d''être protégée.\n\nJe vous offre un dernier présent, un souvenir du temps passé ensemble.'),
 (93862,'Encore une livraison réussie, je vois. Tout semble en ordre, et le destinataire a même signé et daté l''étiquette !$B$BTravail fantastique, $n. Vous auriez déjà dû être correctement $gpayé:payée; lors de votre première livraison, mais voici un pourboire en guise de remerciement personnel. Les conteneurs d''expédition solides peuvent coûter cher, alors je suis content de partager un peu de l''économie avec quelqu''un d''assez consciencieux pour les rapporter en bon état.'),
-(93925,'Merci, toi aux jambes solides. Tes efforts seront connus dans ma tribu, $n !
-
-Sache-le : je prendrai les perles tant qu''il y en aura besoin.'),
+(93925,'Merci, toi aux jambes solides. Tes efforts seront connus dans ma tribu, $n !\n\nSache-le : je prendrai les perles tant qu''il y en aura besoin.'),
 (93928,'(PH) Merci !'),
 (93952,'Tu apportes espoir à notre tribu. Chance d''être amis est claire. Merci, avec ton aide les arbres peuvent rester grands et forts.'),
 (93971,'Ces porcs d''humains croient que ces terres leur appartiennent.$B$B<Krom''rosh pousse un grognement sourd.>$B$BPatrouilles renforcées à l''ouest. Mentions de renforts contre la menace croissante des cultistes. Tu as bien travaillé, $n.'),
@@ -2391,31 +2050,19 @@ Sache-le : je prendrai les perles tant qu''il y en aura besoin.'),
 (94616,'Prenez le sapta de l''eau et trouvez l''eau souillée de l''étang de la marche de l''Ouest, $n. J''ai grande confiance en vos capacités.'),
 (94617,'Merci, $n.'),
 (94618,'Bien joué, $n. Merci.'),
-(94668,'Hé, hé ! Regardez-moi ça. Une autre victime... euh, $gun autre concurrent:une autre concurrente; qui veut faire ses preuves au bord du précipice du pouvoir !
-
-Eh bien, approche, l''ami. C''est ton jour de chance... ou pas.'),
+(94668,'Hé, hé ! Regardez-moi ça. Une autre victime... euh, $gun autre concurrent:une autre concurrente; qui veut faire ses preuves au bord du précipice du pouvoir !\n\nEh bien, approche, l''ami. C''est ton jour de chance... ou pas.'),
 (94669,'Un choix très sage.'),
 (94672,'Bien joué, $n. Merci.'),
 (94678,'C''est de la bave de gnoll que vous avez sur vous ? Peu importe. En toute autre circonstance, je me demanderais d''où ça vient, mais ça...$B$B<Cedric vous désigne de la tête aux pieds d''un geste de la main.>$B$BC''est ce qu''on fait, par ici.'),
 (94679,'Bien joué, $n. Merci.'),
 (94680,'Bien joué, $n. Merci.'),
 (94727,'Aïe ! Aïe ! Plus taper ! Toi vouloir quoi ?'),
-(94733,'Gobelin envoyer toi ? Moi pas aimer petit gobelin. Lui parler trop.
-
-Mais moi aider Chub''chob. Lui bon ami.'),
-(94734,'Toi faire bon travail.
-
-Baie sentir miam miam bon.'),
-(94737,'Il a dit ça ? Sur moi ? Bah, peu importe.
-
-Il est temps de se concentrer sur ce qui compte vraiment : garder ce vieux Renifleur content, et par Renifleur, je veux dire Chub''chob.'),
+(94733,'Gobelin envoyer toi ? Moi pas aimer petit gobelin. Lui parler trop.\n\nMais moi aider Chub''chob. Lui bon ami.'),
+(94734,'Toi faire bon travail.\n\nBaie sentir miam miam bon.'),
+(94737,'Il a dit ça ? Sur moi ? Bah, peu importe.\n\nIl est temps de se concentrer sur ce qui compte vraiment : garder ce vieux Renifleur content, et par Renifleur, je veux dire Chub''chob.'),
 (94744,'C''est Krom''rosh qui t''envoie ? Il est plus autoritaire qu''un porcher qui a encore ses dents de lait.$B$BRemarque, je ne vais pas refuser des muscles en plus.'),
 (94745,'Écoutez-les implorer leurs dieux sans obtenir de réponse. La seule vraie force est entre nos propres mains !'),
-(94768,'J''aurais adoré voir la tête de Kilgar quand tu lui as montré à quel point il était vraiment exposé.
-
-Et maintenant, je peux.
-
-<Da''grosh éclate de rire en jetant la tête de Kilgar dans la poussière.>'),
+(94768,'J''aurais adoré voir la tête de Kilgar quand tu lui as montré à quel point il était vraiment exposé.\n\nEt maintenant, je peux.\n\n<Da''grosh éclate de rire en jetant la tête de Kilgar dans la poussière.>'),
 (94773,'Vous avez rendu un grand service à la Lumière en devenant un exemple éclatant pour ceux qui parcourent ces terres dangereuses et au-delà. Je vous en prie, acceptez cette leçon en remerciement de tout ce que vous avez fait.'),
 (94775,'Bien joué, $n. Merci.'),
 (94776,'Bien joué, $n. Merci.'),
@@ -2429,16 +2076,12 @@ Et maintenant, je peux.
 (94822,'Vous avez pris votre temps pour arriver, $n. Mais vous êtes $gexcusé:excusée;, vu votre dévouement au service de la Lumière. Je vous prie d''écouter attentivement cette leçon.'),
 (94823,'Vous avez pris votre temps pour arriver, $n. Mais vous êtes $gexcusé:excusée;, vu votre dévouement au service de la Lumière. Je vous prie d''écouter attentivement cette leçon.'),
 (94824,'Vous avez pris votre temps pour arriver, $n. Mais vous êtes $gexcusé:excusée;, vu votre dévouement au service de la Lumière. Je vous prie d''écouter attentivement cette leçon.'),
-(94832,'Hmm... T Belle, vous dites ?
-
-Ce nom me dit quelque chose... Ah oui. Thomas ! Thomas Belle.'),
+(94832,'Hmm... T Belle, vous dites ?\n\nCe nom me dit quelque chose... Ah oui. Thomas ! Thomas Belle.'),
 (94841,'Où avez-vous dit avoir trouvé ça ? Je suis surpris que vous soyez encore $gentier:entière;. Merci, gamin.$B$BVous savez, si vous avez l''habitude de rendre service, je parie que plein de gens par ici auront du travail pour vous. Pourquoi ne pas rester un peu dans le coin ?'),
 (94842,'Merci, $n.'),
 (94843,'Rien de tel qu''une dure journée de travail, hein, $N ? C''est bien d''avoir donné un coup de main.'),
 (94857,'Bien joué, $n. Merci.'),
-(94858,'Merci, $n. Nous pouvons tous nous reposer ensemble, maintenant.
-
-Si cela ne vous dérange pas, j''aimerais rester seul un moment. Je suis sûr que d''autres familles attendent quelqu''un comme vous. Peut-être même arriverez-vous à temps, la prochaine fois.'),
+(94858,'Merci, $n. Nous pouvons tous nous reposer ensemble, maintenant.\n\nSi cela ne vous dérange pas, j''aimerais rester seul un moment. Je suis sûr que d''autres familles attendent quelqu''un comme vous. Peut-être même arriverez-vous à temps, la prochaine fois.'),
 (94861,'Ce satané gamin...$B$BMême si c''est une tête de mule, Curly est un bon travailleur. J''espère qu''il va bien se remettre et qu''il apprendra un peu de bon sens. Ça aurait pu bien plus mal tourner si vous n''aviez pas été là. Merci d''avoir veillé sur lui.'),
 (94872,'<Les yeux de Gorhak s''écarquillent lorsque vous lui tendez le paquet de totems sculptés, mais il fronce les sourcils en relevant le regard vers vous.>$B$BJe ne suis pas un imbécile, étranger. Ce don n''est pas sans raison. Tu veux quelque chose, de moi ou de notre clan. J''ignore quoi.$B$B<D''un seul geste de la main, l''intendant s''empare du sac.>$B$BEt aujourd''hui, je me moque de tes arrière-pensées.$B$BBienvenue au village Magram, étranger.'),
 (94873,'<Molkar jette un œil dans le sac. Un sourire en coin étire ses lèvres et ne s''efface qu''un instant lorsqu''il aperçoit un totem manifestement faux. Il fait mine de ne pas le voir.>$B$BJ''ignore ce qui a poussé un étranger à offrir un tel présent à notre clan. C''est une grande aubaine pour notre peuple, car le clan Magram s''est montré particulièrement féroce ces derniers temps.$B$BTu n''as plus besoin de marcher prudemment dans notre village. J''en informerai Uthek, qui en parlera au Khan.'),
@@ -2451,18 +2094,10 @@ Si cela ne vous dérange pas, j''aimerais rester seul un moment. Je suis sûr qu
 (94887,'<Le maréchal Ryan réagit à peine à votre approche. Il semble sur le point de s''effondrer.>'),
 (94889,'Bien joué, $n. Merci.'),
 (94890,'Ce n''est pas vraiment ce pour quoi j''avais signé quand nous avons commencé cette patrouille, mais c''est une bonne chose que nous soyons arrivés à temps.'),
-(94891,'Vu le temps que vous avez mis, je commençais à craindre d''avoir mal jugé vos talents. Mais il semble que vous étiez exactement l''outil qu''il fallait pour ce travail.
-
-Et ce Riftan. Toujours en vadrouille, alors ? Je savais bien que vous vous entendriez à merveille !'),
+(94891,'Vu le temps que vous avez mis, je commençais à craindre d''avoir mal jugé vos talents. Mais il semble que vous étiez exactement l''outil qu''il fallait pour ce travail.\n\nEt ce Riftan. Toujours en vadrouille, alors ? Je savais bien que vous vous entendriez à merveille !'),
 (94892,'Toujours fidèle au devoir jusqu''au bout. Merci de m''avoir apporté ceci, $c.'),
-(94893,'Merci de m''avoir apporté ceci, $c. Je comprends pourquoi ce lâche de Demar n''a pas osé se montrer devant moi.
-
-Si vous comptez rester pour les aider, prenez soin de vous. Demar est un héros, mais c''est ça le problème avec les héros : ils excellent à faire tuer les autres.
-
-Imbécile...'),
-(94894,'Des nouvelles bien troublantes, $gmon ami:mon amie;. Mais cela ne change pas grand-chose. Nous sommes déjà en guerre, et à une échelle bien plus vaste qu''un simple hameau aux confins du territoire de l''Alliance. Nous n''avons pas les ressources pour soutenir une vendetta personnelle.
-
-Bien d''autres foyers que ceux des Riverglades ont été rasés par la menace de la Horde. Si Brant pouvait mettre son ego de côté, lui et sa cavalerie pourraient accomplir de grandes choses pour l''Alliance. Je vois maintenant que c''est peine perdue.'),
+(94893,'Merci de m''avoir apporté ceci, $c. Je comprends pourquoi ce lâche de Demar n''a pas osé se montrer devant moi.\n\nSi vous comptez rester pour les aider, prenez soin de vous. Demar est un héros, mais c''est ça le problème avec les héros : ils excellent à faire tuer les autres.\n\nImbécile...'),
+(94894,'Des nouvelles bien troublantes, $gmon ami:mon amie;. Mais cela ne change pas grand-chose. Nous sommes déjà en guerre, et à une échelle bien plus vaste qu''un simple hameau aux confins du territoire de l''Alliance. Nous n''avons pas les ressources pour soutenir une vendetta personnelle.\n\nBien d''autres foyers que ceux des Riverglades ont été rasés par la menace de la Horde. Si Brant pouvait mettre son ego de côté, lui et sa cavalerie pourraient accomplir de grandes choses pour l''Alliance. Je vois maintenant que c''est peine perdue.'),
 (94895,'Où avez-vous dit avoir trouvé ça ? Je suis surpris que vous soyez encore $gentier:entière;. Merci, gamin.$B$BVous savez, si vous avez l''habitude de rendre service, je parie que plein de gens par ici auront du travail pour vous. Pourquoi ne pas rester un peu dans le coin ?'),
 (94912,'Salutations, $c. Je suis heureux de rencontrer un autre druide parmi les Skyborne, et d''être parmi les premiers à vous souhaiter la bienvenue en Azeroth.$B$BJe pense que vous verrez que mes confrères druides du Cercle cénarien ont beaucoup de sagesse à vous transmettre, $genfant:enfant; de la nature.'),
 (94914,'Ah, je vois que vous maîtrisez déjà la forme d''ours. Bien, bien. Vous êtes en bonne voie, jeune druide.'),
@@ -2471,53 +2106,27 @@ Bien d''autres foyers que ceux des Riverglades ont été rasés par la menace de
 (94925,'Oui, ceux-ci feront parfaitement l''affaire. Laissez-moi les emballer pour que vous les livriez.'),
 (94927,'Dunston est retourné à Farholde ? Enfin ! La prochaine fois que je le vois, c''est lui qui paie la tournée. Merci pour votre aide. Je vais peut-être enfin revoir un vrai lit bientôt.'),
 (94928,'Merci, $n.'),
-(94929,'Ça vient de Biggs ? Je le croyais mort. Maintenant je reconnais cette odeur. Vous venez du marais, pas vrai ?
-
-Cette livraison n''arrive pas une minute trop tôt. Nos liens avec l''Alliance étant coupés, ce sont les seules provisions sur lesquelles nous pouvons compter.
-
-Je vous demanderais bien de lui transmettre mes salutations, mais j''imagine que le voyage jusqu''ici mérite au moins une bonne semaine de repos et un ventre plein de viande. Je vous en prie, restez. Vous êtes en sécurité entre nos murs.'),
-(94930,'Où est-ce que tu as dit avoir trouvé ça ? Je suis surpris que tu sois encore entier. Merci, petit.
-
-Tu sais, si t''as l''habitude de rendre service, je parie que plein de gens par ici auront besoin de toi. Pourquoi tu resterais pas un peu ?'),
+(94929,'Ça vient de Biggs ? Je le croyais mort. Maintenant je reconnais cette odeur. Vous venez du marais, pas vrai ?\n\nCette livraison n''arrive pas une minute trop tôt. Nos liens avec l''Alliance étant coupés, ce sont les seules provisions sur lesquelles nous pouvons compter.\n\nJe vous demanderais bien de lui transmettre mes salutations, mais j''imagine que le voyage jusqu''ici mérite au moins une bonne semaine de repos et un ventre plein de viande. Je vous en prie, restez. Vous êtes en sécurité entre nos murs.'),
+(94930,'Où est-ce que tu as dit avoir trouvé ça ? Je suis surpris que tu sois encore entier. Merci, petit.\n\nTu sais, si t''as l''habitude de rendre service, je parie que plein de gens par ici auront besoin de toi. Pourquoi tu resterais pas un peu ?'),
 (94931,'Merci, $n.'),
-(94946,'Ah, vous voilà. Parfait. Il va nous falloir du temps pour nous installer ici, alors vous voudrez peut-être en profiter pour explorer la ville. Mais attention : évitez de trop vous éloigner de la sécurité de la ville proprement dite.  
-
-Aussi idyllique que paraisse cette nouvelle terre, il peut être extrêmement dangereux de s''aventurer hors de Dalaran sans préparation ni expérience suffisantes.'),
+(94946,'Ah, vous voilà. Parfait. Il va nous falloir du temps pour nous installer ici, alors vous voudrez peut-être en profiter pour explorer la ville. Mais attention : évitez de trop vous éloigner de la sécurité de la ville proprement dite.  \n\nAussi idyllique que paraisse cette nouvelle terre, il peut être extrêmement dangereux de s''aventurer hors de Dalaran sans préparation ni expérience suffisantes.'),
 (94947,'Salutations, $c. Je suis Bolvar Fordragon, régent du trône de Hurlevent.$B$BUn messager du Kirin Tor m''a annoncé que je recevrais des membres du Haut ordre, et vous voici. Cela fait longtemps qu''un haut-elfe ne s''est pas tenu dans cette salle du trône, mais je suis heureux de vous accueillir aujourd''hui en invité.$B$BAu nom du roi, je vous souhaite la bienvenue à Hurlevent et vous autorise à voyager librement sur les terres de l''Alliance. Bienvenue en Azeroth, Skyborne.'),
 (94961,'Merci, $n.'),
 (94963,'<Il semble que Fuzzle avait amassé une jolie somme d''or, du moins selon les critères des gnolls. On dirait que c''est à vous, maintenant.>'),
-(94968,'Que ceci serve de message.
-
-Lok''tar !'),
+(94968,'Que ceci serve de message.\n\nLok''tar !'),
 (94969,'J''ai vraiment cru que c''était la fin pour moi. Prenez ceci, c''est bien le moins que je puisse faire. Et si quelqu''un demande, vous ne m''avez jamais vu là-dessous.'),
-(94971,'L''attribution d''une monture est un rite de passage essentiel pour tous les paladins. Je suis heureux de vous remettre maintenant votre propre cheval de guerre.
-
-Que ce cheval de guerre vous serve bien, paladin des Réprouvés.'),
-(94972,'Comme je le soupçonnais : des liens magiques et un chiffre d''ombre. Il faudra du temps pour percer les secrets qu''il renferme.
-
-Quoi qu''il en soit, votre travail m''a été d''une grande aide, $n. Je me mets à l''ouvrage sur-le-champ.'),
+(94971,'L''attribution d''une monture est un rite de passage essentiel pour tous les paladins. Je suis heureux de vous remettre maintenant votre propre cheval de guerre.\n\nQue ce cheval de guerre vous serve bien, paladin des Réprouvés.'),
+(94972,'Comme je le soupçonnais : des liens magiques et un chiffre d''ombre. Il faudra du temps pour percer les secrets qu''il renferme.\n\nQuoi qu''il en soit, votre travail m''a été d''une grande aide, $n. Je me mets à l''ouvrage sur-le-champ.'),
 (94973,'Une trouvaille curieuse, $n. Si cela vient de la forteresse, ce doit être important.'),
 (94974,'Le moulage devrait tenir. Voyons ce que nous pouvons faire.'),
 (94975,'Un présent de nos ennemis, qui vous revient.'),
 (94980,'Belle trouvaille que vous avez là. Voyons ce que nous pouvons faire.'),
 (94981,'Exactement ce qu''il nous fallait.'),
 (94982,'C''est plutôt macabre, $n. Nos alliés seront satisfaits de vos actes.'),
-(94983,'Vos découvertes sont troublantes. Et ceux-ci... ceux-ci sont bien mystérieux... Comme c''est étrange...
-
-<Le sergent Riftan s''arrête un instant pour fixer les souvenirs.>
-
-Ils ont quelque chose de sombre, une sorte d''énergie. Vous le sentez ?'),
-(94984,'Comme je le soupçonnais : des liens magiques et un chiffre d''ombre. Il faudra peut-être des semaines pour en comprendre le contenu.
-
-Quoi qu''il en soit, votre travail m''a été d''une aide précieuse, $n. Je m''y mets immédiatement.'),
-(94997,'C''est Riftan qui vous envoie ? Ce vieux chien combat ces satanés cultistes depuis si longtemps que je crains que la fatigue ne commence à lui peser sur l''esprit.
-
-Ah, voilà que je me remets à divaguer. Pardonnez-moi. Ses inquiétudes sont peut-être fondées.
-
-Voyons ce que vous avez là.'),
-(94998,'Le travail minutieux sur ces objets est tout à fait remarquable. Ce serait dommage qu''ils soient perdus.
-
-Écoutez. Si vous me laissez les examiner de plus près, je pourrai peut-être fabriquer quelque chose d''utile. Tout ce que je demande, c''est de pouvoir en garder un pour l''étudier.'),
+(94983,'Vos découvertes sont troublantes. Et ceux-ci... ceux-ci sont bien mystérieux... Comme c''est étrange...\n\n<Le sergent Riftan s''arrête un instant pour fixer les souvenirs.>\n\nIls ont quelque chose de sombre, une sorte d''énergie. Vous le sentez ?'),
+(94984,'Comme je le soupçonnais : des liens magiques et un chiffre d''ombre. Il faudra peut-être des semaines pour en comprendre le contenu.\n\nQuoi qu''il en soit, votre travail m''a été d''une aide précieuse, $n. Je m''y mets immédiatement.'),
+(94997,'C''est Riftan qui vous envoie ? Ce vieux chien combat ces satanés cultistes depuis si longtemps que je crains que la fatigue ne commence à lui peser sur l''esprit.\n\nAh, voilà que je me remets à divaguer. Pardonnez-moi. Ses inquiétudes sont peut-être fondées.\n\nVoyons ce que vous avez là.'),
+(94998,'Le travail minutieux sur ces objets est tout à fait remarquable. Ce serait dommage qu''ils soient perdus.\n\nÉcoutez. Si vous me laissez les examiner de plus près, je pourrai peut-être fabriquer quelque chose d''utile. Tout ce que je demande, c''est de pouvoir en garder un pour l''étudier.'),
 (94999,'Merci, $n.'),
 (95006,'Alors... ce Ve''han Serre-griffe. Ce nom m''est connu. Un ancien druide du Cercle cénarien.$B$BMais s''en prendre à un dieu sauvage ? Pourquoi ferait-il cela ? Dans quel but ? Tuer ne serait-ce qu''un demi-dieu mineur des étendues sauvages, c''est... Eh bien, ce n''est pas une chose dont un mortel devrait même être capable.'),
 (95026,'Un vrai chasseur, hein ? Toi apporter la sécurité à nous ici.'),
@@ -2531,9 +2140,7 @@ Voyons ce que vous avez là.'),
 (95062,'Bien joué, $n. Merci.'),
 (95064,'Merci, $n.'),
 (95065,'Pile au bon moment ! J''en ai attrapé un gros avec mon dernier appât. Belle journée jusqu''ici. Ça mord vraiment bien par ici !$B$BÉcoutez, puisque vous avez eu la gentillesse d''aider ce vieil homme à faire tourner ses affaires, que diriez-vous de quelques poissons pour la route ?'),
-(95066,'Il semble que Cornelius se soit montré très efficace à son poste, avec votre aide, bien sûr.
-
-Malheureusement, les célébrations nous détournent du travail qui reste, et nous exposent à des faiblesses inutiles, mais... un moment pour mesurer nos progrès est peut-être de mise.'),
+(95066,'Il semble que Cornelius se soit montré très efficace à son poste, avec votre aide, bien sûr.\n\nMalheureusement, les célébrations nous détournent du travail qui reste, et nous exposent à des faiblesses inutiles, mais... un moment pour mesurer nos progrès est peut-être de mise.'),
 (95107,'Ce bâton a imposé une loi cruelle à cette terre. Maintenant, les Mort-bois doivent mettre l''un des leurs au repos.'),
 (95111,'Intéressant. Je crois que personne ne m''a jamais demandé de réaliser une commande sur mesure. La plupart du temps, je fabrique des armes humbles et fonctionnelles, à ma façon. Ce n''est pas grand-chose, mais c''est un travail honnête, et je ne recherche ni les honneurs ni la gloire.$B$BJe veux bien essayer, mais pourquoi venir me voir pour ça ? Il y a plein de forgerons à Fossoyeuse qui acceptent ce genre de commandes.'),
 (95118,'Vous vous en êtes occupé$g:e; ? Bien ! Je suis sûr que d''autres reviendront bientôt, mais au moins j''aurai un peu de calme d''ici là.'),
@@ -2541,24 +2148,14 @@ Malheureusement, les célébrations nous détournent du travail qui reste, et no
 (95120,'Merci, $n.'),
 (95121,'Merci, $n.'),
 (95122,'Je vois que vous n''avez pas peur de vous salir les mains. J''aime ça.$B$BGrâce à vous, tout se met en place pour qu''on règle leur compte à ces vauriens une bonne fois pour toutes.'),
-(95123,'<Whizzbuzz laisse échapper un sifflement surpris.>
-
-Ouah, ils sont énormes ! J''ai hâte d''allumer ces petites merveilles et d''envoyer ces pirates au septième ciel !'),
-(95124,'Pour être honnête, je n''étais pas sûr que vous surviviez à un accrochage avec Lamora. Faut croire que vous êtes du solide !
-
-Si un jour vous avez besoin d''un service, vous pouvez compter sur ce vieux Whizzbuzz. Et puis, je ferai peut-être appel à vous aussi si j''en ai besoin !
-
-<Le maître des quais Whizzbuzz vous fait un clin d''œil avec un sourire en coin.>'),
+(95123,'<Whizzbuzz laisse échapper un sifflement surpris.>\n\nOuah, ils sont énormes ! J''ai hâte d''allumer ces petites merveilles et d''envoyer ces pirates au septième ciel !'),
+(95124,'Pour être honnête, je n''étais pas sûr que vous surviviez à un accrochage avec Lamora. Faut croire que vous êtes du solide !\n\nSi un jour vous avez besoin d''un service, vous pouvez compter sur ce vieux Whizzbuzz. Et puis, je ferai peut-être appel à vous aussi si j''en ai besoin !\n\n<Le maître des quais Whizzbuzz vous fait un clin d''œil avec un sourire en coin.>'),
 (95125,'Cette lame est mon plus bel ouvrage, et j''espère qu''elle vous servira bien dans vos voyages. Merci encore pour cette occasion.$B$BAka''Magosh, $gmon ami:mon amie;.'),
 (95126,'<Trevan prend la lame et l''examine attentivement.>$B$BCela fera parfaitement l''affaire, Alteä. Je savais qu''Ott avait en lui de quoi créer quelque chose de vraiment grand.$B$BIl ne reste plus qu''à tuer cette bête. Parlez à Lumina quand vous serez $gprêt:prête;.'),
 (95140,'Merci, $n. Banon peut désormais reposer en paix.$B$BSi vous le permettez, je crois pouvoir imprégner votre lame fraîchement baptisée dans le sang d''un peu de la magie de mon peuple.$B$B<Les yeux de Lumina Chantevent se mettent à briller d''un bleu éclatant tandis qu''elle touche la lame ensanglantée que vous tenez.>$B$BC''est fait. C''est peu de chose, et je pourrais difficilement améliorer une lame aussi magnifique. Quoi qu''il en soit, je prierai les vents pour qu''elle vous serve bien, $C.'),
 (95141,'Bien joué, $n. Merci.'),
 (95143,'Bien joué, $n. Merci.'),
-(95144,'Un colis de mon vieux copain Fizzgrimble ? Exactement ce que j''attendais !
-
-Vous ne l''avez pas secoué, penché, ni fait de mouvement brusque en le transportant, hein ?
-
-Ça vous dérangerait de vous retourner pendant que je regarde à l''intérieur ? Je ne voudrais pas que vous gâchiez la surprise.'),
+(95144,'Un colis de mon vieux copain Fizzgrimble ? Exactement ce que j''attendais !\n\nVous ne l''avez pas secoué, penché, ni fait de mouvement brusque en le transportant, hein ?\n\nÇa vous dérangerait de vous retourner pendant que je regarde à l''intérieur ? Je ne voudrais pas que vous gâchiez la surprise.'),
 (95147,'Bolain est allé où ?? Ce fils de... Je lui avais dit de ne pas y aller seul.$B$BOn dirait que certains des nôtres sous-estiment encore ces satanés gnolls. Le chevalier-commandant voudra en être informé immédiatement.'),
 (95148,'C''est une triste nouvelle, mais elle n''a rien de surprenant. Depuis des années, les gnolls infestent ces terres.$B$BÀ notre arrivée, les batailles faisaient rage à travers les collines et les plaines basses, en escarmouches incessantes. Ce n''est qu''après de lourdes pertes que nous avons pu nous remettre et tenir notre position.$B$BJe veillerai à ce que Dalton et ses hommes reçoivent des rations et des armes supplémentaires, et, pour le moment, des fantassins. Nous ne pouvons pas risquer que les gnolls percent à nouveau notre territoire.'),
 (95156,'Merci, $n.'),
@@ -2571,48 +2168,22 @@ Vous ne l''avez pas secoué, penché, ni fait de mouvement brusque en le transpo
 (95194,'C''est Shaw qui t''envoie, alors ? Bien. Je me demandais si Renzik avait seulement reçu mon message. Viens, c''est pas prudent de parler ici.'),
 (95195,'Vous avez eu raison de me les apporter. Quand Lordaeron est tombé aux mains du Fléau, beaucoup de gens ont fui pour se réfugier ici, à Hurlevent. Il reste sans doute peu de monde pour réclamer ces insignes.$B$BVotre dévouement envers Hurlevent est à saluer, $n. Je vais commencer tout de suite à remettre ces insignes aux proches.'),
 (95196,'Voilà où on en est, $C. J''ai besoin que tu te faufiles dans cette tour pour découvrir ce que tu peux. Qu''est-ce que t''en dis ?'),
-(95204,'<Oran mord dans l''écusson pour s''assurer de son authenticité.>
-
-Ça alors. Une authentique relique de notre foyer. Presque intacte, en plus. Il faudra faire très attention avec celle-ci.
-
-Merci de nous aider à restaurer notre histoire, $c. Je veillerai à ce qu''on en prenne grand soin.'),
+(95204,'<Oran mord dans l''écusson pour s''assurer de son authenticité.>\n\nÇa alors. Une authentique relique de notre foyer. Presque intacte, en plus. Il faudra faire très attention avec celle-ci.\n\nMerci de nous aider à restaurer notre histoire, $c. Je veillerai à ce qu''on en prenne grand soin.'),
 (95212,'Ces peaux feront d''excellentes selles. Vous faites honneur à l''Alliance, $c !'),
 (95213,'<Le nain pâlit en voyant le tonneau vide.>$B$B... Où avez-vous trouvé ça ?'),
 (95214,'Ça devrait être toute la poudre volée. Merci, $c.$B$BAcceptez cette récompense, je vous prie, et... je vous serais reconnaissant de ne parler de ce petit incident à personne.'),
 (95216,'Vous l''avez tué ??$B$BHmpf. Heureusement pour vous, il devrait y avoir assez d''ichor pour en reconstituer les propriétés. Vous ne tenez pas à devenir l''ennemi de la Société royale des apothicaires.$B$BHors de ma vue !'),
 (95217,'Vous êtes plein$g:e; de ressources, $n.$B$BMaintenant, écoutez bien : je ne le répéterai pas !'),
-(95218,'Oh, Daythor...
-
-Voilà la part des batailles sans fin dont on entend rarement parler : le tourment de ceux qui y ont pris part, surtout ceux qui ont vu des choses horribles et dont l''esprit continue d''errer... et de s''interroger...
-
-Il est comme ça depuis si longtemps. Peut-être pouvons-nous faire quelque chose pour apaiser son esprit, ne serait-ce qu''un instant.'),
+(95218,'Oh, Daythor...\n\nVoilà la part des batailles sans fin dont on entend rarement parler : le tourment de ceux qui y ont pris part, surtout ceux qui ont vu des choses horribles et dont l''esprit continue d''errer... et de s''interroger...\n\nIl est comme ça depuis si longtemps. Peut-être pouvons-nous faire quelque chose pour apaiser son esprit, ne serait-ce qu''un instant.'),
 (95219,'Merci, $n.'),
-(95248,'Ouais, on est au courant pour les survivants du village.
-
-Fandral nous a donné des instructions précises pour ne pas avoir affaire à eux.
-
-Non, je ne sais pas pourquoi. Fandral dit beaucoup de choses avec lesquelles je ne suis pas d''accord. Non pas que je suive toujours les règles... il m''est arrivé de déposer un peu de nourriture juste à l''extérieur du village quand personne ne regardait.
-
-Mais il ne nous laisse pas les aider à descendre de la montagne. Il ne veut pas qu''ils « interfèrent » avec ce qui se passe ici. Je suppose qu''il a d''autres projets.'),
+(95248,'Ouais, on est au courant pour les survivants du village.\n\nFandral nous a donné des instructions précises pour ne pas avoir affaire à eux.\n\nNon, je ne sais pas pourquoi. Fandral dit beaucoup de choses avec lesquelles je ne suis pas d''accord. Non pas que je suive toujours les règles... il m''est arrivé de déposer un peu de nourriture juste à l''extérieur du village quand personne ne regardait.\n\nMais il ne nous laisse pas les aider à descendre de la montagne. Il ne veut pas qu''ils « interfèrent » avec ce qui se passe ici. Je suppose qu''il a d''autres projets.'),
 (95254,'Vous l''avez découpé à même la carcasse ? Impressionnant ! Un peu de beurre et une pincée de mes épices secrètes, et ce sera délicieux !'),
 (95260,'Un monstre marin... ? Attendez ! Alors vous l''avez <hic> vu aussi !?'),
-(95261,'<Argo plaque une main sur sa bouche à cause de l''odeur.>
-
-Beurk... beau travail, matelot. Maintenant <hic> range-moi ça avant que je sois encore malade...'),
-(95263,'<Vous tendez la note à Sully et son visage s''assombrit à sa lecture.>
-
-Merci, $C. C''est une terrible nouvelle.'),
+(95261,'<Argo plaque une main sur sa bouche à cause de l''odeur.>\n\nBeurk... beau travail, matelot. Maintenant <hic> range-moi ça avant que je sois encore malade...'),
+(95263,'<Vous tendez la note à Sully et son visage s''assombrit à sa lecture.>\n\nMerci, $C. C''est une terrible nouvelle.'),
 (95264,'<Shaw lit les mots sur la page, mais laisse paraître peu d''émotion.>$B$BJe... vois. Merci de m''avoir apporté ces informations. Je m''en charge à partir d''ici, $C.$B$BJ''insiste vivement pour que vous gardiez cela pour vous. Si la nouvelle se répand avant que nous soyons prêts, cela tournera mal pour les habitants de Hurlevent.$B$BAussi mauvaise que soit cette nouvelle, vous avez rendu un immense service à Hurlevent, et il ne sera pas oublié. Tenez, je vous en prie, acceptez ceci en modeste témoignage de la reconnaissance du SI:7 pour vos services.'),
-(95267,'Quoi... t''as vraiment réussi !? Ha ha ha !
-
-<Argo attrape maladroitement la tête de la créature et la regarde dans les yeux.>
-
-Ouh là <hic>, quelle beauté ! J''crois que j''vais la mettre direct sur la <hic> poupe ! C''est ma tournée ce soir, l''ami !'),
-(95273,'<Fennar renifle l''outre avec hésitation.>
-
-Cette eau est viciée, comme nous le craignions.
-
-Merci de ce que vous nous apportez, et de nous donner l''occasion d''en tirer des leçons.'),
+(95267,'Quoi... t''as vraiment réussi !? Ha ha ha !\n\n<Argo attrape maladroitement la tête de la créature et la regarde dans les yeux.>\n\nOuh là <hic>, quelle beauté ! J''crois que j''vais la mettre direct sur la <hic> poupe ! C''est ma tournée ce soir, l''ami !'),
+(95273,'<Fennar renifle l''outre avec hésitation.>\n\nCette eau est viciée, comme nous le craignions.\n\nMerci de ce que vous nous apportez, et de nous donner l''occasion d''en tirer des leçons.'),
 (95278,'Quand j''étais enfant, Da''grosh cherchait à nous inspirer, moi et les autres jeunes de notre village : un jour, nous deviendrions tous de grands guerriers de la Horde et nous sauverions notre peuple d''un danger imminent.$B$BMaintenant, il semble que cette occasion soit venue.'),
 (95283,'C''est Eitrigg qui t''envoie ? Qu''est-ce qu''il veut, ce vieux loup ?'),
 (95284,'Oui... je suis un Kor''kron.$B$BEt toi... $C. Tu viens d''être $genrôlé:enrôlée;.'),
@@ -2620,220 +2191,82 @@ Merci de ce que vous nous apportez, et de nous donner l''occasion d''en tirer de
 (95288,'Bien joué, $n. Merci.'),
 (95293,'Un cadeau de Friz ? Elle doit savoir quand elle est battue, harharhar !$B$BC''est quoi, ce tic-tac... ?'),
 (95294,'Capitaine qui ? Enfin, qui qu''il soit, on dirait que vous avez tous les deux appris ma prochaine leçon importante.$B$BNe me trahissez jamais.'),
-(95295,'C''est pas tous les jours qu''on reçoit un visiteur du port de Mèche-poudre. C''est une sacrée trotte !
-
-J''devine que si t''es venu$g:e; jusqu''ici tout$g:e; seul$g:e;, t''as pas trop besoin de caravane, hein ? Qui t''envoie, alors ? Friz ?'),
-(95296,'Pas question que je te laisse entrer dans ma ville sans avoir vérifié ta cargaison.
-
-<Le maître des quais s''éclaircit ostensiblement la gorge sans vous quitter des yeux.>
-
-Pas. Question.'),
-(95309,'Alors Ulka a survécu et t''a envoyé$g:e; ici après moi ? Tu l''as trouvée entourée de cadavres ? Ulka fait honneur aux Kor''kron, et je veillerai à ce qu''elle reçoive une promotion sur le terrain quand nous en aurons fini ici.
-
-Mais nous ne pouvons pas encore partir. Notre mission n''est pas terminée.'),
+(95295,'C''est pas tous les jours qu''on reçoit un visiteur du port de Mèche-poudre. C''est une sacrée trotte !\n\nJ''devine que si t''es venu$g:e; jusqu''ici tout$g:e; seul$g:e;, t''as pas trop besoin de caravane, hein ? Qui t''envoie, alors ? Friz ?'),
+(95296,'Pas question que je te laisse entrer dans ma ville sans avoir vérifié ta cargaison.\n\n<Le maître des quais s''éclaircit ostensiblement la gorge sans vous quitter des yeux.>\n\nPas. Question.'),
+(95309,'Alors Ulka a survécu et t''a envoyé$g:e; ici après moi ? Tu l''as trouvée entourée de cadavres ? Ulka fait honneur aux Kor''kron, et je veillerai à ce qu''elle reçoive une promotion sur le terrain quand nous en aurons fini ici.\n\nMais nous ne pouvons pas encore partir. Notre mission n''est pas terminée.'),
 (95312,'Bienvenue, bienvenue, $gl''ami:l''amie; ! Tu viens participer à la célèbre arène de Gadgetzan ?'),
-(95315,'Ça vient de tout là-haut dans le nord ? Je n''arrive pas à croire que quelqu''un ait enfin pris contact. Ça fait si longtemps qu''on essaie, on avait presque perdu espoir.
-
-Je veillerai à ce qu''un de mes messagers porte une réponse rapide.'),
-(95316,'Ha ! Je voyais les explosions d''ici. Ça va freiner ces mortels envahissants pendant un bon moment.
-
-Bien joué, marche-terre, bien joué !
-
-<Le corbeau pousse une série de croassements étranges dont vous comprenez qu''il s''agit d''un rire.>
-
-Ne t''en fais pas, la terre finira par guérir. Tu as beaucoup fait pour lancer le processus, et pour cela, la montagne et moi te remercions.'),
-(95317,'<Le corbeau semble de moins en moins enthousiaste à mesure que vous détaillez vos découvertes sur les expériences, au point de prendre un air ennuyé.>
-
-Vous autres marche-terre utilisez TANT de mots pour décrire les choses. Dans quel but, je me le demande ? Un simple résumé de leurs méfaits suffit, et pourtant ils les consignent avec tant de détails. Vous, les mortels, êtes une énigme, toujours à fourrer votre bec là où il ne faut pas.
-
-Ce qui compte maintenant, c''est comment nous allons les arrêter, et j''ai une idée. Je trouverai plus tard une haute falaise d''où jeter ces notes.'),
-(95318,'À voir ce regard plus que meurtrier et le sang sur tes vêtements, je dirais qu''il y a moins de ces imbéciles du Règne cendré qu''avant !
-
-Bien.
-
-Voyons maintenant si tu peux t''occuper de quelque chose d''un peu plus... consistant.'),
-(95319,'Ouah, euh, pourquoi la plupart ont l''air si... visqueux ? Tu as dû les arracher à la crasse, ou quoi ?
-
-Ah, c''est le cas ? Eh bien, ça explique tout.
-
-<Gangrepichenette fouille parmi les cristaux que vous avez apportés, de plus en plus contrarié, jusqu''à tomber sur un cristal à la couleur plus uniforme qui brille légèrement.>
-
-Ah HA ! Oui. Celui-ci. Je n''en reviens pas que tu en aies trouvé un en parfait état.
-
-<Gangrepichenette ricane de plaisir.>
-
-Celui-ci fera parfaitement l''affaire...'),
-(95320,'Écoute, à première vue, tu n''es pas $gami:amie; avec ces pitoyables ersatz de démonistes.
-
-Tu veux des infos ? Eh bien moi, je veux me venger, et ma liberté, évidemment.
-
-Passons un marché.
-
-Tu m''aides à sortir, je te donne des informations, et il se trouve qu''au passage on démantèle leurs opérations. Pas mal comme offre, non ?
-
-<Gangrepichenette vous adresse un sourire huileux.>
-
-Alors, qu''en dis-tu, mortel ? Tu veux connaître les sombres secrets du Règne cendré en échange de quelques tout petits services ?'),
-(95321,'D''accord, t''as gagné ! J''ai parié tout ce que j''avais sur ces combats pour rembourser Friz, et j''ai tout perdu !
-
-Mais je peux pas lui rendre ses affaires. Faut que tu m''aides !'),
-(95322,'La KapitalRisk ? Et le coffre était vide ?
-
-Ces sales tricheurs ont volé mon argent ! Je savais que traiter avec ces bons à rien de pirates, c''était mauvais pour les affaires ! Personne ne revient sur un marché avec Ruzzgot sans en payer le prix.'),
+(95315,'Ça vient de tout là-haut dans le nord ? Je n''arrive pas à croire que quelqu''un ait enfin pris contact. Ça fait si longtemps qu''on essaie, on avait presque perdu espoir.\n\nJe veillerai à ce qu''un de mes messagers porte une réponse rapide.'),
+(95316,'Ha ! Je voyais les explosions d''ici. Ça va freiner ces mortels envahissants pendant un bon moment.\n\nBien joué, marche-terre, bien joué !\n\n<Le corbeau pousse une série de croassements étranges dont vous comprenez qu''il s''agit d''un rire.>\n\nNe t''en fais pas, la terre finira par guérir. Tu as beaucoup fait pour lancer le processus, et pour cela, la montagne et moi te remercions.'),
+(95317,'<Le corbeau semble de moins en moins enthousiaste à mesure que vous détaillez vos découvertes sur les expériences, au point de prendre un air ennuyé.>\n\nVous autres marche-terre utilisez TANT de mots pour décrire les choses. Dans quel but, je me le demande ? Un simple résumé de leurs méfaits suffit, et pourtant ils les consignent avec tant de détails. Vous, les mortels, êtes une énigme, toujours à fourrer votre bec là où il ne faut pas.\n\nCe qui compte maintenant, c''est comment nous allons les arrêter, et j''ai une idée. Je trouverai plus tard une haute falaise d''où jeter ces notes.'),
+(95318,'À voir ce regard plus que meurtrier et le sang sur tes vêtements, je dirais qu''il y a moins de ces imbéciles du Règne cendré qu''avant !\n\nBien.\n\nVoyons maintenant si tu peux t''occuper de quelque chose d''un peu plus... consistant.'),
+(95319,'Ouah, euh, pourquoi la plupart ont l''air si... visqueux ? Tu as dû les arracher à la crasse, ou quoi ?\n\nAh, c''est le cas ? Eh bien, ça explique tout.\n\n<Gangrepichenette fouille parmi les cristaux que vous avez apportés, de plus en plus contrarié, jusqu''à tomber sur un cristal à la couleur plus uniforme qui brille légèrement.>\n\nAh HA ! Oui. Celui-ci. Je n''en reviens pas que tu en aies trouvé un en parfait état.\n\n<Gangrepichenette ricane de plaisir.>\n\nCelui-ci fera parfaitement l''affaire...'),
+(95320,'Écoute, à première vue, tu n''es pas $gami:amie; avec ces pitoyables ersatz de démonistes.\n\nTu veux des infos ? Eh bien moi, je veux me venger, et ma liberté, évidemment.\n\nPassons un marché.\n\nTu m''aides à sortir, je te donne des informations, et il se trouve qu''au passage on démantèle leurs opérations. Pas mal comme offre, non ?\n\n<Gangrepichenette vous adresse un sourire huileux.>\n\nAlors, qu''en dis-tu, mortel ? Tu veux connaître les sombres secrets du Règne cendré en échange de quelques tout petits services ?'),
+(95321,'D''accord, t''as gagné ! J''ai parié tout ce que j''avais sur ces combats pour rembourser Friz, et j''ai tout perdu !\n\nMais je peux pas lui rendre ses affaires. Faut que tu m''aides !'),
+(95322,'La KapitalRisk ? Et le coffre était vide ?\n\nCes sales tricheurs ont volé mon argent ! Je savais que traiter avec ces bons à rien de pirates, c''était mauvais pour les affaires ! Personne ne revient sur un marché avec Ruzzgot sans en payer le prix.'),
 (95325,'<Un registre couvert de graisse, rempli de notes sur les transactions entre la KapitalRisk et ses associés.>'),
-(95326,'Voilà qui est mieux ! Si on ne peut pas confier une livraison à un caravanier, qu''est-ce qu''il lui reste ?
-
-Dis donc, t''aurais pas besoin d''aide pour expédier ça au port de Mèche-poudre, par hasard ?'),
-(95327,'Content que tu sois enfin revenu$g:e;. T''en as mis du temps. Un jour, j''ai essayé d''ouvrir une route commerciale avec Baie-du-Butin, mais ça les intéressait pas. Faut croire qu''ils voulaient pas faire affaire avec un endroit appelé « port de Mèche-poudre ». Allez comprendre.
-
-Bref, beau boulot, petit.'),
+(95326,'Voilà qui est mieux ! Si on ne peut pas confier une livraison à un caravanier, qu''est-ce qu''il lui reste ?\n\nDis donc, t''aurais pas besoin d''aide pour expédier ça au port de Mèche-poudre, par hasard ?'),
+(95327,'Content que tu sois enfin revenu$g:e;. T''en as mis du temps. Un jour, j''ai essayé d''ouvrir une route commerciale avec Baie-du-Butin, mais ça les intéressait pas. Faut croire qu''ils voulaient pas faire affaire avec un endroit appelé « port de Mèche-poudre ». Allez comprendre.\n\nBref, beau boulot, petit.'),
 (95328,'Quel spécimen intéressant. De sous la forêt des Murmures, dites-vous ? Ce n''est un secret pour personne que cet endroit infâme est touché par le Vide.$B$BJe me réjouis de pouvoir explorer les mystères de l''ombre, $C. Permettez-moi de vous payer pour ce que vous avez trouvé.'),
 (95329,'Ma situation ? Il n''y a pas grand-chose à signaler. Les plaines grouillent d''orcs, comme toujours, et la seule aide que Demar semble vouloir m''envoyer, ce sont des bleus comme vous.'),
-(95330,'Les Wheeler sont trop gentils !
-
-Cassandra a raison, on ne mange pas grand-chose d''autre que de la viande et du pain par ici. Je veillerai à ce que tout le monde en ait sa part.
-
-Merci pour le cadeau. Il faudra que je lui rende la pareille un de ces jours.'),
-(95378,'<Gangrepichenette ricane de plaisir.>
-
-Tu as réussi ! Ah, j''entendais les cris d''ici. Ces mortels envahissants ont eu ce qu''ils méritaient.
-
-Ce que vous méritez TOUS.
-
-<Les yeux de Gangrepichenette se plissent dangereusement, sans que le sourire ne quitte son visage.>
-
-Mais il sera temps pour ça plus tard. J''ai déjà les prochaines étapes en tête.'),
+(95330,'Les Wheeler sont trop gentils !\n\nCassandra a raison, on ne mange pas grand-chose d''autre que de la viande et du pain par ici. Je veillerai à ce que tout le monde en ait sa part.\n\nMerci pour le cadeau. Il faudra que je lui rende la pareille un de ces jours.'),
+(95378,'<Gangrepichenette ricane de plaisir.>\n\nTu as réussi ! Ah, j''entendais les cris d''ici. Ces mortels envahissants ont eu ce qu''ils méritaient.\n\nCe que vous méritez TOUS.\n\n<Les yeux de Gangrepichenette se plissent dangereusement, sans que le sourire ne quitte son visage.>\n\nMais il sera temps pour ça plus tard. J''ai déjà les prochaines étapes en tête.'),
 (95379,'Comment ça, tu n''as pas trouvé sa pierre d''âme ?!$B$BNon, non, non, NON !! Tu m''as déçu ! Il s''est ÉCHAPPÉ. Imbécile, il va ressusciter !$B$B<Gangrepichenette bouillonne un instant avant de se calmer.>$B$BNon. Ce n''est qu''un simple contretemps. Une fois que tu m''auras libéré, je le retrouverai moi-même. Au moins, dans cet état, il sera très affaibli, et la protection est brisée.$B$B... Oui, peut-être que cela jouera en ma faveur. Inutile de lui accorder une mort rapide.'),
-(95380,'Bien, bien !
-
-La moitié du plan est accomplie ! Mais tu devrais peut-être d''abord te rouler dans l''herbe pour enlever toute cette vase ?
-
-Non ?
-
-Comme tu veux. Au moins, tu te fonds un peu parmi les limons maintenant.'),
-(95383,'Salut, ma belle ! Friz sait livrer, hein ? Et regardez-moi la qualité de ces trucs.
-
-Quoi ? Hé, me regardez pas comme ça. Je vous ai pas dit de dépenser tout votre or à enfreindre la loi. En ce qui me concerne, cette cargaison a passé la douane. L''argent de Friz, par contre... ça, ça pourrait être un problème.'),
-(95384,'Un parchemin étrange, tu dis ? Ouais, ça m''a l''air d''être de la magie de premier choix. Du BON matos. Merci de l''avoir apporté, $gl''ami:l''amie;. Prends ça pour ta peine.
-
-Bon, voyons voir comment traduire ce fouillis et le recopier dans mes archives...'),
+(95380,'Bien, bien !\n\nLa moitié du plan est accomplie ! Mais tu devrais peut-être d''abord te rouler dans l''herbe pour enlever toute cette vase ?\n\nNon ?\n\nComme tu veux. Au moins, tu te fonds un peu parmi les limons maintenant.'),
+(95383,'Salut, ma belle ! Friz sait livrer, hein ? Et regardez-moi la qualité de ces trucs.\n\nQuoi ? Hé, me regardez pas comme ça. Je vous ai pas dit de dépenser tout votre or à enfreindre la loi. En ce qui me concerne, cette cargaison a passé la douane. L''argent de Friz, par contre... ça, ça pourrait être un problème.'),
+(95384,'Un parchemin étrange, tu dis ? Ouais, ça m''a l''air d''être de la magie de premier choix. Du BON matos. Merci de l''avoir apporté, $gl''ami:l''amie;. Prends ça pour ta peine.\n\nBon, voyons voir comment traduire ce fouillis et le recopier dans mes archives...'),
 (95385,'Un parchemin magique ? Ça alors, c''est mon jour de chance ! Je vais juste recopier ces runes dans mes travaux, et tu seras aux premières loges pour l''avènement d''un nouvel ingénieur légendaire. Mais t''approche pas trop, je voudrais pas avoir à te verser des droits... euh, je veux dire, je voudrais pas que tu te blesses.'),
 (95417,'<L''ogre gît, mort, au milieu d''un cercle de runes sombres. Il semble avoir été submergé par les pouvoirs du rituel du Marteau du crépuscule.>'),
 (95418,'Tiens, tiens. On dirait que cette grotte n''était pas notre seule surprise.$B$BVous avez réussi à convaincre l''un des ogres du Marteau du crépuscule de déserter ? Et il a parlé d''autres de son espèce ? Nous devons agir immédiatement.'),
-(95420,'Toi écraser Chogg''Zac ? Petite chose montrer puissance.
-
-Toi vouloir quoi à Clugfist ?'),
+(95420,'Toi écraser Chogg''Zac ? Petite chose montrer puissance.\n\nToi vouloir quoi à Clugfist ?'),
 (95424,'Petit $R montrer force. Sol trembler avec Crépuscule mort. Moi sentir d''ici !'),
 (95425,'Cogne-crâne appartenir à vrai ogre. Un jour, Clugfist choisir nouveau champion.'),
 (95426,'Excellent travail, $n. Le réapprovisionnement prendra du temps, et encore, si leurs caravanes arrivent ici sans encombre.'),
 (95427,'Petit Skyborne tuer Chogg''Zac ?$B$B<Clubtoe pousse un mugissement triomphal qui résonne dans les grottes.>$B$BClubtoe fini casser cailloux pour petits ! Clubtoe fini perdre amis ! Moi plus Crépuscule !'),
 (95428,'Bien joué, $n. Merci.'),
 (95431,'<Crag''rog lève sa masse pour attaquer, puis vous regarde de plus près.>$B$BAttends... Crag''rog connaître toi. Toi combattre pour Clugfist !'),
-(95432,'Nous libérer beaucoup d''ogres. Ça bien. Nous tuer ogres faibles et lâches. Ça mieux.
-
-Plus qu''un seul ogre lâche.'),
+(95432,'Nous libérer beaucoup d''ogres. Ça bien. Nous tuer ogres faibles et lâches. Ça mieux.\n\nPlus qu''un seul ogre lâche.'),
 (95433,'Morg mort ! Petit $R plein de ruses. Clugfist aimer toi.$B$BMarteau du crépuscule s''écrouler sous puissance de Bolder''ok. Nous libérer ogres !'),
 (95454,'<Il semble qu''une force plus grande tire les ficelles que le dragon mineur que vous venez d''abattre. Il est temps d''aller informer le commandant Folkar de ce que vous avez appris.>'),
-(95472,'Il a fait QUOI ? Cette petite fouine !
-
-<Friz roule la chemise en boule et la piétine.>
-
-Nouvelle leçon, larbin ! Ne te fie jamais à une promesse, et fais-toi toujours payer à la livraison.
-
-Bon, voilà ta part des bénéfices. Non. Je t''en prie. Tout est à toi, j''insiste.'),
+(95472,'Il a fait QUOI ? Cette petite fouine !\n\n<Friz roule la chemise en boule et la piétine.>\n\nNouvelle leçon, larbin ! Ne te fie jamais à une promesse, et fais-toi toujours payer à la livraison.\n\nBon, voilà ta part des bénéfices. Non. Je t''en prie. Tout est à toi, j''insiste.'),
 (95483,'Bien joué, $n. Merci.'),
 (95508,'Eh bien, on dirait que nous sommes tous en vie. Je... savais qu''un jour cela finirait par me rattraper. Je vous suis redevable pour votre aide aujourd''hui.$B$BTenez, prenez ceci. Ce n''est pas grand-chose, mais c''est bien le moins que je puisse faire.$B$BBon voyage, $C.'),
 (95511,'Excellent, $N. Je vois dans vos yeux que vous avez fait votre choix.$B$BJe suis si heureuse de pouvoir vous confier l''un de nos sabres. Je dois dire que celui que vous avez choisi semble déjà vous apprécier. J''espère que vous prendrez bien soin de lui, et lui de vous.$B$BPuissiez-vous tous deux parcourir le monde avec la bénédiction d''Élune.'),
 (95534,'Il y avait donc un élémentaire de feu qui vivait dans les vieux soufflets de Strahnbrad ? Le vrai mystère, c''est comment il est arrivé là, j''imagine. Quoi qu''il en soit, beau travail. Vos efforts seront récompensés.'),
 (95561,'Merci, $n.'),
-(95562,'Il est mort ? Vous avez tué les ogres ?
-
-Vous avez fait ce qu''il fallait, $n. Maintenant, sortons d''ici.'),
+(95562,'Il est mort ? Vous avez tué les ogres ?\n\nVous avez fait ce qu''il fallait, $n. Maintenant, sortons d''ici.'),
 (95568,'Merci pour votre aide. Chaque graine renferme l''étincelle d''une vie nouvelle. Même si la destruction d''Archimonde a fait pleuvoir la corruption sur la montagne, la nature peut se rétablir.'),
 (95569,'Je vais garder ces œufs au chaud et les faire éclore. Une fois nourris et grandis, je les relâcherai dans la nature. J''espère que la lente guérison de la montagne leur offrira des endroits où bâtir leurs propres nids.'),
 (95601,'Petit Skyborne pas devenir violet ! Hourra !$B$BMais... où amis ?'),
 (95602,'Clubtoe sentir mieux déjà ! Toi casser beaucoup images brillantes ? Autres fâchés ?'),
 (95603,'Vous êtes une bonne âme, $gguerrier:guerrière;. Merci.'),
-(95611,'La vie est précieuse et ne doit pas être gaspillée. Tout ce qui nous aide à vivre se perpétue à travers nous.
-
-Maintenant, vous aussi faites partie de la montagne. Vous êtes entré$g:e; dans son cycle, et elle fait partie de vous.
-
-Merci d''avoir montré du respect. Notre monde a connu bien des tourments. Ces gestes simples nous rappellent qu''il y reste de la place pour la vénération.'),
+(95611,'La vie est précieuse et ne doit pas être gaspillée. Tout ce qui nous aide à vivre se perpétue à travers nous.\n\nMaintenant, vous aussi faites partie de la montagne. Vous êtes entré$g:e; dans son cycle, et elle fait partie de vous.\n\nMerci d''avoir montré du respect. Notre monde a connu bien des tourments. Ces gestes simples nous rappellent qu''il y reste de la place pour la vénération.'),
 (95613,'Ils feront merveilleusement l''affaire. Merci encore pour votre aide, $n.'),
 (95621,'Ils cherchent donc un déserteur... Eh bien, il semble que le passé ait fini par me rattraper.'),
 (95643,'Vous avez réussi à abattre bon nombre de ces bêtes. Le Marteau du crépuscule va vaciller sous ses pertes aujourd''hui.'),
 (95646,'C''est pire que je ne le craignais. Une énergie ancienne s''éveille. Il serait très sage d''avertir vos excavateurs enthousiastes d''arrêter de creuser, pour leur propre sécurité.'),
 (95663,'L''arrivée d''une poignée de courageux ? Surveillez votre langage.'),
-(95682,'Ne m''en veux pas de t''arracher ça des mains.
-
-J''ai reconnu ce gribouillis orc. Alors ils espèrent apaiser Rend ? Un effort vain et inutile.
-
-Peu importe, c''est un renseignement très précieux que la Dame noire devra examiner.
-
-Tiens, je n''emporterai rien de tout ça avec moi. Et ne parle pas de la mission, grunt.'),
+(95682,'Ne m''en veux pas de t''arracher ça des mains.\n\nJ''ai reconnu ce gribouillis orc. Alors ils espèrent apaiser Rend ? Un effort vain et inutile.\n\nPeu importe, c''est un renseignement très précieux que la Dame noire devra examiner.\n\nTiens, je n''emporterai rien de tout ça avec moi. Et ne parle pas de la mission, grunt.'),
 (95697,'Regardez-moi ce persillé ! Qu''est-ce qu''elles mangent, là-haut ? Merci d''avoir fait tout ce chemin aller-retour pour nous. Si ça ne vous dérange pas d''attendre, on va vous en cuisiner tout de suite, offert par la maison, bien sûr !'),
 (95737,'Llana doit se demander où sont les graines d''herbe que j''avais promis de faire rapporter par mon mari ! Ça me rassure de savoir qu''elle s''inquiète autant que moi. Ce doit être quelque chose dans le site de fouilles lui-même que nous ressentons toutes les deux.'),
 (95748,'Excellent, c''est exactement ce qu''il me faut. J''ai déjà lu cette tablette, mais c''était quand j''étais un jeune troll. Bien des lunes ont passé depuis, et ma mémoire n''est plus ce qu''elle était.'),
-(95766,'Alors, un marche-terre, hein ? Et c''est l''un des anciens qui t''envoie à moi ? Évidemment !
-
-<Le corbeau semble se redresser un peu, avec l''air aussi suffisant que possible pour un oiseau.>
-
-Si les anciens ont jugé bon de t''envoyer à moi, c''est que tu as déjà prouvé que tu es digne de m''aider sur cette partie de la montagne.
-
-Je suis peut-être un être d''une grande intelligence et d''une grande majesté, mais même moi j''aurais bien besoin d''une aile avec tous les problèmes d''ici. Qui sait, si tu te montres assez utile, je ferai peut-être de toi mon aile droite !'),
-(95769,'Ça, c''est génial ! T''es vraiment doué$g:e; pour la garniture. Maintenant, moi va rapiécer tout c''qui a besoin d''être rapiécé !
-
-Ça va être merveilleux d''avoir à nouveau des couvertures propres et des vêtements frais !'),
-(95770,'<Kin''weelay écoute attentivement votre description de ce que vous avez vu.>
-
-Tu es sûr$g:e; d''avoir vu les nagas entrer et sortir de cette caverne en ruine ? Mais que pourraient-ils bien chercher ?
-
-Peut-être est-ce lié à I''lalai, après tout. Si c''est le cas, ce pourrait être la découverte du siècle, $n ! La Cité perdue est un lieu de mythes et de légendes depuis aussi longtemps que les trolls s''en souviennent.
-
-Mais maintenant, il est possible que le mythe soit réalité. Il n''y a pas de temps à perdre, nous devons enquêter.'),
+(95766,'Alors, un marche-terre, hein ? Et c''est l''un des anciens qui t''envoie à moi ? Évidemment !\n\n<Le corbeau semble se redresser un peu, avec l''air aussi suffisant que possible pour un oiseau.>\n\nSi les anciens ont jugé bon de t''envoyer à moi, c''est que tu as déjà prouvé que tu es digne de m''aider sur cette partie de la montagne.\n\nJe suis peut-être un être d''une grande intelligence et d''une grande majesté, mais même moi j''aurais bien besoin d''une aile avec tous les problèmes d''ici. Qui sait, si tu te montres assez utile, je ferai peut-être de toi mon aile droite !'),
+(95769,'Ça, c''est génial ! T''es vraiment doué$g:e; pour la garniture. Maintenant, moi va rapiécer tout c''qui a besoin d''être rapiécé !\n\nÇa va être merveilleux d''avoir à nouveau des couvertures propres et des vêtements frais !'),
+(95770,'<Kin''weelay écoute attentivement votre description de ce que vous avez vu.>\n\nTu es sûr$g:e; d''avoir vu les nagas entrer et sortir de cette caverne en ruine ? Mais que pourraient-ils bien chercher ?\n\nPeut-être est-ce lié à I''lalai, après tout. Si c''est le cas, ce pourrait être la découverte du siècle, $n ! La Cité perdue est un lieu de mythes et de légendes depuis aussi longtemps que les trolls s''en souviennent.\n\nMais maintenant, il est possible que le mythe soit réalité. Il n''y a pas de temps à perdre, nous devons enquêter.'),
 (95771,'Il est clair que vous êtes un grand combattant. Pourtant, une telle force est gâchée au service de la Lumière. Il existe des pouvoirs au-delà de ce que les frères de la cathédrale peuvent vous montrer. Des pouvoirs de l''ombre, et des damnés. Peut-être qu''après avoir assez vu le monde, vous finirez par le comprendre, comme moi.$B$BTenez, prenez ceci. On me l''a transmis comme je vous le transmets maintenant. Peut-être qu''un avant-goût de ce pouvoir changera votre point de vue.'),
 (95772,'Bien joué, $n. Merci.'),
 (95773,'Bien joué, $n. Merci.'),
-(95775,'<Les mains de Kin''weelay tremblent quand vous lui tendez les estampages.>
-
-C''est du zandali ancien, mais c''est encore lisible, même pour moi. Ces quatre tablettes parlent de la cité antique, mais je n''avais jamais entendu ce récit.
-
-Pas plus que je n''avais entendu parler du loa des Marées. Je croyais que tous les serpents représentés sur les bords des tablettes étaient le loa Hethiss, mais à ma connaissance, son avatar n''a ni capuchon de cobra ni nageoires.
-
-Se pourrait-il alors que ce soit une représentation du loa des Marées ? On dirait presque plutôt un serpent de mer.'),
+(95775,'<Les mains de Kin''weelay tremblent quand vous lui tendez les estampages.>\n\nC''est du zandali ancien, mais c''est encore lisible, même pour moi. Ces quatre tablettes parlent de la cité antique, mais je n''avais jamais entendu ce récit.\n\nPas plus que je n''avais entendu parler du loa des Marées. Je croyais que tous les serpents représentés sur les bords des tablettes étaient le loa Hethiss, mais à ma connaissance, son avatar n''a ni capuchon de cobra ni nageoires.\n\nSe pourrait-il alors que ce soit une représentation du loa des Marées ? On dirait presque plutôt un serpent de mer.'),
 (95776,'Bien joué, $n. Merci.'),
-(95786,'Frère Nimetz vous a envoyé$g:e; depuis Strangleronce ? Vous avez fait un sacré trajet, alors. Ce doit être une affaire d''une certaine importance.
-
-Venez, dites-moi ce qui vous amène jusqu''à Austrivage.'),
-(95787,'Quatre nouvelles tablettes ! Voilà vraiment une fantastique nouvelle.
-
-Mon zandali ancien est un peu rouillé, mais ces légendes semblent faire référence à une... entité appelée le loa des...
-
-<Le maître des traditions Dibbs plisse les yeux sur le parchemin.>
-
-Marées ? Je... je ne connais pas ce titre ! Merveilleux, $n ! Nous sommes peut-être tombés sur un nouveau loa !'),
-(95788,'Je ne suis pas mage, mais même moi je vois à quel point ils diffèrent des fétiches que j''ai examinés auparavant. Leur fabrication est plus complexe à certains égards, mais plus simple à d''autres. Ils semblent aussi représenter une sorte de grand serpent de mer.
-
-Fascinant.
-
-Avec ce que vous m''avez dit des morts-vivants errants, des pirates envahisseurs, des rituels de sang et des forces nagas qui convergent tous vers les ruines, il semble qu''I''lalai soit désormais un foyer de nombreuses magies qui tourbillonnent ensemble.
-
-Cela demande assurément une étude plus approfondie.'),
+(95786,'Frère Nimetz vous a envoyé$g:e; depuis Strangleronce ? Vous avez fait un sacré trajet, alors. Ce doit être une affaire d''une certaine importance.\n\nVenez, dites-moi ce qui vous amène jusqu''à Austrivage.'),
+(95787,'Quatre nouvelles tablettes ! Voilà vraiment une fantastique nouvelle.\n\nMon zandali ancien est un peu rouillé, mais ces légendes semblent faire référence à une... entité appelée le loa des...\n\n<Le maître des traditions Dibbs plisse les yeux sur le parchemin.>\n\nMarées ? Je... je ne connais pas ce titre ! Merveilleux, $n ! Nous sommes peut-être tombés sur un nouveau loa !'),
+(95788,'Je ne suis pas mage, mais même moi je vois à quel point ils diffèrent des fétiches que j''ai examinés auparavant. Leur fabrication est plus complexe à certains égards, mais plus simple à d''autres. Ils semblent aussi représenter une sorte de grand serpent de mer.\n\nFascinant.\n\nAvec ce que vous m''avez dit des morts-vivants errants, des pirates envahisseurs, des rituels de sang et des forces nagas qui convergent tous vers les ruines, il semble qu''I''lalai soit désormais un foyer de nombreuses magies qui tourbillonnent ensemble.\n\nCela demande assurément une étude plus approfondie.'),
 (95789,'Bien joué, $n. Merci.'),
 (95791,'Bien joué, $n. Merci.'),
 (95792,'Formidable travail, $gguerrier:guerrière;. Dès que ma petite entreprise minière fera des bénéfices, promis, je te donnerai ta part !'),
-(95793,'Vous persévérez.
-
-Peut-être que la repousse recommence.'),
+(95793,'Vous persévérez.\n\nPeut-être que la repousse recommence.'),
 (95795,'Ah non...$B$B<Il enfouit la tête dans ses mains et sanglote.>$B$BJ''aurais dû partir avec eux. Une bonne partie de ce que je forgeais était pour lui, je lui préparais une surprise, mais elle n''était pas prête quand il est passé chercher des affaires pour son voyage.$B$BMaintenant que c''est fini, je n''ai pas le cœur de reforger ni de vendre quoi que ce soit.$B$BVous pouvez prendre ceci. C''est bien le moins que je puisse faire pour vous, qui m''apportez cette sombre journée.'),
-(95798,'Ma parole ! La quantité de magies différentes et contradictoires qui tirent sur ce fétiche est remarquable. C''est une très bonne chose que vous me l''ayez apporté.
-
-Entre de mauvaises mains, cela pourrait être très dangereux si on ne le manipule pas avec une extrême prudence.
-
-Merci de l''avoir apporté jusqu''ici, $c. J''enverrai rapidement mes conclusions au maître des traditions Dibbs.'),
-(95799,'Ah, le maître des traditions Dibbs ne manque jamais de m''apporter des choses du plus grand intérêt. Même si mon domaine d''étude n''est pas centré sur les trolls, j''apprécie sincèrement sa passion.
-
-Voilà une splendide nouvelle. Je vais réunir une équipe pour partir sur-le-champ vers cette cité perdue d''I''lalai !'),
+(95798,'Ma parole ! La quantité de magies différentes et contradictoires qui tirent sur ce fétiche est remarquable. C''est une très bonne chose que vous me l''ayez apporté.\n\nEntre de mauvaises mains, cela pourrait être très dangereux si on ne le manipule pas avec une extrême prudence.\n\nMerci de l''avoir apporté jusqu''ici, $c. J''enverrai rapidement mes conclusions au maître des traditions Dibbs.'),
+(95799,'Ah, le maître des traditions Dibbs ne manque jamais de m''apporter des choses du plus grand intérêt. Même si mon domaine d''étude n''est pas centré sur les trolls, j''apprécie sincèrement sa passion.\n\nVoilà une splendide nouvelle. Je vais réunir une équipe pour partir sur-le-champ vers cette cité perdue d''I''lalai !'),
 (95803,'Je ne doute pas de la sincérité de Danitha ni de son désir de gagner une place pour les vôtres parmi les Réprouvés. Cependant, je soupçonne que ce n''est pas la dernière fois que nous verrons l''un de vos frères ou l''une de vos sœurs devenir fou et retourner la lumière contre son propre peuple.$B$BIl se peut qu''un jour je décide que tolérer votre ordre bâtard ne sert plus les intérêts des Réprouvés. Je vous suggère de continuer à servir votre peuple avec zèle.$B$BNous vous surveillerons.'),
 (95805,'<Tandis que vous videz l''encens dans le feu, son parfum flotte autour de vous, ne vous laissant que la bourse vide et un subtil sentiment d''accomplissement.>'),
 (95809,'Mon Dieu, ça a l''air terrible !$B$BPar la Lumière, je suis reconnaissante qu''il soit parmi les survivants.$B$B<Elle serre le cœur de roseau tressé contre le sien.>$B$BJe vais lui préparer un repas copieux. Merci de m''avoir apporté ceci. J''aimerais vous offrir quelque chose en gage de notre reconnaissance.'),
@@ -2847,14 +2280,8 @@ Voilà une splendide nouvelle. Je vais réunir une équipe pour partir sur-le-ch
 (95912,'Bien joué, $n. Merci.'),
 (95913,'Merci, $n.'),
 (95924,'Bien joué, $n. Merci.'),
-(95926,'Ah, excellent ! C''est un beau spécimen.
-
-La Société royale des apothicaires vous remercie pour vos... contributions à nos connaissances.
-
-Que la Dame noire veille sur vous, <Class>.'),
-(95928,'Fascinant. Je vais commencer à les étudier tout de suite.
-
-Avec le temps, nous pourrons peut-être comprendre comment les éléments et les créatures de cette « terrasse du Façonneur » se sont influencés mutuellement.'),
+(95926,'Ah, excellent ! C''est un beau spécimen.\n\nLa Société royale des apothicaires vous remercie pour vos... contributions à nos connaissances.\n\nQue la Dame noire veille sur vous, <Class>.'),
+(95928,'Fascinant. Je vais commencer à les étudier tout de suite.\n\nAvec le temps, nous pourrons peut-être comprendre comment les éléments et les créatures de cette « terrasse du Façonneur » se sont influencés mutuellement.'),
 (95934,'Merci, $n.'),
 (95935,'Mon Dieu, et moi qui croyais qu''on n''avait que des gnolls à craindre là-haut dans les collines !$B$BCela dit, je suppose que c''est désormais vrai, vu que vous m''avez apporté cette tête. Je devrais sans doute vous remercier.$B$BBeau travail, $gsoldat:soldate;. Vous avez fait preuve d''un vrai cran.'),
 (95936,'Ah, je vous envie, $n. Mesurer ma lame à un tel adversaire aurait été grisant.$B$BMais j''honore votre victoire ! Vous avez fait preuve de bravoure et de force, et vous nous avez protégés d''une menace redoutable.$B$BBeau travail, $gmon frère:ma sœur; d''armes !'),
@@ -2862,73 +2289,33 @@ Avec le temps, nous pourrons peut-être comprendre comment les éléments et les
 (95955,'Impressionnant, man. T''as l''étoffe d''un vrai chasseur de têtes. Oublie pas le vieux Tan''jani quand tu seras célèbre, haha !'),
 (95957,'<Gray prend la boisson et l''avale d''un trait. Bientôt, il se met à tousser, s''étouffant avec le mystérieux liquide.>$B$BC''est quoi, ça ? Vous essayez de me tuer ? Bon, bon, je vous écoute. Qu''est-ce que vous voulez ?'),
 (95961,'Bien joué, $n. Merci.'),
-(95975,'Oh, elles sont ravissantes ! C''est Gray qui les a prises pour moi ? Il est toujours si rayonnant. Pas étonnant que notre petite Emma ici présente s''ennuie autant de lui. Elle sera si heureuse quand il rentrera.
-
-Pas vrai, Emma ? Papa rentre bientôt ! Dis papa. Papa.
-
-<Le bébé arrête de pleurer et régurgite sur ses couvertures.>
-
-C''est un début. Merci pour tout, $n. Vous avez été une vraie bénédiction. Venez nous voir quand vous voulez !'),
+(95975,'Oh, elles sont ravissantes ! C''est Gray qui les a prises pour moi ? Il est toujours si rayonnant. Pas étonnant que notre petite Emma ici présente s''ennuie autant de lui. Elle sera si heureuse quand il rentrera.\n\nPas vrai, Emma ? Papa rentre bientôt ! Dis papa. Papa.\n\n<Le bébé arrête de pleurer et régurgite sur ses couvertures.>\n\nC''est un début. Merci pour tout, $n. Vous avez été une vraie bénédiction. Venez nous voir quand vous voulez !'),
 (95983,'<Cornelius passe ses doigts sur les marques laissées sur le crâne. Ses sourcils se froncent de plus en plus.>$B$BExactement ce qu''il me fallait... encore du travail. Vous m''avez mis dans un sacré pétrin, vous le savez ?'),
 (95984,'Merci, $n.'),
-(95986,'Ah, c''est bien ça ! Dans ce cas, bien joué.
-
-Pour que les choses soient claires... nous sommes d''accord que cette affaire n''a pas besoin de remonter jusqu''à Demar, oui ? Je dirais que nous l''avons très bien gérée nous-mêmes.
-
-Cet homme m''a déjà coincé ici. Je n''ai pas besoin qu''il m''accorde davantage d''attention.'),
+(95986,'Ah, c''est bien ça ! Dans ce cas, bien joué.\n\nPour que les choses soient claires... nous sommes d''accord que cette affaire n''a pas besoin de remonter jusqu''à Demar, oui ? Je dirais que nous l''avons très bien gérée nous-mêmes.\n\nCet homme m''a déjà coincé ici. Je n''ai pas besoin qu''il m''accorde davantage d''attention.'),
 (95988,'Ça ira. Et il en restera plein pour les autres clients. Vous vous rendez compte que les ogres adorent cette lavasse ?'),
 (95991,'Bien joué, $n. Merci.'),
 (95999,'Excellent travail, $n ! L''incinérateur Gar''im se préparait à renforcer les défenses du donjon de Guet-de-Pierre. Avec cette victoire, nous pourrions bien réussir à reprendre le donjon !'),
 (96003,'Stupéfiant. Je vais partager nos découvertes avec les autres. Le moment est peut-être venu de reprendre la région une bonne fois pour toutes.'),
 (96009,'Merci, $n.'),
-(96010,'Les cristaux sont en un peu plus de morceaux que je ne l''imaginais, mais il semble que tout y soit. Je vais les garder pour le moment. Merci, $n.
-
-Votre prochaine étape sera de rassembler du mana assez malléable pour servir à la fois de liant pour les morceaux brisés et de conduit pour que les lignes telluriques y déferlent ensuite.
-
-C''est un procédé tout à fait remarquable, mais rassembler le mana risque d''être contraignant.'),
+(96010,'Les cristaux sont en un peu plus de morceaux que je ne l''imaginais, mais il semble que tout y soit. Je vais les garder pour le moment. Merci, $n.\n\nVotre prochaine étape sera de rassembler du mana assez malléable pour servir à la fois de liant pour les morceaux brisés et de conduit pour que les lignes telluriques y déferlent ensuite.\n\nC''est un procédé tout à fait remarquable, mais rassembler le mana risque d''être contraignant.'),
 (96015,'Je ne sais pas dans quelles histoires politiques on s''est fourrés, mais un ogre mort, c''est toujours une victoire pour moi. Si on les garde déstabilisés, ils n''auront pas le temps de se remettre.'),
-(96018,'Je vois que vous avez réparé les pylônes avec succès. Comment aurais-je pu ne pas le remarquer ?
-
-<Mordent désigne le ciel d''un geste, son regard suivant brièvement cette direction. Lorsque son attention revient sur vous, il hausse un sourcil en remarquant votre enthousiasme apparemment moindre.>'),
+(96018,'Je vois que vous avez réparé les pylônes avec succès. Comment aurais-je pu ne pas le remarquer ?\n\n<Mordent désigne le ciel d''un geste, son regard suivant brièvement cette direction. Lorsque son attention revient sur vous, il hausse un sourcil en remarquant votre enthousiasme apparemment moindre.>'),
 (96025,'Vous vous êtes assurément taillé une sacrée réputation ici. C''est un plaisir de vous rencontrer enfin.'),
-(96026,'Ça très lourd ! Maintenant, moi écraser bons cailloux avec cailloux lourds !
-
-<Hamur réduit en poussière les pierres que vous avez rassemblées, ne laissant que les pierres de lest.>
-
-Ça bon pour écraser. Voilà pour toi.'),
-(96031,'Et voilà, votre propre tente de camp. La plupart des gens n''aiment pas trop qu''on monte des tentes au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.
-
-Oh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
+(96026,'Ça très lourd ! Maintenant, moi écraser bons cailloux avec cailloux lourds !\n\n<Hamur réduit en poussière les pierres que vous avez rassemblées, ne laissant que les pierres de lest.>\n\nÇa bon pour écraser. Voilà pour toi.'),
+(96031,'Et voilà, votre propre tente de camp. La plupart des gens n''aiment pas trop qu''on monte des tentes au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.\n\nOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
 (96044,'Et voilà, vous pouvez désormais fabriquer votre propre meule à aiguiser. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
 (96046,'Et voilà, vous pouvez désormais fabriquer votre propre magnétite. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
-(96047,'Et voilà, vous pouvez désormais fabriquer votre propre trousse de premiers soins. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.
-
-Oh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
-(96050,'Et voilà, vous pouvez désormais fabriquer votre propre bocal à poissons. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.
-
-Oh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
+(96047,'Et voilà, vous pouvez désormais fabriquer votre propre trousse de premiers soins. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.\n\nOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
+(96050,'Et voilà, vous pouvez désormais fabriquer votre propre bocal à poissons. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.\n\nOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
 (96063,'Merci, $n.'),
 (96067,'Bon sang, vous vous êtes vraiment donnés à fond, tous les deux ! Je n''aurais pas pu rêver meilleur spectacle, et en plus j''ai pris d''excellentes notes.$B$BJe vais retaper ce vieux G45 et apporter quelques modifications au moteur. Il sera prêt à repartir en un rien de temps.$B$BTester, ajuster, tester, ajuster. Ainsi va la vie d''un grand inventeur.'),
 (96075,'Bien joué. Mes acheteurs paieront bien pour ça. Profitez du butin !'),
 (96076,'Bien joué. Mes acheteurs paieront bien pour ça. Profitez du butin !'),
-(96077,'Oh, mon Dieu... Tout ce temps sans nouvelles... J''avais imaginé le pire, mais je ne voulais pas croire que ce soit vrai.
-
-Mon pauvre Thomas, mon amour...
-
-Merci de m''avoir retrouvée après tout ce temps. Ça a dû être tout un voyage de m''apporter ceci.
-
-Grâce à vous, je peux enfin faire mon deuil. Thomas aurait voulu que cet anneau reste auprès de ceux qui continuent à se battre pour nous et pour notre avenir. Gardez-le, et souvenez-vous de lui pour moi.'),
-(96078,'<Maître Gadrin écoute attentivement le récit de votre voyage et la façon dont vous êtes entré$g:e; en possession des gravures des tablettes d''I''lalai.>
-
-C''était bien de la part de Kin''Weelay de t''envoyer ici. Je lui suis reconnaissant de s''intéresser autant à préserver et redécouvrir des parts de notre héritage ancestral perdues au fil des siècles. Nous autres Sombrelances ne nous sommes pas séparés des Gurubashi il y a si longtemps, à l''échelle des choses, tu sais.
-
-Enfin, Kin''weelay m''a demandé de te donner ceci, en remerciement de tous tes efforts aujourd''hui.'),
+(96077,'Oh, mon Dieu... Tout ce temps sans nouvelles... J''avais imaginé le pire, mais je ne voulais pas croire que ce soit vrai.\n\nMon pauvre Thomas, mon amour...\n\nMerci de m''avoir retrouvée après tout ce temps. Ça a dû être tout un voyage de m''apporter ceci.\n\nGrâce à vous, je peux enfin faire mon deuil. Thomas aurait voulu que cet anneau reste auprès de ceux qui continuent à se battre pour nous et pour notre avenir. Gardez-le, et souvenez-vous de lui pour moi.'),
+(96078,'<Maître Gadrin écoute attentivement le récit de votre voyage et la façon dont vous êtes entré$g:e; en possession des gravures des tablettes d''I''lalai.>\n\nC''était bien de la part de Kin''Weelay de t''envoyer ici. Je lui suis reconnaissant de s''intéresser autant à préserver et redécouvrir des parts de notre héritage ancestral perdues au fil des siècles. Nous autres Sombrelances ne nous sommes pas séparés des Gurubashi il y a si longtemps, à l''échelle des choses, tu sais.\n\nEnfin, Kin''weelay m''a demandé de te donner ceci, en remerciement de tous tes efforts aujourd''hui.'),
 (96081,'Merci, $n. Nous en aurons besoin très bientôt.'),
-(96082,'Beau travail. Ça suffira pour l''instant.
-
-Du moins jusqu''à ce que leurs blessures se rouvrent, ou que de nouveaux soldats soient amenés...
-
-<Frère Lowley se masse les tempes un instant avant de reprendre son air stoïque.>'),
+(96082,'Beau travail. Ça suffira pour l''instant.\n\nDu moins jusqu''à ce que leurs blessures se rouvrent, ou que de nouveaux soldats soient amenés...\n\n<Frère Lowley se masse les tempes un instant avant de reprendre son air stoïque.>'),
 (96083,'Ah, c''est donc frère Lowley qui vous envoie ? Difficile de croire qu''il puisse se passer de bras. Cela veut dire que vous avez bien rempli vos devoirs.'),
 (96084,'Ça a l''air... répugnant. Qu''est-ce qui pourrait causer ce genre de contamination ?'),
 (96085,'Une tortue géante en décomposition ? Et nous buvions son... Je préfère ne pas y penser.$B$BPas étonnant que ces soldats aient été si malades.$B$BCe fut une enquête bien inhabituelle, mais vous l''avez menée avec sens du devoir et bravoure. Je dois vous en féliciter.$B$BQu''ils le sachent ou non, tous les habitants de Farholde vous doivent leur sécurité.'),
@@ -2936,144 +2323,58 @@ Du moins jusqu''à ce que leurs blessures se rouvrent, ou que de nouveaux soldat
 (96088,'Bien joué. Mes acheteurs paieront bien pour ça. Profitez du butin !'),
 (96103,'<Neza passe ses doigts sur les marques laissées sur le crâne. Son sourire s''élargit à mesure.>$B$BDeux bonnes nouvelles. D''abord, c''est un crâne humain. Ensuite, une grande chasse nous attend.'),
 (96104,'Belle trouvaille, $c. Il ne me faudra qu''un instant pour tailler ceci à la bonne forme.'),
-(96105,'C''est bien le cas ! Bien joué !
-
-Ces plaines sont une terre rude, $n. Vous vous êtes montré$g:e; plus rude encore.'),
+(96105,'C''est bien le cas ! Bien joué !\n\nCes plaines sont une terre rude, $n. Vous vous êtes montré$g:e; plus rude encore.'),
 (96107,'Bien joué, $n. Merci.'),
 (96108,'Il y a là assez de venin pour tuer un kodo en quelques minutes, ou un humain en quelques secondes. Dans un cas comme dans l''autre, j''ai hâte de m''en servir.'),
-(96109,'Des flèches, du poison et un carquois pour tout ranger. Vous vous êtes constitué un sacré équipement de chasseur.
-
-Je vous en prie, prenez quelque chose en échange de votre travail. Que cela vous serve bien sur le terrain.'),
+(96109,'Des flèches, du poison et un carquois pour tout ranger. Vous vous êtes constitué un sacré équipement de chasseur.\n\nJe vous en prie, prenez quelque chose en échange de votre travail. Que cela vous serve bien sur le terrain.'),
 (96125,'Merci, $n.'),
-(96126,'Vous avez la clé ! Excellent ! Je vous suis infiniment reconnaissant, $n.
-
-Maintenant, sortons d''ici.'),
+(96126,'Vous avez la clé ! Excellent ! Je vous suis infiniment reconnaissant, $n.\n\nMaintenant, sortons d''ici.'),
 (96130,'Ôter la vie à une si belle créature est un triste événement, mais c''était nécessaire pour la sécurité de notre peuple. Je veillerai à ce que la fourrure ne soit pas gaspillée. Merci.'),
-(96131,'<Ketharas vous prend doucement le bâton et la plume. Il tient la plume au creux de sa main un instant, ferme les yeux, puis fronce profondément les sourcils.>
-
-Viens, <Class>, tu dois tout me raconter sur ce bâton que tu as trouvé.
-
-Cette magie... Je sens que ce pourrait être le début d''un tournant très important pour nous, ici sur la montagne. Pour le meilleur, peut-être ? Plus probablement, je le crains, pour le pire.'),
+(96131,'<Ketharas vous prend doucement le bâton et la plume. Il tient la plume au creux de sa main un instant, ferme les yeux, puis fronce profondément les sourcils.>\n\nViens, <Class>, tu dois tout me raconter sur ce bâton que tu as trouvé.\n\nCette magie... Je sens que ce pourrait être le début d''un tournant très important pour nous, ici sur la montagne. Pour le meilleur, peut-être ? Plus probablement, je le crains, pour le pire.'),
 (96137,'Ira ? Vous êtes sûr$g:e; ? On dirait que cette femme n''était déjà presque plus qu''un fantôme avant de mourir. Je suis surpris que vous l''ayez trouvée.$B$BSoyez assuré$g:e; que je prendrai grand soin de cette dague.'),
 (96139,'Ce tome semble parler de la famille Valor. Je crois avoir entendu parler de certains d''entre eux. De braves gens. Pas sûr qu''ils méritent un livre entier.$B$BJe vais vous faire une copie du tome. Si vous voyez autre chose qui les concerne pendant vos voyages, je serai ravi de vous en débarrasser.'),
-(96145,'Vous avez trouvé le sanctuaire d''Aviana, $gvoyageur:voyageuse;, et nous deux, le seigneur céleste Omnuron et moi, en sommes les derniers gardiens.
-
-Les Aile-de-ver nous extermineraient s''ils le pouvaient, mais nous défendons ce lieu avec la grâce de la déesse du ciel. Son rêve vit à travers nous.'),
+(96145,'Vous avez trouvé le sanctuaire d''Aviana, $gvoyageur:voyageuse;, et nous deux, le seigneur céleste Omnuron et moi, en sommes les derniers gardiens.\n\nLes Aile-de-ver nous extermineraient s''ils le pouvaient, mais nous défendons ce lieu avec la grâce de la déesse du ciel. Son rêve vit à travers nous.'),
 (96204,'Merci encore, $n. J''ai fait connaissance avec Trevan ici présent, qui, ai-je appris, vous a lancé$g:e; sur ma piste.$B$BJusqu''ici, au cours de mes voyages, j''ai entendu des choses... peu charitables sur les paladins. En tant qu''elfe shen''dorei touchée par le ciel voyageant en territoire de la Horde, je comprends sans peine à quel point l''intolérance et les préjugés peuvent facilement s''enraciner.$B$BVous et les vôtres avez une amie parmi les Façonne-vent.'),
 (96209,'Qu''est-ce que c''est, petit mortel ? Une branche ? Comme c''est curieux...'),
 (96222,'Bien joué, $n. Merci.'),
 (96243,'La terre elle-même m''a prévenu que tu arrivais ! Oui, parfois, le feu qui brûle en nous suffit à nous faire traverser la neige sans même toucher le sol !'),
-(96252,'Même s''ils ressemblent à de simples bracelets aux yeux d''un étranger, chacun de ces objets est une part précieuse de notre histoire, et une étape importante du passage à l''âge adulte d''une harpie. Seules celles qui sont devenues adultes peuvent porter des ornements.
-
-Le sang étalé dessus me peine, mais il m''aidera à me souvenir de l''infamie qui s''est produite ici. J''espère que lorsqu''ils seront transmis à la génération suivante, le poids des vies perdues ne sera pas aussi lourd qu''aujourd''hui.
-
-Merci, $c.'),
-(96255,'Ouah, qu''est-ce qui t''est arrivé ? T''as une mine affreuse. Enfin, c''était déjà le cas, mais là t''as une mine encore plus affreuse, et t''es couvert$g:e; de gelée.
-
-<Gangrepichenette écoute votre récit de la rencontre avec le limon et sourit.>
-
-Vraiment ? Fascinant. J''imagine que le limon qui a dévoré le premier démoniste « maître des limons » a provoqué quelque chose, et que les os de démonistes ajoutés lui ont donné un peu de conscience ? Je me demande si leurs esprits ont fini par tous fusionner.
-
-Enfin bref, je garde cette petite pépite dans un coin de ma tête pour plus tard.'),
+(96252,'Même s''ils ressemblent à de simples bracelets aux yeux d''un étranger, chacun de ces objets est une part précieuse de notre histoire, et une étape importante du passage à l''âge adulte d''une harpie. Seules celles qui sont devenues adultes peuvent porter des ornements.\n\nLe sang étalé dessus me peine, mais il m''aidera à me souvenir de l''infamie qui s''est produite ici. J''espère que lorsqu''ils seront transmis à la génération suivante, le poids des vies perdues ne sera pas aussi lourd qu''aujourd''hui.\n\nMerci, $c.'),
+(96255,'Ouah, qu''est-ce qui t''est arrivé ? T''as une mine affreuse. Enfin, c''était déjà le cas, mais là t''as une mine encore plus affreuse, et t''es couvert$g:e; de gelée.\n\n<Gangrepichenette écoute votre récit de la rencontre avec le limon et sourit.>\n\nVraiment ? Fascinant. J''imagine que le limon qui a dévoré le premier démoniste « maître des limons » a provoqué quelque chose, et que les os de démonistes ajoutés lui ont donné un peu de conscience ? Je me demande si leurs esprits ont fini par tous fusionner.\n\nEnfin bref, je garde cette petite pépite dans un coin de ma tête pour plus tard.'),
 (96259,'Merci pour vos services envers les habitants de cette terre. Il nous faudra peut-être du temps pour éliminer complètement l''infestation, mais vos efforts nous ont donné une solide tête de pont contre ces viles créatures.'),
-(96262,'Excellent ! En plus de sentir merveilleusement bon, ces pommes de pin ont de nombreux usages, je t''assure, comme garnir son nid après un bon nettoyage. Ça lui donne un petit plus, tu vois ?
-
-Elles seront aussi parfaites pour mon plan, mais j''y viendrai dans un instant.
-
-Enfin bref, excellent travail, foule-sol ! Nous sommes presque prêts à passer à la deuxième phase.'),
+(96262,'Excellent ! En plus de sentir merveilleusement bon, ces pommes de pin ont de nombreux usages, je t''assure, comme garnir son nid après un bon nettoyage. Ça lui donne un petit plus, tu vois ?\n\nElles seront aussi parfaites pour mon plan, mais j''y viendrai dans un instant.\n\nEnfin bref, excellent travail, foule-sol ! Nous sommes presque prêts à passer à la deuxième phase.'),
 (96264,'Intéressant. Les huttiers comptent inonder Mille pointes, hein ? Ces bêtes bonnes à rien n''ont jamais respecté les éléments. Avec un abus de cette ampleur, pas étonnant qu''on le sente d''ici.$B$BT''as bien fait de trouver la source de cette menace, $n, mais maintenant faut y mettre fin.'),
 (96294,'C''est... des plus inquiétants. Pourquoi un druide serait-il derrière une couvée d''araignées dangereuses ? Qui ou quoi sont ce « Roi sauvage » et ce « Pacte » mentionnés dans cette lettre ?$B$BJ''en discuterai avec les druides du Cercle cénarien. Peut-être en sauront-ils davantage.$B$BMerci encore pour votre aide. Aussi inquiétante que soit cette information, nous dormirons mieux en sachant que la personne qui contrôlait ces viles créatures a été détruite.'),
 (96302,'Je sens que l''absolution est accomplie. Nous pouvons tous respirer plus profondément, maintenant.'),
-(96321,'<Le corbeau fait un bond en arrière quand vous sortez le bâton que vous avez trouvé pour le lui montrer.>
-
-Par les étendues sauvages, qu''est-ce que c''est que ça ! Où as-tu trouvé une chose pareille ? Ça dégage toutes sortes de mauvaises sensations.
-
-<Le corbeau se tait pendant que vous racontez votre histoire.>
-
-Attends, une chouette ? Velician ? Impossible. C''est une demi-déesse. Elle ne peut pas simplement mourir. Il faut une puissance colossale ne serait-ce que pour blesser un dieu sauvage.
-
-Cette histoire cache autre chose. Marche-terre, c''est vraiment grave. Heureusement, je connais justement la vieille-pierre qu''il faut pour nous aider.'),
-(96322,'<Le corbeau semble perplexe pendant que vous racontez votre passage auprès de Gangrepichenette et ce que vous avez appris.>
-
-Oh, non. La clé n''a pas marché ? Dommage. J''imagine que n''importe quelle vieille clé trouvée dans la terre n''est pas forcément la bonne, hum ? Mais qu''est-ce qu''un petit corbeau comme moi y connaîtrait ?
-
-Et tu es sûr$g:e; qu''ils ont dit le mot « Blackthorne » ? Intéressant.
-
-Enfin, deux démons d''une pierre, comme on dit. Il semble qu''on ait au moins endigué la menace pour le moment.
-
-Bien joué, marche-terre. Je te proclame par la présente mon aile droite !'),
+(96321,'<Le corbeau fait un bond en arrière quand vous sortez le bâton que vous avez trouvé pour le lui montrer.>\n\nPar les étendues sauvages, qu''est-ce que c''est que ça ! Où as-tu trouvé une chose pareille ? Ça dégage toutes sortes de mauvaises sensations.\n\n<Le corbeau se tait pendant que vous racontez votre histoire.>\n\nAttends, une chouette ? Velician ? Impossible. C''est une demi-déesse. Elle ne peut pas simplement mourir. Il faut une puissance colossale ne serait-ce que pour blesser un dieu sauvage.\n\nCette histoire cache autre chose. Marche-terre, c''est vraiment grave. Heureusement, je connais justement la vieille-pierre qu''il faut pour nous aider.'),
+(96322,'<Le corbeau semble perplexe pendant que vous racontez votre passage auprès de Gangrepichenette et ce que vous avez appris.>\n\nOh, non. La clé n''a pas marché ? Dommage. J''imagine que n''importe quelle vieille clé trouvée dans la terre n''est pas forcément la bonne, hum ? Mais qu''est-ce qu''un petit corbeau comme moi y connaîtrait ?\n\nEt tu es sûr$g:e; qu''ils ont dit le mot « Blackthorne » ? Intéressant.\n\nEnfin, deux démons d''une pierre, comme on dit. Il semble qu''on ait au moins endigué la menace pour le moment.\n\nBien joué, marche-terre. Je te proclame par la présente mon aile droite !'),
 (96332,'Bien joué, $n. Merci.'),
 (96334,'Bien joué, $n. Merci.'),
 (96335,'Bien joué, $n. Merci.'),
 (96337,'<Vous trouvez un coffre rempli de documents, de cartes et d''autres objets. Vous reconnaissez les insignes de Hurlevent, de Gilnéas, de Lordaeron, et d''autres sceaux d''apparence officielle qui vous sont inconnus.$B$BLa plupart de ces documents n''ont guère de sens pour vous. Vous voyez la carte d''un lieu appelé Kalidar, une peinture floue de ce qui semble être une ogresse, et un rapport d''expédition à moitié brûlé intitulé « A. Cratère ; Kalimdor ».$B$BTout cela ne vous dit pas grand-chose, mais ça pourrait peut-être valoir quelque chose pour quelqu''un ?>'),
-(96339,'Attendez, attendez, vous avez dit que vous vous appeliez $n ?
-
-$n ! Je suis si content de vous rencontrer enfin. Quelqu''un a livré ici un colis à votre nom et m''a assuré que vous finiriez par venir le chercher. J''ai essayé de lui dire qu''on ne fait pas ça par ici, mais avant que je puisse placer un mot, il était déjà parti !
-
-Et vous tombez à pic. Il allait finir avec toutes les autres ordures que je jette à la mer chaque nuit.
-
-Quoi ? On le fait tous. Bah, prenez votre colis et partez !'),
-(96340,'Attendez, attendez, vous avez dit que vous vous appeliez $n ?
-
-$n ! Je suis si content de vous rencontrer enfin. Quelqu''un a livré ici un colis à votre nom et m''a assuré que vous finiriez par venir le chercher. J''ai essayé de lui dire qu''on ne fait pas ça par ici, mais avant que je puisse placer un mot, il était déjà parti !
-
-Et vous tombez à pic. Il allait finir avec toutes les autres ordures que je jette à la mer chaque nuit.
-
-Quoi ? On le fait tous. Bah, prenez votre colis et partez !'),
-(96341,'Attendez, attendez, vous avez dit que vous vous appeliez $n ?
-
-$n ! Je suis si content de vous rencontrer enfin. Quelqu''un a livré ici un colis à votre nom et m''a assuré que vous finiriez par venir le chercher. J''ai essayé de lui dire qu''on ne fait pas ça par ici, mais avant que je puisse placer un mot, il était déjà parti !
-
-Et vous tombez à pic. Il allait finir avec toutes les autres ordures que je jette à la mer chaque nuit.
-
-Quoi ? On le fait tous. Bah, prenez votre colis et partez !'),
-(96342,'Attendez, attendez, vous avez dit que vous vous appeliez $n ?
-
-$n ! Je suis si content de vous rencontrer enfin. Quelqu''un a livré ici un colis à votre nom et m''a assuré que vous finiriez par venir le chercher. J''ai essayé de lui dire qu''on ne fait pas ça par ici, mais avant que je puisse placer un mot, il était déjà parti !
-
-Et vous tombez à pic. Il allait finir avec toutes les autres ordures que je jette à la mer chaque nuit.
-
-Quoi ? On le fait tous. Bah, prenez votre colis et partez !'),
-(96369,'Alors Wrynn est mort...
-
-Je pleurerai les guerriers morts ici, mais leur mort n''aura pas été vaine. Nous en savons plus qu''avant, et ce genre de savoir a de la valeur. Hurlevent, que dis-je, l''Alliance tout entière n''a jamais été aussi vulnérable, et ce savoir est une force.
-
-Merci pour tes services envers la Horde. Pour ma part, je te dois aussi la vie. C''est une dette que je ne suis pas près d''oublier. Je vais sortir d''ici et m''occuper moi-même du sergent Ulka.'),
+(96339,'Attendez, attendez, vous avez dit que vous vous appeliez $n ?\n\n$n ! Je suis si content de vous rencontrer enfin. Quelqu''un a livré ici un colis à votre nom et m''a assuré que vous finiriez par venir le chercher. J''ai essayé de lui dire qu''on ne fait pas ça par ici, mais avant que je puisse placer un mot, il était déjà parti !\n\nEt vous tombez à pic. Il allait finir avec toutes les autres ordures que je jette à la mer chaque nuit.\n\nQuoi ? On le fait tous. Bah, prenez votre colis et partez !'),
+(96340,'Attendez, attendez, vous avez dit que vous vous appeliez $n ?\n\n$n ! Je suis si content de vous rencontrer enfin. Quelqu''un a livré ici un colis à votre nom et m''a assuré que vous finiriez par venir le chercher. J''ai essayé de lui dire qu''on ne fait pas ça par ici, mais avant que je puisse placer un mot, il était déjà parti !\n\nEt vous tombez à pic. Il allait finir avec toutes les autres ordures que je jette à la mer chaque nuit.\n\nQuoi ? On le fait tous. Bah, prenez votre colis et partez !'),
+(96341,'Attendez, attendez, vous avez dit que vous vous appeliez $n ?\n\n$n ! Je suis si content de vous rencontrer enfin. Quelqu''un a livré ici un colis à votre nom et m''a assuré que vous finiriez par venir le chercher. J''ai essayé de lui dire qu''on ne fait pas ça par ici, mais avant que je puisse placer un mot, il était déjà parti !\n\nEt vous tombez à pic. Il allait finir avec toutes les autres ordures que je jette à la mer chaque nuit.\n\nQuoi ? On le fait tous. Bah, prenez votre colis et partez !'),
+(96342,'Attendez, attendez, vous avez dit que vous vous appeliez $n ?\n\n$n ! Je suis si content de vous rencontrer enfin. Quelqu''un a livré ici un colis à votre nom et m''a assuré que vous finiriez par venir le chercher. J''ai essayé de lui dire qu''on ne fait pas ça par ici, mais avant que je puisse placer un mot, il était déjà parti !\n\nEt vous tombez à pic. Il allait finir avec toutes les autres ordures que je jette à la mer chaque nuit.\n\nQuoi ? On le fait tous. Bah, prenez votre colis et partez !'),
+(96369,'Alors Wrynn est mort...\n\nJe pleurerai les guerriers morts ici, mais leur mort n''aura pas été vaine. Nous en savons plus qu''avant, et ce genre de savoir a de la valeur. Hurlevent, que dis-je, l''Alliance tout entière n''a jamais été aussi vulnérable, et ce savoir est une force.\n\nMerci pour tes services envers la Horde. Pour ma part, je te dois aussi la vie. C''est une dette que je ne suis pas près d''oublier. Je vais sortir d''ici et m''occuper moi-même du sergent Ulka.'),
 (96381,'Bien joué, $n. Merci.'),
 (96390,'Ces Sombrefer sont peut-être nos cousins, mais c''est pas de la famille, ça c''est sûr. Je ne verse aucune larme pour les malheurs qui frappent ceux qui s''éloignent trop de leur maudite montagne.$B$BEspérons que ça suffira à les dissuader de nouvelles incursions sur ces terres.'),
 (96391,'À en juger par cette carte, on dirait bien que ces Sombrefer préparent une sorte d''incursion dans les chambres fortes sous Forgefer. La bande que t''as démantelée à l''est doit être une force d''éclaireurs.$B$BMerci de m''avoir apporté ça. Si on se dépêche, on pourra peut-être les devancer, quel que soit leur but là-dessous.'),
 (96392,'Tu vois maintenant, $c ? Ils grouillent comme des cafards, et c''est seulement ceux qu''on voit du ciel.$B$BT''as l''air d''être du genre solide. Que dirais-tu d''un peu de violence ?'),
 (96393,'Une incursion des Sombrefer, juste sous nos pieds ? Eh bien, je suis soulagé d''apprendre que le commandant sombrefer a été éliminé.$B$BLes gardes vont descendre nettoyer le reste de la racaille. Nous veillerons à ce que les brèches soient scellées et les niveaux inférieurs renforcés pour empêcher toute nouvelle incursion.$B$BMerci pour tes services envers Forgefer, $c. Prends ceci en modeste gage de ma gratitude. Oh, et si tu revois ce vieux caillouteux de Farsen, des Marteaux-hardis, dis-lui de venir me rendre une vraie visite.'),
 (96394,'Ah, bien, c''est réglé alors. Je ne peux pas laisser les autres gardiens refuser d''entrer dans la salle pour faire leur travail à cause de « fantômes » et de « morts en colère », pas vrai ?'),
-(96395,'Mon... thane... il... repose... oui... repos.
-
-Merci...
-
-Je... repose...'),
-(96403,'Regardez-vous, aussi courageux$g:e; qu''entreprenant$g:e; ! Je suis un gnome de parole, et votre récompense est bien méritée !
-
-Maintenant, laissez-moi jeter un œil au butin... euh, je veux dire... aux objets de famille récupérés. Je dois commencer à les estimer... pardon, à les « cataloguer », pour qu''ils retrouvent leur place au plus vite.'),
+(96395,'Mon... thane... il... repose... oui... repos.\n\nMerci...\n\nJe... repose...'),
+(96403,'Regardez-vous, aussi courageux$g:e; qu''entreprenant$g:e; ! Je suis un gnome de parole, et votre récompense est bien méritée !\n\nMaintenant, laissez-moi jeter un œil au butin... euh, je veux dire... aux objets de famille récupérés. Je dois commencer à les estimer... pardon, à les « cataloguer », pour qu''ils retrouvent leur place au plus vite.'),
 (96408,'Salutations, $gl''ami:l''amie;. Comment ça va ?'),
 (96435,'<Il y a quelque chose de profondément troublant dans ce tas d''os. La prudence serait peut-être sage ?>'),
 (96438,'<Un marteau de guerre brisé gît devant vous, entouré de cadavres de la Croisade écarlate et de la Lame ardente.>'),
 (96602,'Merci pour vos services envers le Kirin Tor. Vos contributions sont les bienvenues.'),
-(96603,'Merci pour vos services envers le Kirin Tor. Continuez à m''apporter tous les autres fragments de magie que vous trouverez au cours de vos voyages.
-
-Vos services envers le Kirin Tor ne passeront pas inaperçus.'),
+(96603,'Merci pour vos services envers le Kirin Tor. Continuez à m''apporter tous les autres fragments de magie que vous trouverez au cours de vos voyages.\n\nVos services envers le Kirin Tor ne passeront pas inaperçus.'),
 (96606,'Maintenant que nous avons appris les bases, pourquoi n''iriez-vous pas apprendre un métier auprès des maîtres du village voisin ? Ils vous apprendront aussi à fabriquer un aménagement de camp adapté à votre nouvelle profession.'),
 (96608,'Maintenant que nous avons appris les bases, pourquoi n''iriez-vous pas apprendre un métier auprès des maîtres du village voisin ? Ils vous apprendront aussi à fabriquer un aménagement de camp adapté à votre nouvelle profession.'),
-(96609,'J''espère que vous n''avez pas dû tuer trop de mes congénères égarés pour les récupérer.
-
-Je sais que c''était un sacré trajet et j''apprécie l''effort. Comme promis, voici votre récompense.'),
-(96616,'Ah, merci, <Class>. Nous en avions cruellement besoin. Même si cela ne purgera pas l''infection, cela soulagera la souffrance pendant qu''elle suit son cours.
-
-Malheureusement, je ne peux plus faire grand-chose d''autre pour mes compagnons, à ce stade, que leur offrir ma sagesse et apaiser leur douleur.'),
+(96609,'J''espère que vous n''avez pas dû tuer trop de mes congénères égarés pour les récupérer.\n\nJe sais que c''était un sacré trajet et j''apprécie l''effort. Comme promis, voici votre récompense.'),
+(96616,'Ah, merci, <Class>. Nous en avions cruellement besoin. Même si cela ne purgera pas l''infection, cela soulagera la souffrance pendant qu''elle suit son cours.\n\nMalheureusement, je ne peux plus faire grand-chose d''autre pour mes compagnons, à ce stade, que leur offrir ma sagesse et apaiser leur douleur.'),
 (96628,'Vous dites que ça vient des montagnards ? Oui, ça me sera utile. Merci, $c.$B$BDites donc, vous avez vous-même l''air d''$gun aventurier:une aventurière;. Ça vous dirait d''apprendre à camper ?'),
-(96629,'Avec ceci, vous pourrez installer un camp n''importe où en pleine nature. Vous n''avez appris que les bases, vous ne pourrez donc pas placer beaucoup d''aménagements autour.
-
-Améliorez votre compétence en cuisine, et vous pourrez peut-être apprendre à faire des feux encore plus grands.
-
-Vous pouvez aussi apprendre les bases de l''aménagement de vos campements auprès d''autres maîtres de métier, si vous maîtrisez leurs savoir-faire.'),
+(96629,'Avec ceci, vous pourrez installer un camp n''importe où en pleine nature. Vous n''avez appris que les bases, vous ne pourrez donc pas placer beaucoup d''aménagements autour.\n\nAméliorez votre compétence en cuisine, et vous pourrez peut-être apprendre à faire des feux encore plus grands.\n\nVous pouvez aussi apprendre les bases de l''aménagement de vos campements auprès d''autres maîtres de métier, si vous maîtrisez leurs savoir-faire.'),
 (96630,'C''est mon journal ? Il me manquait depuis un moment. Merci, $C.$B$BDites donc, vous avez vous-même l''air d''$gun aventurier:une aventurière;. Ça vous dirait d''apprendre à camper ?'),
 (96634,'Avec ceci, vous pourrez installer un camp n''importe où en pleine nature. Vous n''avez appris que les bases, vous ne pourrez donc pas placer beaucoup d''aménagements autour.$B$BAméliorez votre compétence en cuisine, et vous pourrez peut-être apprendre à faire des feux encore plus grands.$B$BVous pouvez aussi apprendre les bases de l''aménagement de vos campements auprès d''autres maîtres de métier, si vous maîtrisez leurs savoir-faire.'),
 (96652,'C''est mon journal ? Il me manquait depuis un moment. Merci, $C.$B$BDites donc, vous avez vous-même l''air d''$gun aventurier:une aventurière;. Ça vous dirait d''apprendre à camper ?'),
@@ -3082,33 +2383,19 @@ Vous pouvez aussi apprendre les bases de l''aménagement de vos campements aupr�
 (96666,'Plus vous œuvrerez à nos côtés, plus volontiers nous vous confierons de tâches.'),
 (96770,'Merci pour vos services envers le Kirin Tor, $n. Voici votre récompense.$B$B<Après vous avoir remis votre récompense, l''archimage Lan''dalock brandit la tête tranchée du troll et se met à lui parler.>$B$BToi et moi allons avoir une longue conversation, Zum''rah. J''ai bien peur qu''elle ne te plaise pas.'),
 (96771,'Merci, $c. Vous m''avez rendu un grand service et avez débarrassé le monde d''un chien de traître.'),
-(96772,'Le mage que nous avions repéré était donc en réalité un dragon noir déguisé ? Je ne peux pas dire que je sois très surpris. Les dragons sont toujours rusés.
-
-Le fait que vous vous teniez devant moi suggère que vous avez dû éliminer le dragon, n''est-ce pas ? Vous n''entendrez aucune plainte de ma part. Vous avez récupéré le journal et il y a un scélérat de moins dans le monde. Voilà une bonne journée de travail, à mon avis.
-
-Merci, $n.'),
+(96772,'Le mage que nous avions repéré était donc en réalité un dragon noir déguisé ? Je ne peux pas dire que je sois très surpris. Les dragons sont toujours rusés.\n\nLe fait que vous vous teniez devant moi suggère que vous avez dû éliminer le dragon, n''est-ce pas ? Vous n''entendrez aucune plainte de ma part. Vous avez récupéré le journal et il y a un scélérat de moins dans le monde. Voilà une bonne journée de travail, à mon avis.\n\nMerci, $n.'),
 (96773,'Vous avez bien travaillé. Comme promis, voici votre récompense.'),
 (96774,'Bien joué, $n. Merci.'),
 (96775,'Bien joué, $n. Merci.'),
 (96779,'Avec la mort de Tomas, le donjon de Fort-de-Durn sera sans aucun doute déstabilisé. Les petits voyous du genre du Syndicat sombrent souvent dans le désordre sans figure de proue pour les mener.$B$BBeau travail, $n. Je pourrais faire appel à vous pour de futures missions.'),
 (96781,'Il semble que vous ayez les doigts agiles, $n. Très bien.'),
-(96782,'Excellent. Je vais les garder en lieu sûr pour l''instant, le temps de décider ce qu''il vaut mieux en faire.
-
-Vous pouvez disposer, $n. Beau travail.'),
+(96782,'Excellent. Je vais les garder en lieu sûr pour l''instant, le temps de décider ce qu''il vaut mieux en faire.\n\nVous pouvez disposer, $n. Beau travail.'),
 (96783,'<Prenant l''uniforme, vous vous préparez pour la suite de votre mission.>'),
 (96784,'<Les yeux d''Anastasia se plissent de méfiance.>$B$B... comment êtes-vous au courant de l''accord, au juste ?'),
-(96786,'Tiens, tiens, il semble que vous ayez obtenu ceci au prix de grands efforts. Vous jouez bien le jeu du subterfuge.
-
-Si vous vous interrogez sur le contenu de ce colis, j''espère que vous comprenez qu''il est confidentiel.
-
-Quoi qu''il en soit, vous avez servi le manoir avec honneur. Pour cela, vous méritez assurément une récompense.'),
+(96786,'Tiens, tiens, il semble que vous ayez obtenu ceci au prix de grands efforts. Vous jouez bien le jeu du subterfuge.\n\nSi vous vous interrogez sur le contenu de ce colis, j''espère que vous comprenez qu''il est confidentiel.\n\nQuoi qu''il en soit, vous avez servi le manoir avec honneur. Pour cela, vous méritez assurément une récompense.'),
 (96796,'J''ai failli ne pas vous remarquer, j''étais en plein... Hé ! Vous en avez trouvé un ! Je croyais que tous les roulements en mithril enchantés avaient déjà été volés. C''est pour ça que vous êtes là, non ?'),
-(96797,'Danneth ? Je suis désolé de vous l''apprendre, mais il a disparu depuis des jours.
-
-Son escouade est tombée dans une embuscade près de l''Échine du serpent. On n''a jamais retrouvé de corps, mais j''ai bien peur qu''il y ait peu de chances qu''il soit encore en vie.'),
-(96798,'M-merci, $c. Je ne crois pas que j''aurais tenu longtemps seul ici.
-
-Je suis encore trop faible pour me battre, mais si vous vous chargez du gros du travail, on pourrait peut-être percer à travers ces ordures et regagner le donjon.'),
+(96797,'Danneth ? Je suis désolé de vous l''apprendre, mais il a disparu depuis des jours.\n\nSon escouade est tombée dans une embuscade près de l''Échine du serpent. On n''a jamais retrouvé de corps, mais j''ai bien peur qu''il y ait peu de chances qu''il soit encore en vie.'),
+(96798,'M-merci, $c. Je ne crois pas que j''aurais tenu longtemps seul ici.\n\nJe suis encore trop faible pour me battre, mais si vous vous chargez du gros du travail, on pourrait peut-être percer à travers ces ordures et regagner le donjon.'),
 (96799,'J''ai... un neveu, et c''est pour ça que vous êtes venu$g:e; me chercher ?$B$BJ''ignorais que mon frère Denric avait eu un enfant. Ça fait beaucoup à digérer...'),
 (96800,'Oh, vous avez dû tuer Doan pour récupérer le livre ? Oh non...$B$B... enfin bref, tout est bien qui finit bien ! Merci d''avoir remis ceci à sa place et de m''aider à terminer ma thèse. Je suis convaincu que faire revivre l''art perdu de la magie runique naine est tout à fait à notre portée, et j''ai l''intention de le prouver !$B$BSi seulement je pouvais entrer à Grim Batol et examiner moi-même les anciennes gravures runiques...$B$BUn jour, peut-être.'),
 (96811,'Savoir que Danneth a survécu est un soulagement. C''est un dur à cuire.'),
@@ -3116,14 +2403,8 @@ Je suis encore trop faible pour me battre, mais si vous vous chargez du gros du 
 (96821,'Les péons ont peur d''aller vers le sud depuis un moment, $n. Maintenant que vous avez un peu dégagé le chemin, nous pouvons les remettre au travail.'),
 (96822,'On se souviendra toujours de ces guerriers, $n. Vous y avez veillé.'),
 (96825,'Je vais m''en servir pour préparer quelque chose de bon, et garder les graines pour les planter. Un jour, des figues de Barbarie pousseront tout autour d''Orgrimmar !'),
-(96830,'Si ta seule vue ne suffisait pas, tes paroles le confirment : des voyageurs sont revenus à Hyjal !
-
-Ce guerrier que tu as rencontré, qui accorde la miséricorde de la montagne, a raison : j''ai partagé des visions lors d''appels et de canalisations ancestrales.
-
-Ces terreurs volantes ont été empoisonnées, et sont pires à affronter que les ailes démoniaques qu''elles ont remplacées. Nous resterons sur nos gardes face au ciel.'),
-(96833,'Je savais que les chimères devenaient plus féroces à chaque changement de saison par ici, mais essayer d''emporter un humain adulte, c''est le plus audacieux qu''elles aient fait jusqu''ici. Le pauvre bougre a de la chance que l''orc dont tu parles ait été là pour l''épargner.
-
-Tu dis que le venin était terriblement corrosif, en plus ? Si la chimère se nourrit des bêtes de la montagne souillées par la gangrène, cela expliquerait que la morsure de sa gueule soit si immonde.'),
+(96830,'Si ta seule vue ne suffisait pas, tes paroles le confirment : des voyageurs sont revenus à Hyjal !\n\nCe guerrier que tu as rencontré, qui accorde la miséricorde de la montagne, a raison : j''ai partagé des visions lors d''appels et de canalisations ancestrales.\n\nCes terreurs volantes ont été empoisonnées, et sont pires à affronter que les ailes démoniaques qu''elles ont remplacées. Nous resterons sur nos gardes face au ciel.'),
+(96833,'Je savais que les chimères devenaient plus féroces à chaque changement de saison par ici, mais essayer d''emporter un humain adulte, c''est le plus audacieux qu''elles aient fait jusqu''ici. Le pauvre bougre a de la chance que l''orc dont tu parles ait été là pour l''épargner.\n\nTu dis que le venin était terriblement corrosif, en plus ? Si la chimère se nourrit des bêtes de la montagne souillées par la gangrène, cela expliquerait que la morsure de sa gueule soit si immonde.'),
 (96873,'Beau travail. Dommage pour les trolls tués, mais une fois les sorts d''entrave levés, leurs esprits peuvent reposer en paix.'),
 (96875,'Ton travail aide Orgrimmar à grandir. Garde-le à l''esprit quand tu parcours les chemins de la ville.'),
 (96876,'Mon sac ! Quand je l''ai lâché pour fuir cette énorme araignée, j''ai cru que je ne le reverrais jamais. Vous êtes $gun vrai héros:une vraie héroïne; !'),
@@ -3132,134 +2413,46 @@ Tu dis que le venin était terriblement corrosif, en plus ? Si la chimère se no
 (96912,'Bon, bon... ça ira ! Souviens-toi, ce voyage ne fait que commencer. Reviens me voir bientôt et je te donnerai un autre défi.'),
 (96914,'Ouais, d''accord, je plaisantais. Je reconnais $gun tueur:une tueuse; de sang-froid quand j''en vois $gun:une;. Reviens me voir bientôt et j''aurai une autre épreuve pour toi.'),
 (96916,'Bon, l''ami, ne prends pas trop la grosse tête. Jusqu''ici, t''as vu que les trucs faciles. Le prochain défi que j''ai pour toi va t''envoyer ailleurs, alors repose-toi !'),
-(96930,'Re-bonjour, marche-terre ! Tu es toujours en vie, à ce qu''il semble. Et il semble aussi que tu aies parlé à cette vieille-pierre de la grotte, Ketharas.
-
-Alors, qu''as-tu appris depuis notre dernière conversation, hmm ?
-
-<Le corbeau écoute attentivement pendant que vous expliquez le périple sur lequel Ketharas vous a envoyé$g:e; jusqu''ici.>
-
-Un mortel... a fait ça ? Oui, oui, oui. Tu auras besoin de l''aide des autres dieux de Hyjal, en effet. Heureusement pour toi, je crois connaître justement l''oiseau bienveillant qui saura lancer ton envol !'),
-(96931,'Ah, marche-te... je veux dire, mortel ! Qu''est-ce qui t''amène dans mon domaine ?
-
-<Jereman vous écoute raconter votre aventure sur Hyjal avec une expression qui semble amusée.>
-
-Je vois que tu as rencontré l''oiseau le plus brillant et le plus malin de ma volée. Elle est, bien sûr, aimée de tous. Juste après moi, naturellement.
-
-Elle a eu raison de t''envoyer à moi. Alors, cette vieille-pierre a besoin de puiser dans la puissance des dieux sauvages ? Très bien, alors.'),
-(96939,'Qu''avons-nous là ? $gUn:Une; $r qui parle ? Eh bien, voilà qui est... nouveau. Je n''ai pas l''habitude que ma nourriture me parle de son plein gré. Curieux. Je me demande bien ce qui a pu te pousser à venir me voir. Tu te rends compte que je mange des cadavres.
-
-<Marrosis vous toise par-dessus son bec avec une expression maussade, presque lasse.>
-
-Oh. C''est ELLE qui t''a envoyé$g:e; ici, n''est-ce pas ? J''espère qu''elle ne t''a pas accompagné$g:e;.
-
-<Il lève les yeux au ciel avec ce qui se rapproche le plus d''une grimace pour un oiseau.>
-
-La dernière chose dont j''ai besoin, c''est que cette vieille corneille fourre encore ses serres dans mes affaires.'),
-(96957,'<Marrosis semble satisfait en examinant les os que vous lui avez apportés.>
-
-J''apprécie la variété que tu m''as apportée, et je suis sûr que ma volée l''appréciera aussi.
-
-Je te remercie de ton aide. D''ordinaire, les mortels craignent la mort, mais la vie et la mort sont les deux côtés d''une même plume. J''ai rencontré peu de mortels prêts à aider comme tu l''as fait. Tu es $gle bienvenu:la bienvenue; sur mes terres, et je n''oublierai pas ce que tu as fait pour Hyjal.
-
-S''il le faut, tu peux aller faire ton rapport à cette vieille corneille poussiéreuse. Je suis sûr qu''elle voudra les ragots.'),
-(96964,'Tiens, tiens, tiens. Comme c''est inattendu ! Un mortel ici, sur Hyjal, prêt à risquer sa vie et ses membres pour venir me rendre visite dans ma demeure. Qu''est-ce qui t''amène sur mes terres, hmm ?
-
-<L''expression malicieuse de Renalard s''accentue et il découvre les dents en ce qui semble être un large sourire.>
-
-Ah, c''est donc Jereman qui t''envoie ! Eh bien, pourquoi ne pas l''avoir dit plus tôt ? Ma foi, ça fait un moment qu''elle n''est pas venue battre des ailes par ici. Naturellement, j''ai les réponses à cette petite énigme qu''elle m''envoie.'),
-(96971,'Ha HA ! Je t''ai regardé$g:e; d''ici. Ah, berner un démon. Ce n''est pas difficile, mais c''est toujours divertissant !
-
-Maintenant que j''ai tout un tas de ces provisions... eh bien, tu n''as pas à t''en soucier. Je te garantis qu''elles seront bien utilisées. Tu me remercieras plus tard !'),
-(96978,'Reculez, porteur de feu et de métal ! Vous êtes peut-être habitué à ce que les miens soient vos proies, mais c''est fini !
-
-Jereman n''est pas le seul dieu de cette montagne. Prenez garde, mortel, de ne pas croiser une puissance plus grande que la vôtre. Vous vous mêlez des affaires des dieux à vos risques et périls !'),
-(96979,'Le chemin est dégagé si je reste sur la route ? Les harpies sont exactement le genre d''ennemis que j''essaie d''éviter.
-
-Merci, et merci d''avoir rempli la gourde. J''espère que vous avez pris le temps de vous rafraîchir aux chutes pendant que vous y étiez.
-
-Lorsque j''accomplirai mes rituels de bénédiction, j''utiliserai cette eau pour honorer le passé de la montagne et ses esprits gardiens.'),
+(96930,'Re-bonjour, marche-terre ! Tu es toujours en vie, à ce qu''il semble. Et il semble aussi que tu aies parlé à cette vieille-pierre de la grotte, Ketharas.\n\nAlors, qu''as-tu appris depuis notre dernière conversation, hmm ?\n\n<Le corbeau écoute attentivement pendant que vous expliquez le périple sur lequel Ketharas vous a envoyé$g:e; jusqu''ici.>\n\nUn mortel... a fait ça ? Oui, oui, oui. Tu auras besoin de l''aide des autres dieux de Hyjal, en effet. Heureusement pour toi, je crois connaître justement l''oiseau bienveillant qui saura lancer ton envol !'),
+(96931,'Ah, marche-te... je veux dire, mortel ! Qu''est-ce qui t''amène dans mon domaine ?\n\n<Jereman vous écoute raconter votre aventure sur Hyjal avec une expression qui semble amusée.>\n\nJe vois que tu as rencontré l''oiseau le plus brillant et le plus malin de ma volée. Elle est, bien sûr, aimée de tous. Juste après moi, naturellement.\n\nElle a eu raison de t''envoyer à moi. Alors, cette vieille-pierre a besoin de puiser dans la puissance des dieux sauvages ? Très bien, alors.'),
+(96939,'Qu''avons-nous là ? $gUn:Une; $r qui parle ? Eh bien, voilà qui est... nouveau. Je n''ai pas l''habitude que ma nourriture me parle de son plein gré. Curieux. Je me demande bien ce qui a pu te pousser à venir me voir. Tu te rends compte que je mange des cadavres.\n\n<Marrosis vous toise par-dessus son bec avec une expression maussade, presque lasse.>\n\nOh. C''est ELLE qui t''a envoyé$g:e; ici, n''est-ce pas ? J''espère qu''elle ne t''a pas accompagné$g:e;.\n\n<Il lève les yeux au ciel avec ce qui se rapproche le plus d''une grimace pour un oiseau.>\n\nLa dernière chose dont j''ai besoin, c''est que cette vieille corneille fourre encore ses serres dans mes affaires.'),
+(96957,'<Marrosis semble satisfait en examinant les os que vous lui avez apportés.>\n\nJ''apprécie la variété que tu m''as apportée, et je suis sûr que ma volée l''appréciera aussi.\n\nJe te remercie de ton aide. D''ordinaire, les mortels craignent la mort, mais la vie et la mort sont les deux côtés d''une même plume. J''ai rencontré peu de mortels prêts à aider comme tu l''as fait. Tu es $gle bienvenu:la bienvenue; sur mes terres, et je n''oublierai pas ce que tu as fait pour Hyjal.\n\nS''il le faut, tu peux aller faire ton rapport à cette vieille corneille poussiéreuse. Je suis sûr qu''elle voudra les ragots.'),
+(96964,'Tiens, tiens, tiens. Comme c''est inattendu ! Un mortel ici, sur Hyjal, prêt à risquer sa vie et ses membres pour venir me rendre visite dans ma demeure. Qu''est-ce qui t''amène sur mes terres, hmm ?\n\n<L''expression malicieuse de Renalard s''accentue et il découvre les dents en ce qui semble être un large sourire.>\n\nAh, c''est donc Jereman qui t''envoie ! Eh bien, pourquoi ne pas l''avoir dit plus tôt ? Ma foi, ça fait un moment qu''elle n''est pas venue battre des ailes par ici. Naturellement, j''ai les réponses à cette petite énigme qu''elle m''envoie.'),
+(96971,'Ha HA ! Je t''ai regardé$g:e; d''ici. Ah, berner un démon. Ce n''est pas difficile, mais c''est toujours divertissant !\n\nMaintenant que j''ai tout un tas de ces provisions... eh bien, tu n''as pas à t''en soucier. Je te garantis qu''elles seront bien utilisées. Tu me remercieras plus tard !'),
+(96978,'Reculez, porteur de feu et de métal ! Vous êtes peut-être habitué à ce que les miens soient vos proies, mais c''est fini !\n\nJereman n''est pas le seul dieu de cette montagne. Prenez garde, mortel, de ne pas croiser une puissance plus grande que la vôtre. Vous vous mêlez des affaires des dieux à vos risques et périls !'),
+(96979,'Le chemin est dégagé si je reste sur la route ? Les harpies sont exactement le genre d''ennemis que j''essaie d''éviter.\n\nMerci, et merci d''avoir rempli la gourde. J''espère que vous avez pris le temps de vous rafraîchir aux chutes pendant que vous y étiez.\n\nLorsque j''accomplirai mes rituels de bénédiction, j''utiliserai cette eau pour honorer le passé de la montagne et ses esprits gardiens.'),
 (96983,'La chute de l''un de leurs commandants a ébranlé le courage de la Légion. Le chaos permettra à ma lame de fendre leurs rangs.$B$BVous avez combattu à mes côtés à un moment décisif, et votre détermination n''a pas faibli. Pour cela, vous avez mon estime. Que les esprits de la montagne vous jugent digne de ce que vous portez.$B$BTransmettre des armes fait partie de notre rite. Celle-ci est à vous désormais. Chérissez le peu de vie qui y demeure.$B$BNos chemins se croiseront peut-être encore, mais ils ne vont pas dans le même sens. Adieu.'),
 (96986,'Excellent travail. Cette bête est indigne de marcher parmi les morts. Qu''elle gise sous eux.'),
 (96987,'J''aurais pas dû envoyer un sous-fifre chercher des artefacts inestimables. Ça vaut à peine d''être vendu dans un kiosque à touristes ! Quoi, t''as juste pris le premier bouquin qui dépassait des autres ?$B$BLaisse tomber. Je peux peut-être le bomber de peinture dorée et dire qu''il appartenait à un archimage ou un truc du genre.'),
 (96988,'Fêlé. Fêlé. FÊLÉ.$B$BJe ne peux rien tirer de tout ça ! J''ai dit de désactiver les sentinelles, pas de les pulvériser ! À quel point elles pouvaient être dangereuses ?$B$BMes rêves d''abominations de magus sont au point mort. Pour l''instant.'),
-(96991,'Les sacs de Galvinquam rejoindront le reste du matériel que nous restaurons. Je vois qu''il transportait plus qu''il ne le pensait : il y a là-dedans des outils qui nous serviront pour reconstruire.
-
-Vous avez facilité son voyage et nous avez laissé le temps de préparer un accueil digne de ce nom pour quelqu''un qui a grandi dans les basses plaines. La montagne demande beaucoup à ceux qui la gravissent pour la première fois.
-
-Grâce à vous, son cœur atteindra le sommet avec encore des forces à donner.'),
+(96991,'Les sacs de Galvinquam rejoindront le reste du matériel que nous restaurons. Je vois qu''il transportait plus qu''il ne le pensait : il y a là-dedans des outils qui nous serviront pour reconstruire.\n\nVous avez facilité son voyage et nous avez laissé le temps de préparer un accueil digne de ce nom pour quelqu''un qui a grandi dans les basses plaines. La montagne demande beaucoup à ceux qui la gravissent pour la première fois.\n\nGrâce à vous, son cœur atteindra le sommet avec encore des forces à donner.'),
 (96998,'Ça... ça être une bande de combat sombrelance. Tu vois comment elle se plisse comme ça ? Ça veut dire qu''elle était roulée serrée, ouais ? Pour pas que les couleurs déteignent les unes sur les autres.$B$BOn peint à frais avant la bataille, pour garder les esprits éveillés et la force qui coule. Les vieilles coutumes. Des importantes.'),
-(96999,'Ça... ça être à lui. Mon grand frère, Qujo. Tant de saisons passées, et le tissu porte encore sa marque. Les esprits être bons d''avoir laissé quelque chose.
-
-Mon frère, il marchait sur les vieux chemins avec fierté. Il chassait pour que les autres puissent dormir.
-
-Tu le ramènes à la maison en rapportant ça. Ça compte. Plus que l''or, plus que les mots.
-
-Sen''jin va honorer vos deux noms autour du feu ce soir.'),
+(96999,'Ça... ça être à lui. Mon grand frère, Qujo. Tant de saisons passées, et le tissu porte encore sa marque. Les esprits être bons d''avoir laissé quelque chose.\n\nMon frère, il marchait sur les vieux chemins avec fierté. Il chassait pour que les autres puissent dormir.\n\nTu le ramènes à la maison en rapportant ça. Ça compte. Plus que l''or, plus que les mots.\n\nSen''jin va honorer vos deux noms autour du feu ce soir.'),
 (97000,'En ouvrant la vieille armoire poussiéreuse, il est clair que ni bête ni main ne l''a dérangée depuis sa dernière utilisation.$B$BParmi les vêtements de cérémonie, les tabliers de travail et le linge, des papiers et des croquis jonchent le fond du meuble.$B$BVous soulevez un livre pour l''examiner de plus près et vous rendez compte qu''il s''agit d''un registre des biens appartenant à la famille Sawyer.'),
 (97001,'C''est plus que je n''espérais. Oui, nous gagnions notre vie en vendant des arcs, des flèches et des chariots. Toujours demandés, et avec du bois sec, nous pouvions retourner un chariot et le remplir entièrement de nos marchandises en une seule journée.$B$BMerci. Ce registre me permettra peut-être de récupérer une partie de nos terres.'),
 (97005,'Mes hommes morts reposeront plus sereinement en sachant qu''il y a un de ces monstres de moins dans le monde. Vous avez bien agi, et vous êtes $gun défenseur:une défenseure; loyal$g:e; et vaillant$g:e; de l''Alliance. Merci.$B$BAllez avec honneur, $n.'),
-(97009,'Une offrande digne.
-
-Des excroissances cruelles (cornes, épines, armure) qui volent en éclats acérés. Même en ruine, elles ont soif de blesser.
-
-Je vais lier ces pointes et les renforcer de mon propre feu runique. Que la Légion sente sa propre force retournée contre elle. Qu''elle sente la peur qu''elle a semée dans le cœur des races mortelles.
-
-Leur douleur est ma raison d''être.'),
-(97010,'Bien frappé. Attaqués d''en haut, ils ont vite cédé, comme prévu.
-
-Vous l''avez mérité. Elle sera bien employée entre vos mains habiles.
-
-Un jour, je marcherai de nouveau aux côtés d''autres. Quand Hyjal sera débarrassé une bonne fois pour toutes de la menace démoniaque. Il y a toujours un autre front, un autre corrupteur à abattre.
-
-Soyez la peur des démons.'),
+(97009,'Une offrande digne.\n\nDes excroissances cruelles (cornes, épines, armure) qui volent en éclats acérés. Même en ruine, elles ont soif de blesser.\n\nJe vais lier ces pointes et les renforcer de mon propre feu runique. Que la Légion sente sa propre force retournée contre elle. Qu''elle sente la peur qu''elle a semée dans le cœur des races mortelles.\n\nLeur douleur est ma raison d''être.'),
+(97010,'Bien frappé. Attaqués d''en haut, ils ont vite cédé, comme prévu.\n\nVous l''avez mérité. Elle sera bien employée entre vos mains habiles.\n\nUn jour, je marcherai de nouveau aux côtés d''autres. Quand Hyjal sera débarrassé une bonne fois pour toutes de la menace démoniaque. Il y a toujours un autre front, un autre corrupteur à abattre.\n\nSoyez la peur des démons.'),
 (97022,'Content que vous soyez arrivé$g:e;, $n. Vous avez beaucoup vu et beaucoup voyagé, et vous êtes maintenant $gprêt:prête; pour la prochaine étape de votre parcours de paladin.'),
-(97047,'<Une vague de soulagement envahit le visage de Wendel.>
-
-Oh, merci ! Merci infiniment, $gl''ami:l''amie; ! Vous m''avez vraiment sauvé la peau.'),
-(97048,'Ah, tu dois être $n. Mathers me dit que vous vous êtes évadés ensemble du camp de Kurzen. Il dit que vous avez fait tomber des têtes, tous les deux. Une belle paire de fines lames que vous faites !
-
-<Le capitaine Aransas marque une pause pour jauger votre réaction.>
-
-Ha har ! Je sais que c''est des bobards, matelot. Mathers est un bon gars, mais la seule lame qu''il soit capable de manier, c''est un couteau de cuisine.
-
-N''empêche, je te remercie d''avoir sauvé un membre de mon équipage. Un bon cuistot n''a pas de prix dans ce métier.'),
-(97049,'Mmm, comme c''est intéressant ! Cela semble avoir une sorte d''effet régénérant, même sur la peau putréfiée. On dirait que la peau paraît moins flétrie, moins vieillie. Évidemment, cela ne change pas sa nature putréfiée, mais c''est tout de même remarquable.
-
-Je dois en informer mes collègues immédiatement !
-
-Ah, oui. Voici vos pièces, maintenant allez-vous-en. J''ai des expériences à mener.
-
-<Le chimiste Fuely fait un geste dédaigneux de la main en retournant à ses expériences.>'),
+(97047,'<Une vague de soulagement envahit le visage de Wendel.>\n\nOh, merci ! Merci infiniment, $gl''ami:l''amie; ! Vous m''avez vraiment sauvé la peau.'),
+(97048,'Ah, tu dois être $n. Mathers me dit que vous vous êtes évadés ensemble du camp de Kurzen. Il dit que vous avez fait tomber des têtes, tous les deux. Une belle paire de fines lames que vous faites !\n\n<Le capitaine Aransas marque une pause pour jauger votre réaction.>\n\nHa har ! Je sais que c''est des bobards, matelot. Mathers est un bon gars, mais la seule lame qu''il soit capable de manier, c''est un couteau de cuisine.\n\nN''empêche, je te remercie d''avoir sauvé un membre de mon équipage. Un bon cuistot n''a pas de prix dans ce métier.'),
+(97049,'Mmm, comme c''est intéressant ! Cela semble avoir une sorte d''effet régénérant, même sur la peau putréfiée. On dirait que la peau paraît moins flétrie, moins vieillie. Évidemment, cela ne change pas sa nature putréfiée, mais c''est tout de même remarquable.\n\nJe dois en informer mes collègues immédiatement !\n\nAh, oui. Voici vos pièces, maintenant allez-vous-en. J''ai des expériences à mener.\n\n<Le chimiste Fuely fait un geste dédaigneux de la main en retournant à ses expériences.>'),
 (97074,'Salutations, $c ! Je suis heureux de voir que vous avez terminé votre formation avec Jartsam. Ça me fait plaisir qu''il vous ait envoyé$g:e; vers moi !'),
-(97119,'Elles sont si petites, mais si délicieuses. Merci pour ça. Je veillerai à les partager !
-
-En échange, j''ai quelque chose pour vous : mes notes de cuisine sur la préparation de la viande de cerf, notre repas le plus courant ici, en altitude.'),
+(97119,'Elles sont si petites, mais si délicieuses. Merci pour ça. Je veillerai à les partager !\n\nEn échange, j''ai quelque chose pour vous : mes notes de cuisine sur la préparation de la viande de cerf, notre repas le plus courant ici, en altitude.'),
 (97130,'Merci de l''avoir récupéré. Lan''dalock et moi débattons depuis longtemps de la nature de la magie du sang des Gurubashi. Un artefact comme celui-ci devrait être inestimable pour nous aider à mieux comprendre cette magie primitive.'),
 (97170,'Bonjour, <Class> ! Je suis heureux de voir que vous avez terminé votre formation avec Randal. Ça me fait plaisir qu''il vous ait envoyé$g:e; vers moi !'),
 (97171,'Excellent, $n ! Je vois que vous avez fait votre choix, et quel beau choix.$B$BJe suis fier de pouvoir vous confier l''un de nos chevaux. Je dois dire que celui que vous avez choisi semble déjà vous apprécier ! J''espère que vous prendrez bien soin de lui, et lui de vous.$B$BRevenez si jamais vous avez besoin de nouveaux fers ! C''est offert par la maison.'),
 (97173,'Excellent travail, $n.$B$BMon collègue et moi avons hâte d''étudier et de répertorier la magie qui imprègne ce totem.'),
-(97174,'Je suis content de vous voir, $n.
-
-Vous êtes venu$g:e; de loin et avez déjà beaucoup accompli, mais la route qui vous attend sera tout de même difficile. Vous affronterez de nombreuses épreuves, et elles ne sont pas un simple exercice : le compagnon que vous cherchez a besoin d''être libéré d''un grand mal. Tout comme nos liens avec le roi-liche ont jadis été brisés, vous serez la force de la vindicte qui brisera les liens de cette noble bête.'),
+(97174,'Je suis content de vous voir, $n.\n\nVous êtes venu$g:e; de loin et avez déjà beaucoup accompli, mais la route qui vous attend sera tout de même difficile. Vous affronterez de nombreuses épreuves, et elles ne sont pas un simple exercice : le compagnon que vous cherchez a besoin d''être libéré d''un grand mal. Tout comme nos liens avec le roi-liche ont jadis été brisés, vous serez la force de la vindicte qui brisera les liens de cette noble bête.'),
 (97175,'Ça fera très bien l''affaire. Laisse-moi maintenant m''assurer d''avoir bien préparé cet encensoir pour tes besoins futurs...'),
-(97176,'Bien joué, $n. Vous portez un lourd fardeau, mais sachez que vous avez libéré ces âmes de leur tourment sans fin.
-
-Vos prochaines étapes feront de nouveau appel au sacrifice et au jugement. J''ai confiance : vous ferez votre devoir.'),
-(97177,'Oui, ça ira. Le sacrifice est toujours un élément essentiel de ce qu''il faut pour être $gun:une; $c, que l''on soit parmi les vivants ou parmi les Réprouvés... mais vous le savez déjà bien.
-
-Maintenant, $n, cet encensoir vous servira de réceptacle pour libérer les esprits torturés qui considéraient jadis Lordaeron comme leur foyer. Les paladins toujours vertueux de la Main d''argent appelleraient cela le jugement. Pour ceux d''entre nous qui ont été forcés d''exister en esclaves sous la poigne glacée de la mort, cela s''appelle la miséricorde.'),
-(97178,'<Ott grogne après que vous lui avez présenté votre requête.>
-
-Je commence à devenir populaire auprès de vous autres paladins, allez savoir pourquoi. Oui, je fabriquerai le caparaçon qu''il vous faut, mais le coût des matériaux sera élevé.
-
-Vous, les paladins, me faites encore honneur en venant me chercher pour cette tâche, et vous avez mon respect pour cela. J''espère pouvoir à la fois être à la hauteur de vos attentes et justifier la dépense.'),
+(97176,'Bien joué, $n. Vous portez un lourd fardeau, mais sachez que vous avez libéré ces âmes de leur tourment sans fin.\n\nVos prochaines étapes feront de nouveau appel au sacrifice et au jugement. J''ai confiance : vous ferez votre devoir.'),
+(97177,'Oui, ça ira. Le sacrifice est toujours un élément essentiel de ce qu''il faut pour être $gun:une; $c, que l''on soit parmi les vivants ou parmi les Réprouvés... mais vous le savez déjà bien.\n\nMaintenant, $n, cet encensoir vous servira de réceptacle pour libérer les esprits torturés qui considéraient jadis Lordaeron comme leur foyer. Les paladins toujours vertueux de la Main d''argent appelleraient cela le jugement. Pour ceux d''entre nous qui ont été forcés d''exister en esclaves sous la poigne glacée de la mort, cela s''appelle la miséricorde.'),
+(97178,'<Ott grogne après que vous lui avez présenté votre requête.>\n\nJe commence à devenir populaire auprès de vous autres paladins, allez savoir pourquoi. Oui, je fabriquerai le caparaçon qu''il vous faut, mais le coût des matériaux sera élevé.\n\nVous, les paladins, me faites encore honneur en venant me chercher pour cette tâche, et vous avez mon respect pour cela. J''espère pouvoir à la fois être à la hauteur de vos attentes et justifier la dépense.'),
 (97183,'Je suis fier de vous, $n. À chaque pas que vous faites, vous poussez notre jeune ordre plus loin vers un avenir solide.$B$BPour votre dernier défi, vous utiliserez ce caparaçon pour harnacher votre destrier. Mais avant cela, vous aurez une ultime épreuve à surmonter.$B$BIl reste aussi un dernier objet à fabriquer avant de commencer, $n. Comparé à ce que vous avez déjà accompli, cette dernière partie devrait être facile...'),
 (97196,'Cela fera parfaitement l''affaire. Nous avons privé nos ennemis d''un outil important, et nous nous sommes dotés d''une arme puissante contre le Fléau.'),
 (97197,'Oh, merci, $n ! J''ai hâte de commencer à étudier cet échantillon !'),
 (97198,'Merci pour vos efforts, $n. Je suis sûr qu''il n''a pas été facile de récupérer ce totem, et le Cercle terrestre vous est redevable.'),
-(97203,'Ah, bonjour, $c. Je suis ravi de voir que vous avez terminé votre formation avec Velma.
-
-Elle a avec ces créatures un don que peu d''autres possèdent. Si vous vous êtes formé$g:e; avec elle, vous n''aurez aucun problème avec nos montures ici, à Brill.'),
+(97203,'Ah, bonjour, $c. Je suis ravi de voir que vous avez terminé votre formation avec Velma.\n\nElle a avec ces créatures un don que peu d''autres possèdent. Si vous vous êtes formé$g:e; avec elle, vous n''aurez aucun problème avec nos montures ici, à Brill.'),
 (97220,'Oh, voyons. Vous croyez qu''on va monter ça nous-mêmes par l''escalier ? Garder les objets de valeur intacts relève de votre responsabilité jusqu''au moment où vous les déposez.'),
 (97222,'Ouais. Il y a une raison pour que ce gond s''ouvre vers l''intérieur, de leur côté : pour que la porte ne soit pas bloquée par des gens qui laissent leurs affaires n''importe où.$B$BConsidérez que nous sommes en relation d''affaires, $C.$B$BNous respectons votre commerce et attendons que vous respectiez le nôtre.'),
 (97223,'Merci, $n. Je suis heureux que nous puissions préserver sa lignée et les élever pour en faire nos alliés. Vous avez rendu un grand service à notre tribu.'),
@@ -3271,11 +2464,7 @@ Elle a avec ces créatures un don que peu d''autres possèdent. Si vous vous êt
 (97263,'Quoi ! Je vais tous les jours à la boîte aux lettres près de la banque pour chercher ce colis ! Cette ville devrait revoir son plan. Pas facile de s''y retrouver, comme au Nid-de-l''Aigle !$B$BVoyons ce que j''ai là... des outils pour sculpter les totems... une hache de rechange... une espèce d''appareil gobelin ? J''ai pas commandé ça ! Ah, je vais juste le renvoyer.$B$BEuh, enfin... je veux dire... merci de m''avoir apporté tout ça. Voici un petit quelque chose pour ta peine.'),
 (97270,'T''as gagné !$B$BMais une seule victoire suffit pas pour devenir grand maître de l''Arène !$B$BFaudra que tu battes TOUS les monstres qui vivent dans l''Arène.'),
 (97275,'Grorru... quoi ?$B$BVous dites que Yelmak a fait cette potion avec de l''herbe-lance et de la massette, sans aucun autre composant ? J''ignorais que les chimistes avaient vraiment besoin de ces plantes ordinaires qu''on voit tous les jours.$B$BIl a peut-être raison. Je passe peut-être à côté de beaucoup de choses en me jetant d''abord sur la flore la plus rare et la moins étudiée.$B$BDrakath, choisissez l''une de ces potions que j''ai préparées tout à l''heure. Merci d''avoir pris le temps de passer à notre boutique.'),
-(97277,'Oui, ça m''étonne pas d''apprendre que ce léopard des neiges se régalait du sanglier qu''on s''apprêtait à faire rôtir !
-
-Goz aura un souci de moins maintenant que t''as rapporté son journal de bord. Il pourra peut-être enfin consacrer toute son énergie à se remettre sur pied.
-
-Merci, $n. Prends un petit quelque chose en gage de ma gratitude, pour avoir fait le trajet et pour avoir protégé les collines.'),
+(97277,'Oui, ça m''étonne pas d''apprendre que ce léopard des neiges se régalait du sanglier qu''on s''apprêtait à faire rôtir !\n\nGoz aura un souci de moins maintenant que t''as rapporté son journal de bord. Il pourra peut-être enfin consacrer toute son énergie à se remettre sur pied.\n\nMerci, $n. Prends un petit quelque chose en gage de ma gratitude, pour avoir fait le trajet et pour avoir protégé les collines.'),
 (97279,'Merci d''avoir rapporté ces armes, $n. Je vais me mettre à les réparer pour la prochaine vague de recrues.'),
 (97281,'Ouah, où est-ce que t''as trouvé un truc aussi chouette ? Tu sais, ça me rappelle l''autre truc que mon patron Gazlowe me disait toujours...'),
 (97282,'Hé, merci, l''ami ! Tu m''as vraiment beaucoup aidé, et je t''en suis reconnaissant.$B$BEspérons que j''arriverai à recharger tout ça avec ces organes. Je parie que ça fera réfléchir à deux fois ces maudites harpies avant d''attaquer de nouveau ma caravane. J''espère vraiment que ça va marcher.$B$BDe toute façon, t''as rempli ta part du marché. Prends ça pour ta peine.'),
@@ -3286,81 +2475,27 @@ Merci, $n. Prends un petit quelque chose en gage de ma gratitude, pour avoir fai
 (97292,'Excellent. Laissons sa chair mijoter un moment. Laissons-lui le temps de s''habituer à son nouveau foyer.$B$BJe n''ai plus besoin de ce misérable pour l''instant, mais nous garderons un œil sur lui. J''ai de grands projets pour l''avenir d''Othmar.'),
 (97319,'Avec le recul, venir ici était sans doute une mauvaise idée.'),
 (97327,'Vous vous êtes montré:e; un allié loyal en temps de conflit. Même s''il y aura des larmes, les habitants d''Ursolan seront reconnaissants pour ces souvenirs.'),
-(97328,'Tu dis que tout ça est tombé d''un zeppelin écrasé au nord de la jungle, et que les trolls Scalp-rouge avaient mis la main dessus ? C''était censé arriver au port de Mèche-poudre il y a SIX SEMAINES ! On avait même passé un accord avec Grom''gol pour utiliser leur tour de zeppelin pour une expédition express !
-
-Je me demandais pourquoi Whizzbuzz m''envoyait des lettres sarcastiques. On n''aurait jamais dû laisser Zimmix prendre les commandes après ce qui s''est passé la dernière fois.
-
-Super. Vraiment super. Prends ça et va-t''en, j''ai des déclarations d''assurance à remplir.'),
-(97329,'C''est la clé ?
-
-<Zimmix se jette contre l''avant de sa cage et essaie à plusieurs reprises de vous arracher la clé.>
-
-Donne-la-moi !'),
+(97328,'Tu dis que tout ça est tombé d''un zeppelin écrasé au nord de la jungle, et que les trolls Scalp-rouge avaient mis la main dessus ? C''était censé arriver au port de Mèche-poudre il y a SIX SEMAINES ! On avait même passé un accord avec Grom''gol pour utiliser leur tour de zeppelin pour une expédition express !\n\nJe me demandais pourquoi Whizzbuzz m''envoyait des lettres sarcastiques. On n''aurait jamais dû laisser Zimmix prendre les commandes après ce qui s''est passé la dernière fois.\n\nSuper. Vraiment super. Prends ça et va-t''en, j''ai des déclarations d''assurance à remplir.'),
+(97329,'C''est la clé ?\n\n<Zimmix se jette contre l''avant de sa cage et essaie à plusieurs reprises de vous arracher la clé.>\n\nDonne-la-moi !'),
 (97331,'Oh, mon or. C''est TOI qui as sauvé Zimmix ?$B$BTu ne pouvais pas tomber plus mal. On venait de porter un toast pour fêter le fait qu''il ne nous casserait plus les pieds, et on a une autre livraison cruciale qui arrive et qui n''a encore été confiée à personne. Bien sûr, il essaie déjà de se l''approprier et, bien sûr, je dois m''y opposer, sinon on risque une autre de ses grosses bourdes !$B$BUn conseil : si tu vois un gobelin enfermé dans une cage, il l''a sans doute mérité. La prochaine fois, laisse-le là.'),
-(97332,'Hein ? Qu''est-ce que t''as pour moi ?
-
-<Whizzbuzz jette un œil dans la caisse et son visage s''illumine aussitôt de surprise.>
-
-Regarde-moi ça ! Lozgil a fini par s''exécuter. Il a juste fallu une lettre cinglante et payer le coursier pour qu''il le menace, histoire de faire passer le message. Je me demande quelle sera son excuse. Le capitaine du navire s''est fait capturer ? Un zeppelin s''est écrasé ?
-
-Haha, tu imagines ? On n''a même pas de tour de zeppelin par ici !
-
-T''as l''air d''en avoir bavé pour livrer ça, alors voilà une récompense.'),
+(97332,'Hein ? Qu''est-ce que t''as pour moi ?\n\n<Whizzbuzz jette un œil dans la caisse et son visage s''illumine aussitôt de surprise.>\n\nRegarde-moi ça ! Lozgil a fini par s''exécuter. Il a juste fallu une lettre cinglante et payer le coursier pour qu''il le menace, histoire de faire passer le message. Je me demande quelle sera son excuse. Le capitaine du navire s''est fait capturer ? Un zeppelin s''est écrasé ?\n\nHaha, tu imagines ? On n''a même pas de tour de zeppelin par ici !\n\nT''as l''air d''en avoir bavé pour livrer ça, alors voilà une récompense.'),
 (97386,'Bien joué, $n. Merci.'),
-(97405,'C''est fait ? Pfiou, j''espère bien. Je crois que Gnaz ne se rend pas compte que si on énerve assez les ogres, ils vont monter jusqu''ici et mettre en pièces son petit bolide de course !
-
-Merci, je peux enfin pousser un soupir de soulagement.
-
-<Et Knaz pousse effectivement un soupir de soulagement.>'),
+(97405,'C''est fait ? Pfiou, j''espère bien. Je crois que Gnaz ne se rend pas compte que si on énerve assez les ogres, ils vont monter jusqu''ici et mettre en pièces son petit bolide de course !\n\nMerci, je peux enfin pousser un soupir de soulagement.\n\n<Et Knaz pousse effectivement un soupir de soulagement.>'),
 (97413,'Cette malédiction s''est abattue sur nous pour un simple médaillon. Le seigneur Valthalak sait vraiment garder rancune.$B$BNous nous efforcerons de trouver les morceaux restants, avant que je connaisse une fin prématurée, j''espère. Mais d''abord, voyons votre récompense.'),
-(97453,'Ah, j''aurais dû me douter que le petit Gemmy essaierait de convaincre quelqu''un de l''aider.
-
-Malheureusement, il l''a échappé belle la dernière fois qu''il est sorti, et je ne sais même pas ce qui peut encore rôder là-dehors.
-
-Non, il ne mettra plus un pied au-delà de ces portes avant une dizaine d''années. En fait, dès que son père sera revenu de Baie-du-Butin, il repartira directement à Durotar.
-
-Tu n''as pas à lui annoncer la nouvelle, je m''en charge.'),
-(97490,'T''as eu Grêlerance ! Bon, voyons voir cette... mousse.
-
-Ce truc est pas mal du tout, maintenant que je l''ai sous le nez. C''est plus froid qu''une poignée de neige, mais ça fond pas !
-
-Faut que j''essaie ça...
-
-Merci, mon pote.'),
+(97453,'Ah, j''aurais dû me douter que le petit Gemmy essaierait de convaincre quelqu''un de l''aider.\n\nMalheureusement, il l''a échappé belle la dernière fois qu''il est sorti, et je ne sais même pas ce qui peut encore rôder là-dehors.\n\nNon, il ne mettra plus un pied au-delà de ces portes avant une dizaine d''années. En fait, dès que son père sera revenu de Baie-du-Butin, il repartira directement à Durotar.\n\nTu n''as pas à lui annoncer la nouvelle, je m''en charge.'),
+(97490,'T''as eu Grêlerance ! Bon, voyons voir cette... mousse.\n\nCe truc est pas mal du tout, maintenant que je l''ai sous le nez. C''est plus froid qu''une poignée de neige, mais ça fond pas !\n\nFaut que j''essaie ça...\n\nMerci, mon pote.'),
 (97530,'Bien joué, $n. Merci.'),
-(97534,'Belle récolte, pied-de-sable. Je vais les passer au concasseur et à la trieuse pour les sortir de nos étagères en vitesse !
-
-Tiens, prends un peu d''argent, va te payer un verre.'),
-(97536,'Comment vont tes mains ? Tu sens encore tes doigts ?
-
-T''en fais pas, ça devrait vite passer. Maintenant, on peut les observer à distance raisonnable !
-
-Merci, $n.'),
+(97534,'Belle récolte, pied-de-sable. Je vais les passer au concasseur et à la trieuse pour les sortir de nos étagères en vitesse !\n\nTiens, prends un peu d''argent, va te payer un verre.'),
+(97536,'Comment vont tes mains ? Tu sens encore tes doigts ?\n\nT''en fais pas, ça devrait vite passer. Maintenant, on peut les observer à distance raisonnable !\n\nMerci, $n.'),
 (97538,'Ah, merci, $n.$B$BCela compte beaucoup pour moi que vous soyez allé:e; jusque là-bas pour ce qui doit sembler une lubie bien futile de vieux tauren, mais grâce à votre gentillesse, j''aurai assez de pigment pour le reste de la saison.$B$BMerci de soutenir mon gagne-pain. Je m''efforcerai de créer quelque chose de magnifique avec les pigments que vous m''avez apportés.'),
 (97539,'Splendide fil d''araignée. Quand on vous recoud, une petite infection est le... cadet de vos soucis.$B$BHum, excusez-moi encore une fois. Humour de médecin.$B$BMerci d''aider l''infirmerie, $n. Si seulement on pouvait recevoir ce genre d''aide plus souvent.'),
 (97540,'Continuons jusqu''à Torta.'),
 (97583,'<Le limon frémit d''une énergie nouvelle. Il semble vouloir vous suivre, maintenant qu''il vous associe à de la nourriture.>'),
-(97617,'Fantastique ! C''est largement assez pour plaider en faveur du retour d''équipes dans les Terres ingrates. Je sais que tout le monde a les yeux rivés sur Uldaman, mais on ne peut pas laisser ça nous détourner de toutes les découvertes qui nous attendent forcément partout dans les plaines.
-
-J''imagine que vous avez fait fuir ceux, ou ce, qui avaient pris ces lieux, hein ? Je l''espère bien, sinon le patron va me passer un savon pour avoir menti sur leur sécurité...'),
-(97663,'Mes provisions ! Et avez-vous réussi à...
-
-<Mus''hale trouve le parchemin griffonné dès qu''il ouvre le sac de provisions.>
-
-Votre aide est très appréciée, $n. Avec mes affaires et de quoi étudier, j''ai largement de quoi passer le temps pendant ma convalescence. Et je peux me permettre de dormir dans la hutte cette nuit.
-
-Adieu, $gmon ami:mon amie;.'),
+(97617,'Fantastique ! C''est largement assez pour plaider en faveur du retour d''équipes dans les Terres ingrates. Je sais que tout le monde a les yeux rivés sur Uldaman, mais on ne peut pas laisser ça nous détourner de toutes les découvertes qui nous attendent forcément partout dans les plaines.\n\nJ''imagine que vous avez fait fuir ceux, ou ce, qui avaient pris ces lieux, hein ? Je l''espère bien, sinon le patron va me passer un savon pour avoir menti sur leur sécurité...'),
+(97663,'Mes provisions ! Et avez-vous réussi à...\n\n<Mus''hale trouve le parchemin griffonné dès qu''il ouvre le sac de provisions.>\n\nVotre aide est très appréciée, $n. Avec mes affaires et de quoi étudier, j''ai largement de quoi passer le temps pendant ma convalescence. Et je peux me permettre de dormir dans la hutte cette nuit.\n\nAdieu, $gmon ami:mon amie;.'),
 (97821,'<Dorgaron fait un bond de côté quand vous surgissez apparemment de nulle part pour tendre l''artefact à l''archéologue.>$B$BOuah ! D''où vous sortez, vous ?$B$B<Son attention se porte aussitôt sur l''artefact et il change de position pour l''examiner sous différents angles.>$B$BOù dans les Terres ingrates avez-vous trouvé ça ? Quelle incroyable trouvaille, que je vais consigner dans les registres sur-le-champ. Pourquoi ne l''emporteriez-vous pas dans vos aventures ? Un jour, vous pourrez l''ajouter à un musée.'),
-(97884,'Merci, $c. Je doute fort que j''aurais survécu au voyage ou à la destination, vu l''état dans lequel vous dites que se trouve Clairbois.
-
-Ce tome est exactement ce qu''il me fallait. Je suis heureux de dire que toutes les pages y sont, en plus.
-
-Peut-être pourrai-je apprendre un nouveau métier dans la non-vie. Cela me donnerait au moins un savoir-faire à perfectionner pour le reste de ma non-existence.'),
-(97891,'Ah, merveilleux ! J''attendais l''arrivée de la potion d''Alessandro. Les six dernières qu''il m''a envoyées se sont déstabilisées en route, mais vous arrivez juste à temps !
-
-Tenez, prenez ceci pour votre peine. Ce sera tout pour l''instant, à moins que vous n''ayez d''autres affaires avec moi ?
-
-Sinon, retirez-vous, que je puisse poursuivre mes expériences sans être dérangé.'),
+(97884,'Merci, $c. Je doute fort que j''aurais survécu au voyage ou à la destination, vu l''état dans lequel vous dites que se trouve Clairbois.\n\nCe tome est exactement ce qu''il me fallait. Je suis heureux de dire que toutes les pages y sont, en plus.\n\nPeut-être pourrai-je apprendre un nouveau métier dans la non-vie. Cela me donnerait au moins un savoir-faire à perfectionner pour le reste de ma non-existence.'),
+(97891,'Ah, merveilleux ! J''attendais l''arrivée de la potion d''Alessandro. Les six dernières qu''il m''a envoyées se sont déstabilisées en route, mais vous arrivez juste à temps !\n\nTenez, prenez ceci pour votre peine. Ce sera tout pour l''instant, à moins que vous n''ayez d''autres affaires avec moi ?\n\nSinon, retirez-vous, que je puisse poursuivre mes expériences sans être dérangé.'),
 (97894,'C''est le vieux Borgy qui vous envoie ? Il veille toujours sur moi.$B$BUne paire de bras en plus nous serait bien utile ici. Les affaires sont quasiment à l''arrêt depuis la récente tragédie, et je crois que vous pourriez aider à remettre les choses en ordre.'),
 (97899,'Et voilà, les instructions pour votre propre puits de mana. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BUn camp n''est pas complet sans feu de camp. Il vous en faudra un comme base de votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Allez voir quelqu''un qui pourra vous former à la cuisine si vous n''en avez pas encore appris les bases.'),
 (97900,'Et voilà, vous pouvez désormais fabriquer votre propre meule à aiguiser. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
@@ -3373,15 +2508,9 @@ Sinon, retirez-vous, que je puisse poursuivre mes expériences sans être déran
 (97907,'Et voilà, vous pouvez désormais fabriquer votre propre magnétite. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
 (97908,'Et voilà, vous pouvez désormais fabriquer votre propre chaise de camp. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
 (97914,'<Baros ouvre la lettre et commence à la lire, son sourire s''effaçant.>'),
-(97919,'Et voilà, vous pouvez désormais fabriquer votre propre trousse de premiers soins. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.
-
-Oh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
-(97920,'Et voilà, vous pouvez désormais fabriquer votre propre bocal à poissons. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.
-
-Oh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
-(97922,'Et voilà, votre propre tente de camp. La plupart des gens n''aiment pas trop qu''on monte des tentes au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.
-
-Oh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
+(97919,'Et voilà, vous pouvez désormais fabriquer votre propre trousse de premiers soins. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.\n\nOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
+(97920,'Et voilà, vous pouvez désormais fabriquer votre propre bocal à poissons. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.\n\nOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
+(97922,'Et voilà, votre propre tente de camp. La plupart des gens n''aiment pas trop qu''on monte des tentes au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.\n\nOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
 (97924,'Et voilà, vous pouvez désormais fabriquer votre propre chaise de camp. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
 (97926,'Triste nouvelle, en effet. Je vous remercie tout de même d''avoir fait le voyage.$B$BHurlevent comme Darnassus refusant de nous venir en aide, il semble que le sort d''Auberdine ne dépende que de nous.'),
 (97927,'Et voilà, vous pouvez désormais fabriquer votre propre puits de mana. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
@@ -3402,20 +2531,14 @@ Oh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en f
 (97946,'Et voilà, votre propre tente de camp. La plupart des gens n''aiment pas trop qu''on monte des tentes au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
 (97948,'Et voilà, vous pouvez désormais fabriquer votre propre magnétite. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
 (97949,'Et voilà, vous pouvez désormais fabriquer votre propre chaise de camp. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
-(97958,'Et voilà, votre propre tente de camp. La plupart des gens n''aiment pas trop qu''on monte des tentes au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.
-
-Oh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
+(97958,'Et voilà, votre propre tente de camp. La plupart des gens n''aiment pas trop qu''on monte des tentes au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.\n\nOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
 (97959,'Et voilà, vous pouvez désormais fabriquer votre propre magnétite. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.$B$BOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
-(97972,'Et voilà, vous pouvez désormais fabriquer votre propre bannière de ralliement. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.
-
-Oh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
+(97972,'Et voilà, vous pouvez désormais fabriquer votre propre bannière de ralliement. La plupart des gens n''aiment pas trop qu''on installe des camps au centre de la ville, alors il faudra aller en pleine nature si vous voulez l''essayer.\n\nOh, et souvenez-vous : un camp n''est pas complet sans feu de camp. Il vous en faudra un avant d''installer votre camp. La plupart des cuisiniers peuvent vous apprendre à faire un feu. Si ce n''est pas déjà fait, vous devriez aller voir quelqu''un qui pourra vous former aux arts culinaires pour en apprendre les bases.'),
 (97977,'Oh, c''est encore pire que je ne le pensais.$B$BCes gravures nous apprennent que les Pins-tordus ont commencé à faire des cauchemars où une grande ombre les anéantissait. Bientôt, cette peur s''est muée en rage, et l''ombre a pris les traits de leurs anciens amis elfes. Avoir conscience que son propre esprit vous échappe...$B$BNotre seul espoir est que cela nous aide à mieux comprendre ce qui se passe sur Teldrassil. Merci pour votre aide, $n.'),
 (97979,'Vous avez vu ce que notre déesse nous offre. Faites-en bon usage, et elle ne vous abandonnera jamais.'),
 (97985,'Excellent ! J''ai du mal à contenir mon excitation. Oh, et le cœur a encore des impulsions électriques ? Impressionnant. Je n''aurai pas besoin de le ranimer par une décharge, alors !$B$BCe cœur sera un merveilleux ajout à l''abomination, et il semble bien avoir la taille prévue, si ces notes sont exactes.$B$BAh, j''adore quand un plan se déroule sans accroc.'),
 (98013,'Ne vous tourmentez pas, jeune :amie;. Piller son propre foyer pour un sombre maître...$B$BC''est impardonnable.'),
-(98021,'Ça fait des mois que je supplie Hurlevent de m''aider, et il m''envoie un elfe maigrichon ? Bon, faute de grives, on mange des merles, j''imagine.
-
-Bienvenue en Marche de l''Ouest, $c. Voyons si on peut vous mettre au travail.'),
+(98021,'Ça fait des mois que je supplie Hurlevent de m''aider, et il m''envoie un elfe maigrichon ? Bon, faute de grives, on mange des merles, j''imagine.\n\nBienvenue en Marche de l''Ouest, $c. Voyons si on peut vous mettre au travail.'),
 (98025,'C''est bon de savoir que ce problème est réglé, mais cela m''attriste que nous n''ayons pu trouver une autre solution. Jai''vhanel était un peu la gardienne de cette région depuis un bon moment, et je ne sais pas ce qui a pu la faire sombrer dans la folie.$B$BQuoi qu''il en soit, merci pour vos services aujourd''hui, $C. Les routes d''Auberdine sont de nouveau sûres.'),
 (98027,'Bien joué, $n. Merci.'),
 (98028,'<Onu semble surpris, ou aussi surpris qu''un ancien peut le paraître.>$B$BDes escaliers qui descendent à Mathystra ? Se pourrait-il que...$B$B<Onu secoue la tête.>$B$BJe dois en discuter avec les autres. Pour l''instant, sachez que c''est une bonne chose que vous l''ayez découvert avant les nagas... ou leurs alliés cultistes.$B$BJe vous en prie, acceptez ceci en remerciement de vos efforts. Vaincre un gardien élémentaire n''est pas un mince exploit.'),
@@ -3429,26 +2552,16 @@ Bienvenue en Marche de l''Ouest, $c. Voyons si on peut vous mettre au travail.')
 (98071,'Bien joué, $n. Merci.'),
 (98072,'Vous êtes  vrai talent:un vrai talent; naturel ! Dites, si un jour vous décidez de faire une pause dans votre vie d''aventure, revenez voir votre copain James. Je vous mettrai tout de suite au travail !$B$BCela dit, vous serez encore plus $gvieux:vieille; d''ici là, j''imagine. Tant pis !'),
 (98093,'Merci de m''avoir aidé, $n. Je dirai au camp Taurajo que vous avez réussi à me secourir. J''ai eu tellement de chance que vous m''aidiez, j''aurais pu rester coincé là toute la journée !$B$BC''est tout ce que je peux vous donner, mais j''espère que ça vous sera utile.$B$BJe m''en irai dès que j''aurai prudemment redescendu.'),
-(98094,'Charmant. Un nouveau visage pour le travail sur le terrain.
-
-Bon, voyons ce que vous avez.'),
+(98094,'Charmant. Un nouveau visage pour le travail sur le terrain.\n\nBon, voyons ce que vous avez.'),
 (98155,'Merci, $n ! Ces peaux sont en parfait état. Je n''imagine pas qu''il ait été facile d''en obtenir autant, mais je vous suis très reconnaissant de votre travail.'),
 (98156,'Ça vient de notre sœur ? Nous n''avions pas eu de ses nouvelles depuis un moment. J''espère qu''elle va bien.$B$BMa parole, ces peaux ont une si belle couleur de fourrure ! Kelly et moi veillerons à en faire bon usage.$B$BMerci d''avoir fait ce long voyage. C''est bon de savoir que Kristy va toujours bien et qu''elle pense à nous.'),
 (98166,'Excellent, $n ! Je vois que vous avez fait votre choix, et quel beau choix.$B$BJe suis fier de pouvoir vous confier l''un de nos chevaux. Je dois dire que celui que vous avez choisi semble déjà vous apprécier ! J''espère que vous prendrez bien soin de lui, et lui de vous.$B$BRevenez si jamais vous avez besoin de nouveaux fers ! C''est offert par la maison.'),
 (98189,'Vous avez réussi à le reprendre à ces monstres ! Il ne reste plus beaucoup d''objets ayant appartenu au défunt roi.'),
 (98190,'Vous avez ma gratitude pour l''avoir récupéré. Je suis soulagé qu''il ne soit pas tombé entre de mauvaises mains.'),
 (98191,'Par la Lumière... on dirait tout à fait son fils...$B$B<Le seigneur Grayson Brisombre marque une pause.> Cette statuette a bien été bénie. Son lien avec Terenas, le fait qu''elle ait survécu à ce que ce monstre lui a fait... elle recèle un grand pouvoir pour ceux qui croient en sa force.$B$BMieux vaut la garder ici pour l''instant, sous la garde de l''ordre des paladins. Nous méditerons à son sujet pour en apprendre davantage sur ses dons, et peut-être nous aidera-t-elle dans les temps sombres à venir.$B$BMerci, $c. Que la Lumière vous bénisse.'),
-(98192,'Ça bon ! Toi avoir bonnes peaux à écailles. Nous pas en manquer bientôt.
-
-Dernière fois nous en manquer, nous pas avoir assez pour couvrir un ogre. Beaucoup de nous pas avoir couverture alors.
-
-Amis orcs pas aimer ça. Eux le dire, très beaucoup, énormément.'),
+(98192,'Ça bon ! Toi avoir bonnes peaux à écailles. Nous pas en manquer bientôt.\n\nDernière fois nous en manquer, nous pas avoir assez pour couvrir un ogre. Beaucoup de nous pas avoir couverture alors.\n\nAmis orcs pas aimer ça. Eux le dire, très beaucoup, énormément.'),
 (98197,'Ah ! Un peu humide, mais rien que quelques jours au soleil ne puissent arranger.$B$BMerci, $C. Ça fait du bien de ne pas dépendre uniquement des cargaisons de Theramore ou d''Auberdine, pour une fois !'),
-(98203,'Ça être celui-là. Un spectacle affreux.
-
-Œufs d''araignée, asticots, rien de tout ça on veut dans notre village.
-
-Vas-y, avec la protection des loas. Les Vengebroches te remercient pour la chasse aux nuisibles.'),
+(98203,'Ça être celui-là. Un spectacle affreux.\n\nŒufs d''araignée, asticots, rien de tout ça on veut dans notre village.\n\nVas-y, avec la protection des loas. Les Vengebroches te remercient pour la chasse aux nuisibles.'),
 (98208,'Elle a survécu ! Oh, loué soit Élune !$B$BMille mercis, $N. Si vous le voulez bien, j''ai encore une faveur à vous demander...'),
 (98209,'Le Nord''el a survécu ? C''est impossible... après toutes ces années !$B$BNotre déesse est vraiment merveilleuse !$B$BMerci de l''avoir apporté ici. C''est une lumière rare dans les temps sombres que nous traversons, et le symbole non seulement de la grâce d''Élune, mais aussi de la volonté tenace de notre peuple de persévérer sans notre immortalité.$B$BJe veillerai à ce qu''il soit transporté en sécurité jusqu''à Darnassus, pour y être cultivé comme il se doit.'),
 (98216,'Regardez ça : vous voyez comme la pierre de Goaz se met à briller près de la clé de voûte ? J''arrive presque à distinguer d''autres mots...$B$BNous devons encore en apprendre davantage sur ce Goaz. J''ai l''impression que nous ne voyons que la partie émergée de l''iceberg d''une découverte énorme !'),
@@ -3456,13 +2569,7 @@ Vas-y, avec la protection des loas. Les Vengebroches te remercient pour la chass
 (98221,'Forgefer aussi ? Nek''rosh a assurément l''ambition de son père !$B$BCe qui lui manque, bien sûr, c''est l''armée de drakes rouges asservis qui s''est montrée si dévastatrice pendant la guerre. Il a tenté un coup, c''est certain, et il le paiera cher.'),
 (98223,'Bien joué, $n. Merci.'),
 (98230,'Si t''es là pour aider, je dirai pas non. L''aide est sacrément difficile à trouver ces temps-ci.'),
-(98233,'Par la Lumière, ça sent horriblement mauvais ! Je ne sais pas du tout comment je vais faire partir cette odeur infecte de la lame.
-
-Oh, génial. Voilà que j''ai mis de la vase partout sur moi aussi.
-
-Enfin, merci d''avoir récupéré mon épée, $n. Je m''efforcerai de vous rendre la pareille un jour.
-
-De préférence quand je sentirai meilleur qu''aujourd''hui.'),
+(98233,'Par la Lumière, ça sent horriblement mauvais ! Je ne sais pas du tout comment je vais faire partir cette odeur infecte de la lame.\n\nOh, génial. Voilà que j''ai mis de la vase partout sur moi aussi.\n\nEnfin, merci d''avoir récupéré mon épée, $n. Je m''efforcerai de vous rendre la pareille un jour.\n\nDe préférence quand je sentirai meilleur qu''aujourd''hui.'),
 (98240,'Elles sont parfaites. Merci d''avoir fait le voyage.'),
 (98245,'Ça fera un bel ensemble d''alênes. Merci.'),
 (98247,'Bien joué, $n. Merci.'),
@@ -3482,13 +2589,9 @@ De préférence quand je sentirai meilleur qu''aujourd''hui.'),
 (98313,'Ça alors...$B$BIl y a beaucoup de choses à examiner ! Très excitant, cela dit. TRÈS excitant !$B$BIl me faudra du temps rien que pour établir un plan à ce sujet. Revenez plus tard et je pourrai vous donner les dernières nouvelles. Pour l''instant, acceptez les remerciements de la Ligue des explorateurs.'),
 (98319,'Ah, l''imbécile...$B$BMerci pour ton aide, $n. On dirait qu''on a notre rapport.'),
 (98321,'Voilà qui est mieux ! Avec ces cargaisons, on va remettre la forge en marche en un rien de temps !'),
-(98322,'C''est le vieux Whitebeard qui t''envoie, hein ?
-
-J''ai bien reçu son rapport. Toute cette situation, c''est un vrai bazar !'),
+(98322,'C''est le vieux Whitebeard qui t''envoie, hein ?\n\nJ''ai bien reçu son rapport. Toute cette situation, c''est un vrai bazar !'),
 (98323,'Complètement envahi ? Pourquoi est-ce que ça ne m''étonne pas.$B$BBon, ça ira dans le rapport aussi.$B$B<Senir glisse la lettre de Gretchen dans sa pile de notes.>'),
-(98325,'<Le seigneur de guerre Goretooth sourit.>
-
-Tu as tes ordres.'),
+(98325,'<Le seigneur de guerre Goretooth sourit.>\n\nTu as tes ordres.'),
 (98326,'Tu me sauves la vie, $n !$B$BMon mari en rirait, mais je ne supportais pas l''idée de lui dire qu''il doit passer une nuit de plus sur le lac. Maintenant, on pourra peut-être profiter d''un vrai festin.'),
 (98372,'Le guet de nuit mort étendu devant vous est couvert de profondes entailles et coupures. Il est clair qu''il a été déchiqueté par une sorte de grande bête.$B$BVous remarquez que le cadavre tient une torche éteinte. Vous vous penchez et l''arrachez de ses doigts raidis. Elle pourrait vous être utile au cours de vos voyages dans le bois de la Pénombre et au-delà, pour révéler ce que cachent les ténèbres.'),
 (98387,'Excellent travail, $n. Coupés de leurs alliés des steppes Ardentes, les orcs Rochenoire n''auront aucun espoir de garder leur position ici sans ravitaillement.'),
@@ -3502,11 +2605,7 @@ Tu as tes ordres.'),
 (98403,'J''aurais dû savoir qu''on s''en servait pour pervertir les araignées de cette terre.$B$BJ''ai entendu murmurer que cette substance était la source d''une grande partie de la corruption qui nous accable. Même si ce n''est pas l''original, c''est un échantillon plus ancien qui pourrait nous en apprendre plus que ce que nous avons obtenu jusqu''ici.$B$BNormalement, je vous demanderais de l''envoyer à Darnassus pour l''étudier. Mais mieux vaut garder cela secret pour le moment, sinon Dolanaar ne retrouvera jamais sa réputation.$B$BJe compte sur vous pour en faire autant.'),
 (98417,'Merci, $n.'),
 (98418,'Merci, $n.'),
-(98423,'Ah oui, mon ancêtre Madoran fut le premier roi Barbe-de-bronze de Forgefer après la grande guerre civile entre les clans Marteau-hardi, Barbe-de-bronze et Sombrefer. Ce traité a été rédigé pour officialiser la fin des hostilités et les conditions de paix après que les Barbe-de-bronze ont remporté la montagne.
-
-Comme vous le voyez, les Marteaux-hardis et les Barbe-de-bronze l''ont signé... et les Sombrefer non.
-
-Merci de l''avoir récupéré et de me l''avoir apporté, $c.'),
+(98423,'Ah oui, mon ancêtre Madoran fut le premier roi Barbe-de-bronze de Forgefer après la grande guerre civile entre les clans Marteau-hardi, Barbe-de-bronze et Sombrefer. Ce traité a été rédigé pour officialiser la fin des hostilités et les conditions de paix après que les Barbe-de-bronze ont remporté la montagne.\n\nComme vous le voyez, les Marteaux-hardis et les Barbe-de-bronze l''ont signé... et les Sombrefer non.\n\nMerci de l''avoir récupéré et de me l''avoir apporté, $c.'),
 (98430,'Je suis soulagé que le grand-marcheur Sabot-tempête aille bien. C''est mon éclaireur le plus fiable, et sa mission est de la plus haute importance.$B$BJe vous en prie, acceptez mes remerciements et mon hospitalité pour avoir risqué votre vie afin de sauver la sienne. Vous avez rendu à notre peuple un service plus grand que vous ne le pensez.$B$BJe vous encourage à explorer notre grande cité pendant votre séjour. C''est un lieu sûr, et vous trouverez sur ses pitons bien des gens qui pourront vous aider dans vos propres voyages.$B$BIsh-ne-alo por-ah.'),
 (98459,'<Bart déballe le cadeau.>$B$BMais quel bon à rien, ce fils de...$B$BEst-ce qu''il t''a seulement dit que c''est LUI qui triche au poker ?! J''ai gagné assez d''argent pour acheter la Vertu de la Vierge seulement après qu''on l''a viré de notre cercle de poker !$B$BJe te jure, la prochaine fois que je vois ce gaspillage d''eau de mer...$B$BDésolé, désolé. Je ne devrais pas m''en prendre au messager. Au nom de l''équipage de la Vertu de la Vierge, le plus beau navire de la Grande mer, bienvenue à Port-de-Menethil !'),
 (98461,'<Tarrel lit le mot.>$B$BOh... oh là là. Pauvre Hollee.$B$BElle a toujours eu un petit faible pour moi. Et, à vrai dire, il fut un temps où j''aurais partagé ses sentiments. Mais je suis marié. Heureux en ménage !$B$BJe crois que le mieux, c''est de ne pas répondre. Je ne sais pas comment la décevoir en douceur, et j''ai des soucis bien plus pressants ici ! Ma femme a disparu !'),
@@ -3541,16 +2640,10 @@ Merci de l''avoir récupéré et de me l''avoir apporté, $c.'),
 (99160,'J''aurais aimé que nous puissions simplement les apaiser. Malheureusement, c''était au-delà de mes connaissances, et ils étaient trop dangereux pour être laissés libres.'),
 (99161,'Que la Lumière vous bénisse, $c. Vos efforts rendent cette région bien plus sûre et éviteront, je l''espère, des morts inutiles.'),
 (99162,'Les montagnards gravent leur nom sur la crosse de leur fusil. Ça permet de les identifier s''il leur arrive quelque chose. Je vais les renvoyer à Forgefer : là-bas, quelqu''un les remettra aux familles.'),
-(99187,'C''est fait. Je sens déjà se relâcher les chaînes qui me lient à cette existence. Même si je suis maintenant en paix, je sens qu''il me reste peut-être une raison de m''attarder ici... du moins pour un temps.
-
-Vous avez ma gratitude, $n. De mon vivant, je vous aurais peut-être appelé$g:e; ennemi$g:e;, mais dans la mort, je vous appelle « $gfrère:sœur; ».'),
+(99187,'C''est fait. Je sens déjà se relâcher les chaînes qui me lient à cette existence. Même si je suis maintenant en paix, je sens qu''il me reste peut-être une raison de m''attarder ici... du moins pour un temps.\n\nVous avez ma gratitude, $n. De mon vivant, je vous aurais peut-être appelé$g:e; ennemi$g:e;, mais dans la mort, je vous appelle « $gfrère:sœur; ».'),
 (99192,'Splendide ! $n, nous vous remercions pour votre généreux don !'),
 (99193,'Merveilleux ! Nous vous remercions pour votre généreux don, $n !'),
-(99194,'Fantastique, ils seront utilisés tout de suite, je vous l''assure. Merci encore pour votre aide ! Nous serions vraiment perdus sans vous.
-
-Vu tous les dons que vous avez faits, je traiterai volontiers tous les dons d''étoffe runique supplémentaires que vous voudrez faire à l''avenir.
-
-Venez simplement me voir, et je veillerai personnellement à ce que vos bonnes actions ne passent pas inaperçues !'),
+(99194,'Fantastique, ils seront utilisés tout de suite, je vous l''assure. Merci encore pour votre aide ! Nous serions vraiment perdus sans vous.\n\nVu tous les dons que vous avez faits, je traiterai volontiers tous les dons d''étoffe runique supplémentaires que vous voudrez faire à l''avenir.\n\nVenez simplement me voir, et je veillerai personnellement à ce que vos bonnes actions ne passent pas inaperçues !'),
 (99197,'Bien joué, $n. Merci.'),
 (99202,'Bon retour, $c. Je suis heureux de voir que vous avez terminé la dernière étape de votre formation avec Kar.$B$BJe suis fier de vous remettre votre premier kodo cuirassé. Venez, choisissons votre monture.'),
 (99203,'Vous avez vécu bien des aventures, ici à Skywall comme ailleurs.$B$BJ''espère que votre nouveau trotte-bourrasque cuirassé vous servira bien, lui aussi, lors de vos prochains voyages.'),
@@ -3562,27 +2655,13 @@ Venez simplement me voir, et je veillerai personnellement à ce que vos bonnes a
 (99217,'Excellent, $n. Je vois dans vos yeux que vous avez fait votre choix.$B$BJe suis si heureux de pouvoir vous confier l''un de nos kodos les plus rapides et les plus féroces. Je dois dire que celui que vous avez choisi semble déjà vous apprécier. J''espère que vous prendrez bien soin de lui, et lui de vous.$B$BQue la Terre-mère vous guide tous les deux.'),
 (99218,'Ah, bien. Moi voir dans tes yeux que t''as fait ton choix. Un beau choix, en plus.$B$BCelui que t''as choisi semble déjà t''apprécier, mais ça m''étonne pas. J''espère que vous deux, vous prendrez bien soin l''un de l''autre dans le monde.$B$BQue les bénédictions de Gonk vous accompagnent tous les deux.'),
 (99234,'T''as gagné !$B$BMais une seule victoire suffit pas pour devenir grand maître de l''Arène !$B$BFaudra que tu battes TOUS les monstres qui vivent dans l''Arène.'),
-(99257,'Vous avez réussi, je vois ! Et quel cœur vous avez récupéré. Je suis ravi de savoir que le passage des siècles a si peu terni le travail de cette pierre précieuse.
-
-Surtout, c''est une découverte prometteuse. Il semble bien que le mana soit éphémère, mais qu''une pierre précieuse soit éternelle.
-
-Avez-vous hâte de découvrir la suite ?'),
+(99257,'Vous avez réussi, je vois ! Et quel cœur vous avez récupéré. Je suis ravi de savoir que le passage des siècles a si peu terni le travail de cette pierre précieuse.\n\nSurtout, c''est une découverte prometteuse. Il semble bien que le mana soit éphémère, mais qu''une pierre précieuse soit éternelle.\n\nAvez-vous hâte de découvrir la suite ?'),
 (99258,'Ça a marché ! Ça a marché !!$B$BLes mots me manquent, $n ! Je ne m''attendais pas à ce que ça réussisse. À chaque décennie qui passait, je craignais que la moindre chance qui ait pu exister soit passée.$B$BCela vous semble peut-être sans importance, voire banal, mais soyez assuré$g:e; que pour nous, cela change la non-vie.$B$BJe vais commencer à planifier la suite. Je n''ai plus de tâches pour vous, mais d''autres apprécieraient peut-être votre aide.$B$BMerci. Vraiment.'),
-(99260,'Merci d''avoir sauvé Fillion, $n. Je suis sûr qu''il vous a dit à quel point les données qu''on l''avait envoyé récupérer sont vitales.
-
-Sans ces données, nos chances d''ouvrir des voies de voyage sûres vers Azeroth sont sérieusement compromises. Nos espions nous apprennent que les Façonne-vent se sont eux-mêmes procuré les moyens de traverser les plans, et nul doute qu''ils veulent garder jalousement ce secret.
-
-Comme toujours, leur orgueil dogmatique passe avant le bien de notre peuple. Ils ne valent guère mieux que les Al''Aketh.'),
+(99260,'Merci d''avoir sauvé Fillion, $n. Je suis sûr qu''il vous a dit à quel point les données qu''on l''avait envoyé récupérer sont vitales.\n\nSans ces données, nos chances d''ouvrir des voies de voyage sûres vers Azeroth sont sérieusement compromises. Nos espions nous apprennent que les Façonne-vent se sont eux-mêmes procuré les moyens de traverser les plans, et nul doute qu''ils veulent garder jalousement ce secret.\n\nComme toujours, leur orgueil dogmatique passe avant le bien de notre peuple. Ils ne valent guère mieux que les Al''Aketh.'),
 (99326,'Excellent, $n ! Je vois que vous avez fait votre choix, et quel beau choix.$B$BJe suis fier de pouvoir vous confier l''un de nos chevaux. Je dois dire que celui que vous avez choisi semble déjà vous apprécier ! J''espère que vous prendrez bien soin de lui, et lui de vous.$B$BRevenez si jamais vous avez besoin de nouveaux fers ! C''est offert par la maison.'),
 (99366,'Excellent, $n ! Je vois que vous avez fait votre choix, et quel beau choix. Je suis fier de pouvoir vous confier l''un de nos meilleurs et plus rapides chevaux. Je dois dire que celui que vous avez choisi semble déjà vous apprécier ! J''espère que vous prendrez bien soin de lui, et lui de vous. Revenez si jamais vous avez besoin de nouveaux fers ! C''est offert par la maison.'),
 (99411,'Fantastique, $n ! Kyle est rentré dès qu''il a mangé et il est allé droit au lit. Merci pour votre aide.'),
-(99670,'Mon aile droite !
-
-Il semble que je te doive une fière chandelle, $gmon jeune ami:ma jeune amie;. J''avoue que je me suis peut-être un peu trop avancé avec cette dernière aventure. On nous croit distants, nous autres dieux sauvages, mais nous sommes des esprits immortels des étendues sauvages. Bien des menaces ne nous effraient guère.
-
-Mais après avoir vu de mes propres serres ce qui est arrivé à Velician, je connais désormais le danger tapi juste sous nos becs.
-
-Je dois m''assurer du sort des autres demi-dieux au sommet d''Hyjal. Ils sont bien trop silencieux, et je crains le pire.');
+(99670,'Mon aile droite !\n\nIl semble que je te doive une fière chandelle, $gmon jeune ami:ma jeune amie;. J''avoue que je me suis peut-être un peu trop avancé avec cette dernière aventure. On nous croit distants, nous autres dieux sauvages, mais nous sommes des esprits immortels des étendues sauvages. Bien des menaces ne nous effraient guère.\n\nMais après avoir vu de mes propres serres ce qui est arrivé à Velician, je connais désormais le danger tapi juste sous nos becs.\n\nJe dois m''assurer du sort des autres demi-dieux au sommet d''Hyjal. Ils sont bien trop silencieux, et je crains le pire.');
 INSERT INTO `quest_offer_reward_locale` (`ID`,`locale`,`RewardText`,`VerifiedBuild`)
 SELECT q.`ID`,'frFR',t.`fr`,0 FROM `quest_offer_reward` q JOIN `tmp_fr_or` t ON t.`ID`=q.`ID`
 LEFT JOIN `quest_offer_reward_locale` l ON l.`ID`=q.`ID` AND l.`locale`='frFR' WHERE l.`ID` IS NULL;
