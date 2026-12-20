@@ -106,6 +106,24 @@ struct JitBatch { uint32 at_ms; uint32 count; };
 std::unordered_map<uint32, std::vector<JitBatch>> g_jit_in_flight;   // (bg type << 1 | alliance) -> bots handed to setup
 constexpr uint32 JitInFlightMs = 90u * 1000u;                       // the invite window
 
+// Healers and tanks a battleground side should hold (there is no official requirement: these are the compositions the PvP guides
+// and premade raids use, about one healer in four or five). Roland 2026-12-20: "1 heal c'est trop peu" in a 40-player Alterac.
+//   Alterac Valley (40): 9 healers, 2 tanks (Drek'Thar / Vanndar and the captains are raid bosses)
+//   Arathi Basin (15):   4 healers, 1 tank (a node defender that does not fall)
+//   Warsong Gulch (10):  3 healers, 1 tank (the flag carrier: a bear druid or a protection warrior)
+//   other:               one healer in five (at least 2), 1 tank
+struct BgRoleTargets { uint32 healers; uint32 tanks; };
+BgRoleTargets BgRoleTargetsFor(uint32 bg_type, uint32 side)
+{
+    switch (bg_type)
+    {
+        case 1: return { 9, 2 };
+        case 3: return { 4, 1 };
+        case 2: return { 3, 1 };
+        default: return { std::max(2u, side / 5u), 1 };
+    }
+}
+
 RoleNeeds NeedsFor(BotQueueFiller::QueueKind kind)
 {
     // BG needs intentionally overcommit: pipeline attrition (JIT bots
@@ -447,14 +465,14 @@ void BotQueueFiller::Fill(FillRequest const& req)
             // flag well). The places are the damage ones, so the fill total and the JIT creation are unchanged.
             if (is_bg && r != Role::Dps)
             {
+                BgRoleTargets const bg_roles = BgRoleTargetsFor(req.instance_id, needs.dps);
                 if (r == Role::Tank)
                 {
-                    if (!IsTankSpec(cls, spec) || queued_d >= needs.dps) return false;
+                    if (!IsTankSpec(cls, spec) || queued_t >= bg_roles.tanks || queued_d >= needs.dps) return false;
                 }
                 else
                 {
-                    uint32 const bg_heal_cap = std::max(2u, needs.dps / 5u);
-                    if (queued_h >= bg_heal_cap || queued_d >= needs.dps) return false;
+                    if (queued_h >= bg_roles.healers || queued_d >= needs.dps) return false;
                     if (!IsHealerSpec(cls, spec))
                     {
                         uint32 const target = HealerSpecForClass(cls);
@@ -464,6 +482,7 @@ void BotQueueFiller::Fill(FillRequest const& req)
                 }
                 queue_role(Role::Dps);
                 if (r == Role::Healer) ++queued_h;
+                if (r == Role::Tank) ++queued_t;
                 ++queued_d;
                 mix.Add(cls, r == Role::Tank ? 1 : 2);
                 return true;
@@ -698,6 +717,7 @@ void BotQueueFiller::Fill(FillRequest const& req)
         return 0;  // 0 = no hint (random class)
     };
 
+    uint32 jit_last_success = 0;   // bots the last spawn_jit call made (the battleground healer / tank spawns come off the damage count)
     auto spawn_jit = [&](Role role, uint32 count, char const* role_name) {
         // Faction-correct race candidates. Hinting a race to BotComposition::Roll
         // guarantees the resulting bot is on the right faction without retries.
@@ -957,6 +977,7 @@ void BotQueueFiller::Fill(FillRequest const& req)
                 "[QueueFill] spawn_jit role={} requested={} success={} (reused={}) roll_fail={} create_fail={}{}",
                 role_name, count + reused, success, reused, roll_fail, create_fail,
                 create_fail ? fmt::format(" last_reason='{}'", last_create_reason) : std::string());
+        jit_last_success = success;
         if (is_bg && success)
             g_jit_in_flight[(req.instance_id << 1) | (want_alliance ? 1u : 0u)].push_back({ getMSTime() | 1u, success });
     };
@@ -968,6 +989,22 @@ void BotQueueFiller::Fill(FillRequest const& req)
     {
         if (queued_t < needs.tanks)   spawn_jit(Role::Tank,   needs.tanks - queued_t,   "TANK");
         if (queued_h < needs.healers) spawn_jit(Role::Healer, needs.healers - queued_h, "HEAL");
+        // Battleground: the places are all damage ones (NeedsFor), but the side gets its healers and tanks: the missing ones are made
+        // as healers / tanks (the setup respecs them, BotPopulationManager), and the damage count shrinks by what was made.
+        if (is_bg && queued_d < needs.dps)
+        {
+            BgRoleTargets const bg_roles = BgRoleTargetsFor(req.instance_id, needs.dps);
+            if (queued_h < bg_roles.healers)
+            {
+                spawn_jit(Role::Healer, std::min(bg_roles.healers - queued_h, needs.dps - queued_d), "HEAL");
+                queued_h += jit_last_success; queued_d += jit_last_success;
+            }
+            if (queued_t < bg_roles.tanks && queued_d < needs.dps)
+            {
+                spawn_jit(Role::Tank, std::min(bg_roles.tanks - queued_t, needs.dps - queued_d), "TANK");
+                queued_t += jit_last_success; queued_d += jit_last_success;
+            }
+        }
         if (queued_d < needs.dps)     spawn_jit(Role::Dps,    needs.dps - queued_d,     "DPS");
     }
 
