@@ -864,7 +864,9 @@ bool OnWhisper(Player* sender, Player* bot, std::string const& msg)
     d.last_ms = now;
     bool started = false;
     bool const about_listing = has_listing && (!link_entry || link_entry == l.entry);
-    uint32 const deal_words = DT::kInterest | DT::kAccept | DT::kHaveIt | DT::kWhere | DT::kComeHere | DT::kOnMyWay;
+    // a deal starts on a word about buying or selling, a price or the item's link; "ok", "t'es où ?" or "viens" alone start
+    // none (a player chatting with a bot that posted a WTS an hour ago got its sales pitch)
+    uint32 const deal_words = l.selling ? uint32(DT::kInterest) : uint32(DT::kInterest | DT::kHaveIt);
     if (about_listing && ((intents & deal_words) || DT::ParseMoney(msg, DT::BareUnitFor(l.price)) || link_entry))
     {
         if (l.selling)

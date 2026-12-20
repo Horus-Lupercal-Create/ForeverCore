@@ -299,9 +299,9 @@ inline std::uint32_t Classify(std::string_view raw)
     std::uint32_t r = 0;
     if (n.empty())
         return r;
-    if (HasAny(n, { "combien", "c est combien", "quel prix", "ton prix", "le prix", "prix", "dispo", "toujours dispo", "encore dispo",
+    if (HasAny(n, { "combien", "c est combien", "quel prix", "ton prix", "le prix", "prix", "toujours dispo", "encore dispo",
                     "interesse", "interessee", "interessant", "ca m interesse", "je prends", "je le prends", "je la prends", "je les prends",
-                    "je te le prends", "je te la prends", "je te les prends", "j achete", "je t achete", "je te l achete", "je veux",
+                    "je te le prends", "je te la prends", "je te les prends", "j achete", "je t achete", "je te l achete", "je le veux", "je la veux", "je les veux",
                     "je suis preneur", "preneur", "tu vends", "vends tu", "tu le vends", "tu les vends", "tu l as encore", "tu l as toujours",
                     "how much", "price", "still have", "still selling", "still got", "interested", "i ll take", "ill take", "i will take",
                     "i want", "i ll buy", "ill buy", "wts", "wtb", "i buy", "j en veux", "en vente" }))
