@@ -5634,7 +5634,10 @@ Result API::release_corpse()
                             p_->GetName(), p_->GetPositionX(), p_->GetPositionY(), p_->GetPositionZ(), nearest->GetEntry(),
                             nearest->GetPositionX(), nearest->GetPositionY(), nearest->GetPositionZ(), best);
                     }
-                    if (best > 12.0f && p_->movespline->Finalized())
+                    // Not while the release's teleport to the graveyard still waits for its ack: a path planned from the corpse ran on after
+                    // the teleport, and the ghost walked the whole way back from where it died instead of appearing at the graveyard as a
+                    // player does (playtest 2026-12-20, WSG: "I am teleported to the graveyard, they run there").
+                    if (best > 12.0f && p_->movespline->Finalized() && p_->GetTeleportState() == TeleportState::NotTeleporting)
                         p_->GetMotionMaster()->MovePoint(0, nearest->GetPositionX(), nearest->GetPositionY(), nearest->GetPositionZ(), /*generatePath*/ true);
                 }
             }
