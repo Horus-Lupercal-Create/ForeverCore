@@ -1,6 +1,8 @@
 #include "ChannelChat.h"
 
 #include "BotAI.h"
+#include "BotBridge.h"
+#include "ChannelDeals.h"
 #include "BotChatReactor.h"
 #include "BotIntent.h"
 #include "BotPersonality.h"
@@ -216,7 +218,7 @@ void AnswerWtb(Player* sender, CT::Ask const& a, std::vector<Cand> const& reader
         for (TradeShop::Offer const& o : TradeShop::BuildOffers(c.bot, 30))
         {
             bool const match = a.item_entry ? o.entry == a.item_entry
-                                            : CT::Lower(o.name).find(a.item_name) != std::string::npos;
+                                            : DealTalk::FoldFrench(CT::Lower(o.name)).find(a.item_name) != std::string::npos;
             if (!match)
                 continue;
             TradeShop::StoreList(c.bot, sender, { o });
@@ -316,18 +318,28 @@ void OnPlayerLine(Player* sender, Channel* ch, std::string const& msg)
     {
         case CT::Kind::LookingForMore:  AnswerLfm(sender, a, readers, now); return;
         case CT::Kind::LookingForGroup: AnswerLfg(sender, a, readers, now); return;
-        case CT::Kind::WantToBuy:       AnswerWtb(sender, a, readers, now); return;
+        case CT::Kind::WantToBuy:
+            // a bot that has it whispers him its price and the deal follows to the trade window (ChannelDeals); the old one-line
+            // English offer only when no bot had it priced
+            if (!ChannelDeals::OnPlayerWantsToBuy(sender, sender->GetZoneId(), reach == Reach::City, a.item_entry, a.item_name))
+                AnswerWtb(sender, a, readers, now);
+            return;
+        case CT::Kind::WantToSell:
+            ChannelDeals::OnPlayerSells(sender, sender->GetZoneId(), reach == Reach::City, a.item_entry, a.item_name, a.price);
+            return;
         default: break;
     }
 
-    // A question or a greeting is answered in the channel, by one bot, now and then.
-    uint32 const pct = a.kind == CT::Kind::Question ? Services::Config().chatter_channel_question_pct()
-                                                    : Services::Config().chatter_channel_greet_pct();
-    if (urand(0, 99) >= pct)
-        return;
-    uint64 const slot = (uint64(sender->GetTeam()) << 48) | (uint64(ch->GetChannelId()) << 32) | (reach == Reach::Zone ? sender->GetZoneId() : 0u);
-    if (!TakeChannelSlot(slot, now))
-        return;
+    // A real player's question is always answered (it was 60 %, and "Ou est Bolvar ?" went unanswered, PC 2026-12-20); a greeting
+    // now and then, one per channel and zone every 12 s.
+    if (a.kind != CT::Kind::Question)
+    {
+        if (urand(0, 99) >= Services::Config().chatter_channel_greet_pct())
+            return;
+        uint64 const slot = (uint64(sender->GetTeam()) << 48) | (uint64(ch->GetChannelId()) << 32) | (reach == Reach::Zone ? sender->GetZoneId() : 0u);
+        if (!TakeChannelSlot(slot, now))
+            return;
+    }
     Cand const* chosen = nullptr;
     for (Cand const& c : readers)
         if (c.ai->personality().verbosity >= Verbosity::Normal) { chosen = &c; break; }
@@ -345,6 +357,16 @@ void OnPlayerLine(Player* sender, Channel* ch, std::string const& msg)
             reply = kHi[urand(0, uint32(std::size(kHi)) - 1)];
         }
     }
+    else if (std::string const fact = ChannelDeals::WhereIs(sender, msg); !fact.empty())
+    {
+        // "Où est Bolvar ?": the true place from the spawns of his map, written by the program in the bot's words when it runs,
+        // else said as it is
+        if (BotBridge::AnswerChannelQuestion(chosen->bot, sender, uint8(ch->GetChannelId()), msg, fact))
+            return;
+        reply = urand(0, 1) ? sender->GetName() + ": " + fact : fact;
+    }
+    else if (BotBridge::AnswerChannelQuestion(chosen->bot, sender, uint8(ch->GetChannelId()), msg, std::string()))
+        return;
     else if (!BotChatReactor::SmallTalk(chosen->bot, sender, msg, reply))
     {
         AnswerHook hook;

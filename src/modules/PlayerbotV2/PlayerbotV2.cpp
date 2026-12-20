@@ -63,6 +63,7 @@
 #include "Bot/BotChatReactor.h"
 #include "Bot/GuildWhisperInvite.h"
 #include "Bot/ChannelChat.h"
+#include "Bot/ChannelDeals.h"
 #include "Bot/GroupOrderText.h"
 #include "Bot/CcDeny.h"
 #include "Bot/Raid/BossTactics.h"
@@ -1940,6 +1941,7 @@ void Module::OnWorldUpdate(std::chrono::milliseconds diff)
     ::Playerbot::Diagnostics::Scenario::Tick(std::uint32_t(diff.count()));   // bot scenario tests (.playerbot scenario)
     BotChatModel::DeliverReplies(GameTime::GetGameTimeMS());               // Playerbot.ChatModel replies that came back
     BotBridge::Update(GameTime::GetGameTimeMS());                          // Playerbot.Bridge: events out, replies in (off: returns at once)
+    V2::ChannelDeals::Update(GameTime::GetGameTimeMS());                   // Trade / General deals: walking over, the trade window, bot answers
     ::Playerbot::Diagnostics::LiveMap::Update(GameTime::GetGameTimeMS());  // Playerbot.LiveMap: livemap.json for the launcher's Map tab
 
     // [cast_state] (playtest, WSG start room 2026-10-11: a healer stood with the casting animation on while casting nothing). Twice a
@@ -4304,6 +4306,9 @@ void Module::OnWhisperReceived(Player* sender, Player* receiver, std::string con
     // "can I join your guild" / "пригласи в гильдию": a guild invite (or why not). Ahead of the parser: the owner's own
     // "invite" (a group invite) has no guild word, so it still reaches the parser.
     if (GuildWhisperInvite::TryRequest(sender, receiver, msg)) return;
+    // A whisper about what the bot posted in Trade or General ("combien ?", "je te le prends 30 pa", "t'es où ?"), or a deal under
+    // way with him: ahead of the parser, whose "come" / "stay" are orders a stranger may not give.
+    if (V2::ChannelDeals::OnWhisper(sender, receiver, msg)) return;
     if (BotCommandParser::Dispatch(sender, receiver, msg)) return;
     // A short "yes" / "inv" right after the bot talked about its guild, or after its Trade recruiting line.
     if (GuildWhisperInvite::TryFollowUp(sender, receiver, msg)) return;

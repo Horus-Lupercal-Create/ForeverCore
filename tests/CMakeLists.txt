@@ -32,6 +32,7 @@ if(NOT BUILD_PLAYERBOT_V2)
     ClassicBotBridge.cpp
     ClassicBotConversation.cpp
     ClassicChannelTalk.cpp
+    ClassicDealTalk.cpp
     ClassicPartyTalk.cpp
     ClassicBotMigrations.cpp
     ClassicGuildAskText.cpp

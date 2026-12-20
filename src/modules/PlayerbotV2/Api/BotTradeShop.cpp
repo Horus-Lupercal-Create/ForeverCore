@@ -65,6 +65,9 @@ std::unordered_map<uint64, EnchantJob> g_enchant_jobs;                // bot -> 
 std::unordered_map<uint64, Delivery> g_deliveries;                     // bot -> the craft order waiting to be handed over
 std::unordered_map<uint64, Gift> g_gifts;                              // bot -> what its owner asked for, for the window it opened
 std::unordered_map<uint64, Shelf> g_shelves;                           // (bot << 32) | buyer
+// What a bot agreed to buy from a player (ChannelDeals): `entry`, up to `count`, for `total` copper.
+struct Wanted { uint32 entry = 0; uint32 count = 0; uint64 total = 0; uint32 stamp_ms = 0; };
+std::unordered_map<uint64, Wanted> g_wanted;                           // (bot << 32) | seller
 std::unordered_map<uint64, std::pair<uint64, uint32>> g_last_say;      // bot -> (what was said, when)
 std::unordered_map<uint64, std::vector<uint32>> g_gift_gear;           // bot -> gear entries it took in a finished trade as upgrades
 
@@ -252,6 +255,13 @@ bool GetList(Player const* bot, Player const* buyer, std::vector<Offer>& out)
     if (it == g_shelves.end() || GameTime::GetGameTimeMS() - it->second.stamp_ms > kShelfLifeMs) return false;
     out = it->second.list;
     return true;
+}
+
+void StoreWanted(Player const* bot, Player const* seller, uint32 entry, uint32 count, uint64 total)
+{
+    std::lock_guard<std::mutex> lk(g_mtx);
+    if (g_wanted.size() > 4096) g_wanted.clear();
+    g_wanted[Key(bot, seller)] = Wanted{ entry, std::max<uint32>(count, 1), total, GameTime::GetGameTimeMS() };
 }
 
 bool PlaceOrder(Player const* bot, Player const* buyer, size_t index, Offer& out)
@@ -593,6 +603,29 @@ Result Step(Player* bot, TradeData* mine, TradeData* his, bool gift_ok, bool fro
     v.from_owner = gift_ok && from_owner;
     std::vector<Item*> his_items;
     v.his = Lines(bot, his, /*mark_upgrades*/ true, &his_items);
+    // A price agreed by whisper for what he sells (ChannelDeals): his stack of that item is worth that, as goods (not a gift),
+    // up to the count agreed; anything else in the window keeps its own value.
+    {
+        Wanted w;
+        bool has = false;
+        {
+            std::lock_guard<std::mutex> lk(g_mtx);
+            auto it = g_wanted.find(Key(bot, partner));
+            if (it != g_wanted.end() && GameTime::GetGameTimeMS() - it->second.stamp_ms <= kShelfLifeMs)
+            {
+                w = it->second;
+                has = true;
+            }
+        }
+        if (has)
+            for (BotTrade::Line& l : v.his)
+                if (l.entry == w.entry)
+                {
+                    uint32 const n = std::min(l.count, w.count);
+                    l.value = w.total * n / w.count;
+                    l.upgrade = l.reagent = l.later = l.supply = false;
+                }
+    }
     v.his_money = his->GetMoney();
     std::vector<Item*> my_items;
     v.mine = Lines(bot, mine, false, &my_items);
@@ -772,6 +805,11 @@ Result Step(Player* bot, TradeData* mine, TradeData* his, bool gift_ok, bool fro
                     TC_LOG_INFO("playerbot.v2", "[trade] bot {} took {} piece(s) of gear from {} as upgrades (now or at a later level), to wear", bot->GetName(),
                         gear.size(), partner->GetName());
                 }
+            }
+            if (!bot->GetTradeData())
+            {
+                std::lock_guard<std::mutex> lk(g_mtx);
+                g_wanted.erase(Key(bot, partner));
             }
             if (v.has_order && !v.mine.empty())
             {

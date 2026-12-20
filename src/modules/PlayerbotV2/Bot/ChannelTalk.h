@@ -15,12 +15,13 @@
 #include <string_view>
 #include <vector>
 
+#include "DealTalk.h"
 #include "TradeTalk.h"
 
 namespace Playerbot::V2::ChannelTalk
 {
 
-enum class Kind : std::uint8_t { None, LookingForMore, LookingForGroup, WantToBuy, Question, Greeting };
+enum class Kind : std::uint8_t { None, LookingForMore, LookingForGroup, WantToBuy, WantToSell, Question, Greeting };
 
 enum RoleBits : std::uint8_t { kTank = 1, kHealer = 2, kDps = 4 };
 
@@ -44,7 +45,8 @@ struct Ask
     std::uint8_t roles = 0;          // LookingForMore: the places wanted; LookingForGroup: the role the player says he plays
     int dungeon = kNoDungeon;        // index into kDungeons
     std::uint32_t item_entry = 0;    // WantToBuy with an item link
-    std::string item_name;           // WantToBuy: the link's name or the words after "wtb", lower-case
+    std::string item_name;           // WantToBuy / WantToSell: the link's name or the words after "wtb", lower-case
+    std::uint64_t price = 0;         // WantToBuy / WantToSell: the price the line names (copper), 0 when none
 };
 
 inline std::string Lower(std::string s)
@@ -143,8 +145,16 @@ inline int FindDungeon(std::vector<std::string> const& w, std::string const& low
         { "zf", 11 }, { "zul'farrak", 11 }, { "zulfarrak", 11 }, { "mara", 12 }, { "maraudon", 12 }, { "st", 13 }, { "sunken", 13 },
         { "brd", 14 }, { "lbrs", 15 }, { "ubrs", 16 }, { "dme", 17 }, { "dmw", 17 }, { "dmn", 17 }, { "strat", 18 },
         { "stratholme", 18 }, { "strath", 18 }, { "scholo", 19 }, { "scholomance", 19 }, { "scholo's", 19 },
+        // the French client's names (folded: no accents)
+        { "ragefeu", 0 }, { "lamentations", 1 }, { "mortemines", 2 }, { "mortemine", 2 }, { "ombrecroc", 3 }, { "brassenoire", 4 },
+        { "prison", 5 }, { "kraal", 7 }, { "monastere", 8 }, { "ecarlate", 8 }, { "cathe", 8 }, { "armurerie", 8 }, { "biblio", 8 },
+        { "bibliotheque", 8 }, { "cimetiere", 8 }, { "souilles", 9 }, { "englouti", 13 }, { "hache", 17 }, { "tripes", 17 },
     };
-    if (HasPhrase(lower, "dire maul")) return 17;
+    if (HasPhrase(lower, "dire maul") || HasPhrase(lower, "hache-tripes") || HasPhrase(lower, "hache tripes")) return 17;
+    if (HasPhrase(lower, "profondeurs de rochenoire") || HasPhrase(lower, "prdn")) return 14;
+    if (HasPhrase(lower, "bas du pic") || HasPhrase(lower, "pic rochenoire inferieur") || HasPhrase(lower, "bas-pic")) return 15;
+    if (HasPhrase(lower, "haut du pic") || HasPhrase(lower, "pic rochenoire superieur") || HasPhrase(lower, "haut-pic")) return 16;
+    if (HasPhrase(lower, "temple d'atal") || HasPhrase(lower, "temple englouti")) return 13;
     if (HasPhrase(lower, "blackrock depths")) return 14;
     if (HasPhrase(lower, "lower blackrock") || HasPhrase(lower, "lower spire")) return 15;
     if (HasPhrase(lower, "upper blackrock") || HasPhrase(lower, "upper spire")) return 16;
@@ -162,8 +172,10 @@ inline std::uint8_t FindRoles(std::vector<std::string> const& w)
     for (std::string const& x : w)
     {
         if (x == "tank" || x == "tanks" || x == "mt" || x == "prot") r |= kTank;
-        else if (x == "heal" || x == "heals" || x == "healer" || x == "healers" || x == "heala" || x == "heale") r |= kHealer;
-        else if (x == "dps" || x == "dd" || x == "damage" || x == "melee" || x == "caster" || x == "rdps" || x == "mdps") r |= kDps;
+        else if (x == "heal" || x == "heals" || x == "healer" || x == "healers" || x == "heala" || x == "heale" || x == "soigneur"
+                 || x == "soigneurs" || x == "healeur" || x == "healeuse" || x == "soins" || x == "soin") r |= kHealer;
+        else if (x == "dps" || x == "dd" || x == "damage" || x == "melee" || x == "caster" || x == "rdps" || x == "mdps" || x == "cac"
+                 || x == "distance") r |= kDps;
     }
     return r;
 }
@@ -181,15 +193,26 @@ inline Ask Parse(std::string const& raw)
     Ask a;
     std::uint32_t entry = 0;
     std::string link_name;
-    std::string const lower = TradeTalk::FoldRussian(Lower(StripLinks(raw, entry, link_name)));
+    std::string const lower = DealTalk::FoldFrench(TradeTalk::FoldRussian(Lower(StripLinks(raw, entry, link_name))));
+    link_name = DealTalk::FoldFrench(link_name);
     std::vector<std::string> const w = Words(lower);
     if (w.empty())
         return a;
 
-    bool const wtb = HasWord(w, "wtb") || (w.front() == "buying") || HasPhrase(lower, "want to buy") || HasPhrase(lower, "looking to buy");
-    if (wtb)
+    // French: "ach [X]", "j'achète X", "achat X", "qui vend X ?", "cherche [X]" (only with a link: "cherche heal" is a group
+    // call, "cherche une guilde" nothing to buy); "vds X", "vends X", "je vends X".
+    bool const fr_wtb = HasWord(w, "ach") || HasWord(w, "achete") || HasWord(w, "j'achete") || HasWord(w, "achat")
+        || HasWord(w, "achetons") || HasPhrase(lower, "qui vend ") || HasPhrase(lower, "quelqu'un vend")
+        || (entry && (HasWord(w, "cherche") || HasWord(w, "recherche") || HasWord(w, "besoin")));
+    bool wts = HasWord(w, "wts") || HasWord(w, "vds") || HasWord(w, "vends") || HasWord(w, "vend") || HasWord(w, "selling")
+        || (w.front() == "sell") || HasPhrase(lower, "je vends") || HasPhrase(lower, "a vendre") || HasPhrase(lower, "want to sell");
+    wts = wts && !HasPhrase(lower, "qui vend") && !HasPhrase(lower, "quelqu'un vend");
+    bool const wtb = !wts && (HasWord(w, "wtb") || (w.front() == "buying") || HasPhrase(lower, "want to buy")
+                              || HasPhrase(lower, "looking to buy") || fr_wtb);
+    if (wtb || (wts && !HasWord(w, "wtb")))
     {
-        a.kind = Kind::WantToBuy;
+        a.kind = wtb ? Kind::WantToBuy : Kind::WantToSell;
+        a.price = DealTalk::ParseMoney(lower);
         a.item_entry = entry;
         if (!link_name.empty())
             a.item_name = link_name;
@@ -198,12 +221,19 @@ inline Ask Parse(std::string const& raw)
             // The words after the verb, up to a price or a "pst".
             std::size_t start = 0;
             for (std::size_t i = 0; i < w.size(); ++i)
-                if (w[i] == "wtb" || w[i] == "buying" || w[i] == "buy") { start = i + 1; break; }
+                if (w[i] == "wtb" || w[i] == "buying" || w[i] == "buy" || w[i] == "wts" || w[i] == "selling" || w[i] == "sell"
+                    || w[i] == "ach" || w[i] == "achete" || w[i] == "j'achete" || w[i] == "achat" || w[i] == "vds" || w[i] == "vends"
+                    || w[i] == "vend" || w[i] == "cherche" || w[i] == "recherche") { start = i + 1; break; }
             std::string name;
             for (std::size_t i = start; i < w.size(); ++i)
             {
                 std::string const& x = w[i];
-                if (x == "pst" || x == "pm" || x == "whisper" || x == "w" || x == "for" || x == "paying" || x == "msg" || x == "me") break;
+                if (x == "pst" || x == "pm" || x == "whisper" || x == "w" || x == "for" || x == "paying" || x == "msg" || x == "me"
+                    || x == "mp" || x == "pour" || x == "a" || x == "contre" || x == "chuchotez" || x == "chuchote" || x == "prix"
+                    || x == "svp" || x == "merci") break;
+                if (name.empty() && (x == "du" || x == "de" || x == "des" || x == "la" || x == "le" || x == "les" || x == "un"
+                                     || x == "une" || x == "d'" || x == "l'")) continue;
+                if (DealTalk::UnitOf(x)) continue;
                 bool const count = (x.size() >= 2 && x[0] == 'x' && std::isdigit(static_cast<unsigned char>(x[1])))
                     || std::all_of(x.begin(), x.end(), [](char c) { return std::isdigit(static_cast<unsigned char>(c)); });
                 if (count) continue;
@@ -223,11 +253,14 @@ inline Ask Parse(std::string const& raw)
     for (std::string const& x : w)
     {
         if (x == "lfg" || x == "lf2g") lfg = true;
-        else if (x == "lf" || x == "need" || x == "needs") weak_lfm = true;
+        else if (x == "lf" || x == "need" || x == "needs" || x == "cherche" || x == "recherche" || x == "besoin" || x == "manque"
+                 || x == "cherchons" || x == "recrute") weak_lfm = true;
         else if (IsLfmWord(x)) strong_lfm = true;
     }
     if (HasPhrase(lower, "looking for group") || HasPhrase(lower, "looking for a group") || HasPhrase(lower, "lf group")
-        || HasPhrase(lower, "lf a group"))
+        || HasPhrase(lower, "lf a group") || HasPhrase(lower, "cherche groupe") || HasPhrase(lower, "cherche un groupe")
+        || HasPhrase(lower, "cherche grp") || HasPhrase(lower, "cherche une grp") || HasPhrase(lower, "recherche groupe")
+        || HasPhrase(lower, "recherche un groupe") || HasPhrase(lower, "cherche gr ") || HasPhrase(lower, "dispo pour"))
         lfg = true;
     if (HasPhrase(lower, "looking for more") || HasPhrase(lower, "looking for a tank") || HasPhrase(lower, "looking for a heal")
         || HasPhrase(lower, "looking for dps"))
@@ -253,6 +286,9 @@ inline Ask Parse(std::string const& raw)
     std::string const& f = w.front();
     bool const question = raw.find('?') != std::string::npos || f == "where" || f == "how" || f == "anyone" || f == "does"
         || f == "what" || f == "who" || f == "is" || f == "can" || HasPhrase(lower, "anyone know")
+        // French: où (folded "ou"), comment, quelqu'un, qui, quel(le), quand, combien, pourquoi, est-ce, savez-vous
+        || f == "ou" || f == "comment" || f == "quelqu'un" || f == "qqn" || f == "qui" || f == "quel" || f == "quelle" || f == "quels"
+        || f == "quand" || f == "combien" || f == "pourquoi" || f == "est" || f == "savez" || f == "sais" || HasPhrase(lower, "quelqu'un sait")
         // the same in Russian: где, как, кто (кто-нибудь), что, куда, подскажите / подскажи
         || f == "\xD0\xB3\xD0\xB4\xD0\xB5" || f == "\xD0\xBA\xD0\xB0\xD0\xBA" || f == "\xD0\xBA\xD1\x82\xD0\xBE"
         || f == "\xD1\x87\xD1\x82\xD0\xBE" || f == "\xD0\xBA\xD1\x83\xD0\xB4\xD0\xB0"
@@ -265,6 +301,8 @@ inline Ask Parse(std::string const& raw)
     }
     if (w.size() <= 4 && (f == "hi" || f == "hello" || f == "hey" || f == "heya" || f == "hiya" || f == "yo" || f == "sup" || f == "greetings"
                           || f == "evening" || f == "morning" || f == "o"
+                          || f == "salut" || f == "bonjour" || f == "bonsoir" || f == "coucou" || f == "slt" || f == "cc" || f == "bjr"
+                          || f == "plop" || f == "hello" || f == "re" || f == "yop"
                           // привет, прив, здравствуйте, здарова, хай
                           || f == "\xD0\xBF\xD1\x80\xD0\xB8\xD0\xB2\xD0\xB5\xD1\x82" || f == "\xD0\xBF\xD1\x80\xD0\xB8\xD0\xB2"
                           || f == "\xD0\xB7\xD0\xB4\xD1\x80\xD0\xB0\xD0\xB2\xD1\x81\xD1\x82\xD0\xB2\xD1\x83\xD0\xB9\xD1\x82\xD0\xB5"

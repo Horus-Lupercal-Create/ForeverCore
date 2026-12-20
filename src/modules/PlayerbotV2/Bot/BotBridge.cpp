@@ -147,12 +147,17 @@ std::vector<GroupFollowup> g_group_followups;
 // Channel posts (QueuePost): what the server asked for, by event id, until the answer comes; a bot's last post (for a player who
 // whispers about it); the answers by other bots waiting for their time.
 constexpr uint64 kNoTalkKey = ~uint64(0);   // ChatAsk::talk_key of a talk line nobody takes back (a greeting)
-struct PostAsk { uint8 channel_id = 1; std::string link_name, link, example; bool answer = false; };
+struct PostAsk { uint8 channel_id = 1; std::string link_name, link, example; bool answer = false;
+                 // an answer to a bot's post: who posted what, so the poster may close the exchange (thanks, ok, pst); `close`: this
+                 // is that closing line, nothing follows it
+                 BotId poster = 0; std::string poster_name, poster_text; bool close = false; };
 std::unordered_map<uint64, PostAsk> g_post_ask;
 struct LastPost { std::string channel, text; uint32 ms = 0; };
 std::unordered_map<BotId, LastPost> g_last_post;
 struct PostAnswer { uint32 due_ms = 0; BotId poster = 0; std::string poster_name, text; uint8 channel_id = 1; uint32 team = 0, zone = 0;
-                    uint8 poster_level = 1; bool set_piece = false; };
+                    uint8 poster_level = 1; bool set_piece = false;
+                    // the poster's own closing line to an answer: `answerer` wrote `answer` to his post `text`
+                    bool close = false; std::string answerer, answer; };
 std::vector<PostAnswer> g_post_answers;
 std::deque<uint32> g_post_answer_minute;
 std::string FinishPost(BotId bot, PostAsk const& post, std::string text, uint32 now_ms);
@@ -2352,7 +2357,28 @@ std::string FinishPost(BotId bot, PostAsk const& post, std::string text, uint32 
     if (post.answer)
     {
         if (Player* p = FindBot(bot))
+        {
             NoteRecentPost(ChannelKey(uint32(p->GetTeam()), post.channel_id, p->GetZoneId()), p->GetName(), text);
+            // The poster answers back once, six times in ten, so an exchange ends somewhere ("ty", "ok pst", the answer to his
+            // question) instead of stopping after one line (PC 2026-12-20: "they post a line and nobody answers").
+            if (!post.close && post.poster && urand(0, 9) < 6 && g_post_answers.size() < 16)
+                if (Player* poster = FindBot(post.poster); poster && poster->IsInWorld())
+                {
+                    PostAnswer c;
+                    c.due_ms = now_ms + urand(8000, 20000);
+                    c.poster = post.poster;
+                    c.poster_name = post.poster_name;
+                    c.text = post.poster_text;
+                    c.channel_id = post.channel_id;
+                    c.team = uint32(poster->GetTeam());
+                    c.zone = poster->GetZoneId();
+                    c.poster_level = uint8(poster->GetLevel());
+                    c.close = true;
+                    c.answerer = p->GetName();
+                    c.answer = text;
+                    g_post_answers.push_back(std::move(c));
+                }
+        }
         return text;
     }
     if (!post.link_name.empty())
@@ -2383,8 +2409,9 @@ std::string FinishPost(BotId bot, PostAsk const& post, std::string text, uint32 
         g_last_post.clear();
     g_last_post[bot] = LastPost{ ChannelTitle(post.channel_id), plain, now_ms };
     NoteRecentPost(ChannelKey(uint32(p->GetTeam()), post.channel_id, p->GetZoneId()), p->GetName(), plain);
-    // Two posts in five get an answer from another bot of the side, 10 to 40 s later.
-    if (urand(0, 4) < 2 && g_post_answers.size() < 16)
+    // Three posts in five get an answer from another bot of the side, 10 to 40 s later (two in five left most of the channel
+    // unanswered, PC 2026-12-20).
+    if (urand(0, 4) < 3 && g_post_answers.size() < 16)
         g_post_answers.push_back(PostAnswer{ now_ms + urand(10000, 40000), bot, p->GetName(), plain, post.channel_id, uint32(p->GetTeam()),
                                              p->GetZoneId(), uint8(p->GetLevel()) });
     return text;
@@ -2432,6 +2459,25 @@ void RunPostAnswers(ConfigReader::BridgeConfig const& cfg, uint32 now_ms)
         it = g_post_answers.erase(it);
         if (g_post_answer_minute.size() >= cfg.answers_per_minute || now_ms - a.due_ms > 30000)
             continue;
+        if (a.close)
+        {
+            // The poster's closing line to the answer it got.
+            Player* poster = FindBot(a.poster);
+            if (!poster || !poster->IsInWorld() || !poster->IsAlive() || poster->GetGroup() || poster->IsInCombat())
+                continue;
+            std::string const scene = fmt::format("You are in {}. You wrote in the {} channel: \"{}\". {} answered you there: \"{}\". Write "
+                "your one reply to {} in that channel, short, the way players close it: a thanks, an ok, pst, a short answer to his "
+                "question, or a joke back if it was a joke. Stay on what you two said; never start a new subject. Never more than one "
+                "line, no greeting, no quotes.", AreaName(poster->GetZoneId()), ChannelTitle(a.channel_id), a.text, a.answerer, a.answer,
+                a.answerer);
+            uint64 const id = WriteChannelTalk(cfg, poster, a.channel_id, scene, now_ms);
+            PostAsk ask{ a.channel_id, {}, {}, {}, true };
+            ask.close = true;
+            g_post_ask[id] = std::move(ask);
+            g_post_answer_minute.push_back(now_ms);
+            TC_LOG_INFO("playerbot.v2", "[bridge] {} closes the exchange with {} in {}", poster->GetName(), a.answerer, ChannelTitle(a.channel_id));
+            continue;
+        }
         Player* pick = nullptr;
         uint32 seen = 0;
         Services::Registry().for_each([&](BotId id, BotRegistryEntry const&)
@@ -2471,7 +2517,12 @@ void RunPostAnswers(ConfigReader::BridgeConfig const& cfg, uint32 now_ms)
             a.poster_name, ::Playerbot::V2::World::VanillaLevelPlaces(a.poster_level),
             RecentPostsText(ChannelKey(a.team, a.channel_id, a.channel_id == 2 ? 0u : a.zone)));
         uint64 const id = WriteChannelTalk(cfg, pick, a.channel_id, scene, now_ms);
-        g_post_ask[id] = PostAsk{ a.channel_id, {}, {}, {}, true };
+        PostAsk ask{ a.channel_id, {}, {}, {}, true };
+        ask.poster = a.poster;
+        ask.poster_name = a.poster_name;
+        ask.poster_text = a.text;
+        ask.close = a.set_piece;   // Barrens banter: no closing line
+        g_post_ask[id] = std::move(ask);
         g_post_answer_minute.push_back(now_ms);
         TC_LOG_INFO("playerbot.v2", "[bridge] {} answers {}'s {} post", pick->GetName(), a.poster_name, ChannelTitle(a.channel_id));
     }
@@ -2740,6 +2791,33 @@ void BotBridge::NotePosted(BotId bot, uint8 channel_id, std::string text, uint32
     if (g_said.size() >= 32)
         return;
     g_said.push_back(Said{ bot, channel_id == 2 ? uint8(2) : uint8(1), std::move(text), std::min<uint32>(answer_pct, 100), set_piece });
+}
+
+bool BotBridge::AnswerChannelQuestion(Player* bot, Player* sender, uint8 channel_id, std::string const& question, std::string const& fact)
+{
+    if (!TalkOn() || !bot || !sender || question.empty())
+        return false;
+    auto const& cfg = Services::Config().bridge();
+    uint32 const now_ms = GameTime::GetGameTimeMS();
+    uint8 const ch = channel_id == 2 ? 2 : 1;
+    std::string scene = fmt::format("You are in {}. In the {} channel {} (level {}) just asked: \"{}\". You answer him in that channel with "
+        "one short line that really answers what he asked.", AreaName(bot->GetZoneId()), ChannelTitle(ch), sender->GetName(),
+        sender->GetLevel(), question.size() > 200 ? question.substr(0, 200) : question);
+    if (!fact.empty())
+        scene += " The true answer: " + fact + ". Say that in your own words and keep every name exactly as written.";
+    else
+        scene += " If you do not know, say so in a few words or tell him who would know (a city guard, a trainer); never make up a "
+                 "place, a person, a quest or a price.";
+    scene += " You may name " + sender->GetName() + ". Never more than one line, no greeting, no quotes. If you name a place for him: "
+           + ::Playerbot::V2::World::VanillaLevelPlaces(uint8(sender->GetLevel()));
+    scene += RecentPostsText(ChannelKey(uint32(bot->GetTeam()), ch, bot->GetZoneId()));
+    uint64 const id = WriteChannelTalk(cfg, bot, ch, scene, now_ms);
+    PostAsk ask{ ch, {}, {}, {}, true };
+    ask.close = true;
+    g_post_ask[id] = std::move(ask);
+    TC_LOG_INFO("playerbot.v2", "[bridge] {} answers {}'s question in {}{}", bot->GetName(), sender->GetName(), ChannelTitle(ch),
+                fact.empty() ? "" : " (with the true answer)");
+    return true;
 }
 
 std::vector<std::pair<std::string, std::string>> BotBridge::TakeTalk(uint64 key)
