@@ -450,6 +450,7 @@ struct NearbyUnit
     // master Victor Nefarius' Shadow Command turned (bwl_nefarian 1111b: the tanks reserved the warlocks' Succubus, Voidwalker and
     // Felhunter as "pack mobs not pulled yet" and held for them, 5-22 times a run). Main nearby-enemy scan only.
     bool       player_owned = false;
+    ObjectGuid owner_guid;   // the player who owns / controls it (pets, guardians, totems); empty otherwise
     // A creature a player summoned (a TempSummon whose summoner is a player) that is not the player's own: Maexxna's Web Wrap (16486), summoned
     // by the raider it holds. It never fights (its script ignores line of sight and attacks), so it never reads as engaged: the tanks reserved
     // it as a pack mob "not pulled yet" and held for it (naxx_maexxna r27). Main nearby-enemy scan only.

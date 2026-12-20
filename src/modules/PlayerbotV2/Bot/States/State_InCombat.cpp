@@ -2903,6 +2903,7 @@ static void NoFightTick(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& e
 //   kick_cc          interrupt an enemy player's cast on us or on a friend (Polymorph, Fear, a big nuke)
 //   slow_efc         (battleground) the class snare on the enemy flag carrier in reach
 //   drop_cc_victim   leave a victim held by a friendly crowd control (hitting it breaks the control) for the nearest enemy player
+//   off_pet          leave an enemy player's pet (above 25%) for a player in reach, its master first
 //   kite             a ranged bot with an enemy player in melee on it: slow or control it (PvpPeelSpell), then step back while it is
 //                    slowed or controlled
 //   retreat          (battleground) under 40% with 3+ enemy players close and fewer than 2 friends: escape spell, then back to the team
@@ -3171,6 +3172,35 @@ bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bo
                     TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} drop_cc_victim: {} is held by a friend, attacks {}", s.name(),
                                 v->guid.GetCounter(), alt->guid.GetCounter());
                 ai.set_last_rule_fired("combat:pvp_drop_cc_victim");
+                return true;
+            }
+        }
+    }
+
+    // (3b) Off the pet: a bot on an enemy player's pet while players are in reach goes for the players (the pet's master first). Players
+    // kill a pet only when it is nearly dead or nobody else is there. Playtest 2026-12-20: the bots kept hitting hunters' and warlocks' pets.
+    {
+        NearbyUnit const* v = s.victim_info();
+        if (v && !v->is_player && v->player_owned && v->hp > 0 && v->hp_pct() > 25)
+        {
+            bool const ranged = IsRangedSpec(s.cls(), uint16(s.spec()));
+            float const reach = ranged ? 30.0f : 10.0f;
+            NearbyUnit const* alt = nullptr;
+            float best = reach * reach;
+            for (auto const& e : s.nearby_enemies())
+            {
+                if (!in_play(e) || e.is_cc_locked || (ranged && !e.in_los)) continue;
+                float const d2 = PvpDist2(s, e);
+                if (d2 > reach * reach) continue;
+                if (e.guid == v->owner_guid) { alt = &e; break; }   // the master in reach wins
+                if (d2 < best) { best = d2; alt = &e; }
+            }
+            if (alt && emit.start_attack(alt->guid))
+            {
+                if (PvpLogDue(s, 6))
+                    TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} off_pet: leaves pet {} ({}%) for player {}{}", s.name(), v->entry, v->hp_pct(),
+                                alt->guid.GetCounter(), alt->guid == v->owner_guid ? " (its master)" : "");
+                ai.set_last_rule_fired("combat:pvp_off_pet");
                 return true;
             }
         }

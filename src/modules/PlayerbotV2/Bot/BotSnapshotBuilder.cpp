@@ -5824,6 +5824,7 @@ std::shared_ptr<BotSnapshot const> BotSnapshotBuilder::Build(Player* p, BotAI* b
             NearbyUnit u{};
             u.guid   = t->GetGUID();
             u.player_owned = t->GetTypeId() != TYPEID_PLAYER && t->GetCharmerOrOwnerPlayerOrPlayerItself() != nullptr;
+            if (u.player_owned) u.owner_guid = t->GetCharmerOrOwnerPlayerOrPlayerItself()->GetGUID();
             if (TempSummon const* summon = t->ToTempSummon())
                 u.player_summoned = summon->GetSummonerGUID().IsPlayer();
             u.hostile = t->IsHostileTo(p);
