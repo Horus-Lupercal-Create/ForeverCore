@@ -284,6 +284,19 @@ void DriveTeleportAck(Player* p)
         WorldPackets::Movement::MoveTeleportAck ackPacket(std::move(data));
         ackPacket.Read();
         sess->HandleMoveTeleportAck(ackPacket);
+        // Tell the players around where the bot landed. The core's teleport broadcast (MoveUpdateTeleport, Unit::SendTeleportPacket)
+        // carries the mover's movement info as it was BEFORE the teleport, and a real client then reports its new place with its next
+        // movement packet. A headless bot sends none: the players nearby kept seeing it where it was, and its next walk was drawn as a
+        // run from there. Playtest 2026-12-20, Arathi: a released ghost seen "walking from its corpse to the graveyard" although the
+        // server had set it down at the graveyard at once.
+        if (p->GetTeleportState() == TeleportState::NotTeleporting && p->IsInWorld())
+        {
+            p->m_movementInfo.pos.Relocate(p->GetPositionX(), p->GetPositionY(), p->GetPositionZ(), p->GetOrientation());
+            p->m_movementInfo.time = GameTime::GetGameTimeMS();
+            WorldPackets::Movement::MoveUpdateTeleport upd;
+            upd.Status = &p->m_movementInfo;
+            p->SendMessageToSet(upd.Write(), false);
+        }
     }
 }
 

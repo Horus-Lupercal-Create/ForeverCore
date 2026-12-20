@@ -3664,6 +3664,86 @@ bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bo
         }
     }
 
+    // (2a') Battleground healer alone: it never fights on its own (Roland 2026-12-20, Ivor healed himself to death at the Lumber Mill
+    // under a hunter's boar). With no living friend within 25 y and an enemy within 30 y, it falls back to the nearest friend (a damage
+    // dealer first) within 150 y, else to the nearest node we hold or the base; a melee on it gets the class control first.
+    if (s.in_battleground() && !i_am_carrier && ai.effective_role(s) == Role::Healer && !s.is_rooted() && !s.is_stunned())
+    {
+        bool friend_close = false;
+        NearbyUnit const* ally = nullptr;
+        float best = 150.0f * 150.0f;
+        bool best_dps = false;
+        for (auto const& f : s.nearby_friends())
+        {
+            if (f.hp <= 0 || f.guid == s.guid() || !f.is_player) continue;
+            float const d2 = PvpDist2(s, f);
+            if (d2 < 25.0f * 25.0f) { friend_close = true; break; }
+            bool const dps = f.role != Role::Healer;
+            if ((dps && !best_dps) || (dps == best_dps && d2 < best)) { best = d2; ally = &f; best_dps = dps; }
+        }
+        NearbyUnit const* threat = nullptr;
+        float tbest = 30.0f * 30.0f;
+        for (auto const& e : s.nearby_enemies())
+        {
+            if (e.hp <= 0 || e.untargetable || (!e.is_player && !e.player_owned) || e.is_cc_locked) continue;
+            float const d2 = PvpDist2(s, e);
+            if (d2 < tbest) { tbest = d2; threat = &e; }
+        }
+        if (!friend_close && threat)
+        {
+            // A melee on it: the class control first (Hammer of Justice, Psychic Scream, Frost Shock, Entangling Roots), once.
+            if (tbest < 6.0f * 6.0f && !threat->snared)
+            {
+                bool self_cast = false;
+                uint32 ctl = 0;
+                auto ok = [&](uint32 id) { return s.knows_spell(id) && s.is_ready(id); };
+                switch (s.cls())
+                {
+                    case CLASS_PALADIN: ctl = ok(853) && !threat->stun_immune ? 853u : 0u; break;
+                    case CLASS_PRIEST:  ctl = ok(8122) ? 8122u : 0u; self_cast = true; break;
+                    case CLASS_SHAMAN:  ctl = ok(8056) ? 8056u : 0u; break;
+                    case CLASS_DRUID:   ctl = ok(339) ? 339u : 0u; break;
+                    default: break;
+                }
+                if (ctl && emit.cast(ctl, self_cast ? ObjectGuid::Empty : threat->guid))
+                {
+                    if (PvpLogDue(s, 9))
+                        TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} healer_alone: spell {} on {} before falling back", s.name(), ctl, threat->guid.GetCounter());
+                    ai.set_last_rule_fired("combat:pvp_healer_alone");
+                    return true;
+                }
+            }
+            if (PvpStepDue(s, 1500))
+            {
+                float x, y, z; s.position(x, y, z);
+                float tx = 0.f, ty = 0.f, tz = z;
+                bool have = false;
+                if (ally) { tx = ally->x; ty = ally->y; tz = ally->z; have = true; }
+                else
+                {
+                    float nb = 0.f;
+                    for (auto const& n : s.bg_node_states())
+                    {
+                        if (n.owner_team != s.team() || n.is_contested || n.is_destroyed) continue;
+                        float const d2 = (n.x - x) * (n.x - x) + (n.y - y) * (n.y - y);
+                        if (!have || d2 < nb) { nb = d2; tx = n.x; ty = n.y; tz = n.z; have = true; }
+                    }
+                    BattlegroundAdvice const& adv = ai.bg_advice_cache().cached;
+                    if (!have && (adv.home_base_x != 0.f || adv.home_base_y != 0.f))
+                    { tx = adv.home_base_x; ty = adv.home_base_y; tz = adv.home_base_z; have = true; }
+                }
+                if (have && emit.move_to(tx, ty, tz, /*run*/ true))
+                {
+                    if (PvpLogDue(s, 10))
+                        TC_LOG_INFO("playerbot.v2", "[pvp_reflex] {} healer_alone: no friend within 25 y, enemy at {:.0f} y, falls back to {} ({:.0f},{:.0f})",
+                                    s.name(), std::sqrt(tbest), ally ? "a friend" : "a held node / the base", tx, ty);
+                    ai.set_last_rule_fired("combat:pvp_healer_alone");
+                    return true;
+                }
+            }
+        }
+    }
+
     // (2a) A duel, or players fought with no friend near: the duellist's play (PvpDuelPlay).
     {
         bool lone = duel;
