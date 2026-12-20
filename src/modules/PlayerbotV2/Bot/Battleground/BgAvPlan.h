@@ -277,6 +277,22 @@ namespace Playerbot::BgAvPlan
     struct AvPoint { float x, y, z; };
     constexpr AvPoint FinalGraveyard(uint8_t team) { return team == 2 ? AvPoint{ -1402.0f, -307.0f, 89.0f } : AvPoint{ 638.5f, -31.5f, 46.0f }; }
 
+    // Defense the way AV is played (Roland's playtest 2026-12-20, Classic AV guides): nobody garrisons the forward towers at the start,
+    // everyone pushes. Only once a team is down to its last two bunkers (Alliance: Dun Baldar North / South; Horde: East / West
+    // Frostwolf Tower) does it hold them, with 20 to 30% of the roster (25% here), so the rest can keep pushing.
+    constexpr AvPoint LastFortA(uint8_t team) { return team == 2 ? AvPoint{ -1303.0f, -317.0f, 0.f } : AvPoint{ 553.8f, -78.7f, 0.f }; }
+    constexpr AvPoint LastFortB(uint8_t team) { return team == 2 ? AvPoint{ -1298.0f, -267.0f, 0.f } : AvPoint{ 674.0f, -143.1f, 0.f }; }
+    constexpr bool IsLastFort(uint8_t team, float x, float y)
+    {
+        AvPoint const a = LastFortA(team), b = LastFortB(team);
+        return (x - a.x) * (x - a.x) + (y - a.y) * (y - a.y) < 30.0f * 30.0f || (x - b.x) * (x - b.x) + (y - b.y) * (y - b.y) < 30.0f * 30.0f;
+    }
+    constexpr int LastStandGarrison(int alive_free) { return alive_free < 4 ? 1 : (alive_free * 25 + 50) / 100; }
+    // Stop-the-cap on our own nodes while the push is on: at most 15% of the roster runs back (a tower takes minutes to burn and the
+    // attack retakes it later); 30% once the last stand is on.
+    constexpr int AvEmergencyBudget(int alive_free, bool last_stand) { int n = (alive_free * (last_stand ? 30 : 15)) / 100; return n < 1 ? 1 : n; }
+
+
     // The graveyard the general push takes before it goes on: of the graveyards nearer the general than our waiting spot (`stage`, an
     // index into `gy`, or -1 for the home base at home_x/home_y), the nearest to us that is not ours and settled; -1 when none is left
     // and the squad goes for the general. The enemy's last graveyard (FinalGraveyard of `enemy_team`) stands next to the general and is

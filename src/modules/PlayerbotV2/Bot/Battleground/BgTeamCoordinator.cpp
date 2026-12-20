@@ -522,6 +522,19 @@ void BgTeamCoordinator::PlanNodeRace(TeamPlanContext& ctx)
     // All-in strips garrisons to a single sentry; turtle adds one.
     struct Demand { float x, y, z; int quota; bool emergency; uint32 contested_ms; };
     std::vector<Demand> defense;
+    // AV last stand (BgAvPlan::LastStandGarrison): our towers and bunkers other than the last two are all gone (razed or taken).
+    // Until then no standing garrison anywhere, the whole team pushes; from then on the last two bunkers are held.
+    bool const av = ctx.type_id == 1;
+    bool av_last_stand = false;
+    int av_cap_guards = 0;
+    if (av)
+    {
+        int forward_up = 0;
+        for (auto const& n : ctx.nodes)
+            if (!n.is_destroyed && n.owner_team == ctx.team && NodePriorityFor(ctx, n) == 2 && !BgAvPlan::IsLastFort(ctx.team, n.x, n.y))
+                ++forward_up;
+        av_last_stand = forward_up == 0;
+    }
     for (auto const& n : ctx.nodes)
     {
         // How long the enemy has been capping this node (first plan that saw it contested); cleared when it stops being contested.
@@ -542,8 +555,17 @@ void BgTeamCoordinator::PlanNodeRace(TeamPlanContext& ctx)
                                true, contested_ms});
         else if (n.owner_team == ctx.team && !n.is_contested)
         {
+            if (av && !(av_last_stand && BgAvPlan::IsLastFort(ctx.team, n.x, n.y)))
+                continue;   // AV: nobody stands on a forward tower, graveyard or mine
             int quota = all_in ? 1 : std::clamp(enemy_near(n), 1, 3);
             if (turtle) ++quota;
+            if (av)   // last stand: half of the 25% on each of the two bunkers
+            {
+                int alive_n = 0;
+                for (auto const& m : ctx.members)
+                    if (m.alive && !m.assigned && !m.is_carrier) ++alive_n;
+                quota = std::max(1, (BgAvPlan::LastStandGarrison(alive_n) + 1) / 2);
+            }
             defense.push_back({n.x, n.y, n.z, quota, false, 0u});
         }
         else if (n.owner_team == ctx.team && n.is_contested)
@@ -552,8 +574,9 @@ void BgTeamCoordinator::PlanNodeRace(TeamPlanContext& ctx)
             // undoes it, so a guard holds the banner while the attack squad
             // moves on to the next node instead of standing on this one for
             // the whole timer.
-            defense.push_back({n.x, n.y, n.z,
-                               std::clamp(enemy_near(n) + 1, 1, 3), false, 0u});
+            int const guard_quota = av ? 1 : std::clamp(enemy_near(n) + 1, 1, 3);
+            if (av) av_cap_guards += guard_quota;
+            defense.push_back({n.x, n.y, n.z, guard_quota, false, 0u});
         }
     }
     std::stable_sort(defense.begin(), defense.end(),
@@ -659,15 +682,14 @@ void BgTeamCoordinator::PlanNodeRace(TeamPlanContext& ctx)
     };
     // The brawlers come out of the garrisons first: a bot fighting in the valley is not standing on a tower.
     int garrison_budget = std::max(1, int(float(alive_free) * 0.6f * (1.0f - 0.6f * mid_share)));
-    // Alterac is a race, not Arathi: players leave a few defenders at the bunkers and towers on the enemy's road and push the rest
-    // (towers, captain, general). With 60% of the roster on garrisons the bots stood on their own towers all match (playtest
-    // 2026-12-20: "they play it like Warsong, Alterac is different"). One in five holds; enemies capping a node still draw the
-    // nearest bots (emergency budget below).
-    if (ctx.type_id == 1)
-        garrison_budget = std::min(garrison_budget, std::max(1, alive_free / 5));
+    // Alterac is a race (playtest 2026-12-20 and the Classic AV guides): no garrison on the forward towers, the whole team pushes;
+    // a single guard stays on a tower we are burning; once only the last two bunkers are left, 25% of the roster holds them.
+    // Enemies capping one of our nodes draw at most 15% (30% in the last stand) of the nearest bots (emergency budget below).
+    if (av)
+        garrison_budget = av_cap_guards + (av_last_stand ? BgAvPlan::LastStandGarrison(alive_free) : 0);
     if (captain_first || general_due)
         garrison_budget = std::min(garrison_budget, std::max(0, alive_free - captain_reserve));
-    const int emergency_budget = std::max(1, (alive_free * 3) / 4);
+    const int emergency_budget = av ? BgAvPlan::AvEmergencyBudget(alive_free, av_last_stand) : std::max(1, (alive_free * 3) / 4);
     int spent = 0;
     // AV defender flip (mod-playerbots BGT 1919-1931): a bot already deep in the enemy half does not garrison; it keeps free for the attack.
     // Chance 20 + 15 per own node razed, rolled per bot per minute (stable inside the minute). Emergencies still take whoever is nearest.
