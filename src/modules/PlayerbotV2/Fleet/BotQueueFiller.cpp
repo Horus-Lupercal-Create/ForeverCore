@@ -441,6 +441,33 @@ void BotQueueFiller::Fill(FillRequest const& req)
         // have been respec'd into the open healer slot.
         auto try_queue_role = [&](Role r) -> bool
         {
+            // Battleground: no role is required (see NeedsFor), but a side of damage dealers only has no healing at all (playtest
+            // 2026-12-20: "there are no healers in the battlegrounds"). A healer-spec bot, or a hybrid one respecced into healing,
+            // takes a damage place up to one side in five; a tank-spec bot takes a damage place as it is (its tank build carries the
+            // flag well). The places are the damage ones, so the fill total and the JIT creation are unchanged.
+            if (is_bg && r != Role::Dps)
+            {
+                if (r == Role::Tank)
+                {
+                    if (!IsTankSpec(cls, spec) || queued_d >= needs.dps) return false;
+                }
+                else
+                {
+                    uint32 const bg_heal_cap = std::max(2u, needs.dps / 5u);
+                    if (queued_h >= bg_heal_cap || queued_d >= needs.dps) return false;
+                    if (!IsHealerSpec(cls, spec))
+                    {
+                        uint32 const target = HealerSpecForClass(cls);
+                        if (target == 0 || !inline_respec(target)) return false;
+                        spec = uint16(target);
+                    }
+                }
+                queue_role(Role::Dps);
+                if (r == Role::Healer) ++queued_h;
+                ++queued_d;
+                mix.Add(cls, r == Role::Tank ? 1 : 2);
+                return true;
+            }
             // Capacity check.
             if (is_bg && r == Role::Dps && mix.cls[cls < mix.cls.size() ? cls : 0] >= dps_class_cap) return false;
             if (r == Role::Tank   && queued_t >= needs.tanks)   return false;
