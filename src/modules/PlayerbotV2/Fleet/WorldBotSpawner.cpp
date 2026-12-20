@@ -2157,6 +2157,10 @@ bool WorldBotSpawner::RetireBot(Player* bot, uint32 now_ms, std::vector<Anchor> 
     ObjectGuid const g = bot->GetGUID();
     if (leaving_.contains(g.GetCounter()))
         return false;   // already on its way out
+    // A bot at a campfire, in a duel or watching one by a gate stays while the show lasts (the show lets it go when the player leaves).
+    // Retiring them emptied the rings within a minute ("too few left") and walked them out through the gate in front of the player.
+    if (AtGateShow(g.GetCounter()))
+        return false;
     // AhLikeLive: an open-world bot leaving with goods to sell is the next one a capital takes in (FinishSpawn), as live players ride to
     // town to sell what they found. Kept for an hour; the list holds at most 2000.
     if (::Playerbot::V2::AhLive::Cfg().enabled && !::Playerbot::V2::World::IsVanillaCapitalZone(bot->GetZoneId()) && CarriesAhGoods(bot))
@@ -2591,7 +2595,10 @@ void WorldBotSpawner::DriveGateDuels(uint32 now_ms, std::vector<Anchor> const& a
     last_gate_ms_ = now_ms;
 
     float const radius = gcfg.gate_duels_radius();
-    constexpr float kCandidateYards = 150.0f;   // only bots this near the gate are drawn into a pair: a short walk, not a trek across the city
+    // Bots this near the gate are drawn into a pair and walk out to it (idle:gate_duel). 150 y left the gate empty: the crowd a player
+    // sees by the Stormwind gate is placed in the town and in Goldshire, 200 to 450 y away ("no free bot within 150 yd" with 196 bots
+    // on the map, one duel in a whole evening). A run of 450 y takes about a minute, well inside kStartDeadlineMs.
+    constexpr float kCandidateYards = 450.0f;
     uint32 const pairs_cap = gcfg.gate_duels_pairs();
     bool near_city[kCityCount] = {};
     bool any_near = false;
@@ -2927,12 +2934,15 @@ void GatherSay(uint64 bot, std::string text)
 
 } // namespace
 
+// The classic Basic Campfire object (what spell 818 makes on vanilla data): put down when lighting one by spell makes no object.
+static constexpr uint32 kBasicCampfireGo = 29784u;
+
 void WorldBotSpawner::DriveGatherings(uint32 now_ms, std::vector<Anchor> const& anchors)
 {
     using namespace ::Playerbot::V2::Gathering;
     namespace GD = ::Playerbot::V2::GateDuels;
     constexpr uint32 kPassMs = 2000u;
-    constexpr float  kCandidateYards = 200.0f;   // bots this near the gate are asked over
+    constexpr float  kCandidateYards = 450.0f;   // bots this near the gate are asked over (200 found 0-2 of the 3 needed at Stormwind)
     constexpr float  kArrivedYards = 2.5f;
     Board& board = Board::Get();
     auto const& cfg = Services::Config().gathering();
@@ -3013,6 +3023,9 @@ void WorldBotSpawner::DriveGatherings(uint32 now_ms, std::vector<Anchor> const& 
                 bool const keep = p && p->IsAlive() && !p->IsInCombat() && !p->GetGroup() && !p->duel && p->GetMapId() == GD::kCities[r.city].map
                     && !p->IsBeingTeleported() && board.Has(*m);
                 if (keep) { ++m; continue; }
+                TC_LOG_INFO("playerbot.v2", "[gathering] {} leaves the {} ring: {}", p ? p->GetName() : std::to_string(*m), GD::kCities[r.city].name,
+                    !p ? "logged out" : !p->IsAlive() ? "dead" : p->IsInCombat() ? "in combat" : p->GetGroup() ? "grouped" : p->duel ? "duelling"
+                    : p->IsBeingTeleported() ? "teleported" : p->GetMapId() != GD::kCities[r.city].map ? "left the map" : "seat taken back");
                 release_bot(*m, p ? kRestAfterMs : 0u);
                 r.talkers.erase(std::remove(r.talkers.begin(), r.talkers.end(), *m), r.talkers.end());
                 m = r.members.erase(m);
@@ -3064,6 +3077,8 @@ void WorldBotSpawner::DriveGatherings(uint32 now_ms, std::vector<Anchor> const& 
                 uint32 const fire_spell = sSpellMgr->GetSpellInfo(1307227u, DIFFICULTY_NONE) ? 1307227u : 818u;
                 if (sSpellMgr->GetSpellInfo(fire_spell, DIFFICULTY_NONE))
                     keeper->CastSpell(keeper, fire_spell, true);
+                else if (sObjectMgr->GetGameObjectTemplate(kBasicCampfireGo))
+                    campfire_entry_ = kBasicCampfireGo;   // no spell in this data: the Basic Campfire object, the next pass puts it down
                 else
                 {
                     campfire_entry_ = UINT32_MAX;
@@ -3080,6 +3095,13 @@ void WorldBotSpawner::DriveGatherings(uint32 now_ms, std::vector<Anchor> const& 
                     campfire_entry_ = go->GetEntry();
                     go->DespawnOrUnsummon();   // the next pass puts one in the middle of the ring
                     TC_LOG_INFO("playerbot.v2", "[gathering] campfire object is entry {}", campfire_entry_);
+                }
+                else if (sObjectMgr->GetGameObjectTemplate(kBasicCampfireGo))
+                {
+                    // The spell made no object near the keeper (Forever's camping fire is not a spell focus): put the classic Basic
+                    // Campfire object down instead, as before the ring had no fire at all.
+                    campfire_entry_ = kBasicCampfireGo;
+                    TC_LOG_INFO("playerbot.v2", "[gathering] {} lit a campfire but no fire object appeared: using the Basic Campfire object {}", keeper->GetName(), kBasicCampfireGo);
                 }
                 else
                 {
@@ -3441,6 +3463,14 @@ void WorldBotSpawner::DriveGatherings(uint32 now_ms, std::vector<Anchor> const& 
     }
 }
 
+bool WorldBotSpawner::AtGateShow(uint64 id) const
+{
+    if (::Playerbot::V2::Gathering::Board::Get().Has(id))
+        return true;
+    ::Playerbot::V2::GateDuels::Assignment taken;
+    return ::Playerbot::V2::GateDuels::Board::Get().Find(id, taken);
+}
+
 bool WorldBotSpawner::GatherFree(BotId id, Player* p, uint32 now_ms) const
 {
     namespace GD = ::Playerbot::V2::GateDuels;
@@ -3733,7 +3763,7 @@ void WorldBotSpawner::DriveIdleSwap(uint32 now_ms, std::vector<Anchor> const& an
         if (!p || !p->IsInWorld() || !p->IsAlive() || !p->GetMap() || p->IsBeingTeleported() || p->IsInFlight() || p->GetTransport())
             continue;
         if (!owner_.IsAmbientBot(BotId(id), p) || p->GetGroup() || p->IsInCombat() || p->InBattleground() || p->InBattlegroundQueue()
-            || p->GetMap()->IsDungeon() || p->GetMap()->IsBattlegroundOrArena() || p->IsSitState())
+            || p->GetMap()->IsDungeon() || p->GetMap()->IsBattlegroundOrArena() || p->IsSitState() || AtGateShow(id))
             continue;
         Anchor const* nearest = nullptr;
         float best = cfg_.activity_radius;
@@ -5011,6 +5041,7 @@ void WorldBotSpawner::DrivePassers(uint32 now_ms, std::vector<Anchor> const& anc
             if (p->GetGroup() || p->IsInCombat() || !p->IsAlive() || p->IsInFlight() || p->IsInWater() || p->GetTransport()) return;
             uint64 const k = uint64(id);
             if (passers_.contains(k) || leaving_.contains(k) || pending_.contains(k) || seeding_.contains(k) || fly_in_.contains(k)) return;
+            if (AtGateShow(k)) return;   // sitting at a gate campfire or duelling: not sent past the player
             if (!owner_.SetupDone(k)) return;
             float const d = Dist2D(p->GetPositionX(), p->GetPositionY(), a.x, a.y);
             if (d >= 40.0f && d < sight && (!near_pick || !urand(0, 2)))

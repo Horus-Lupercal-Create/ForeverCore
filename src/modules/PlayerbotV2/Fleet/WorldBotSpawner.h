@@ -235,6 +235,9 @@ private:
     void DriveGatherings(uint32 now_ms, std::vector<Anchor> const& anchors);  // bots at a campfire and in a group outside the gate, talking (Gathering.h)
     void FormStreetChats(uint32 now_ms, std::vector<Anchor> const& anchors);  // and small chats inside the cities where a player walks
     bool GatherFree(BotId id, Player* p, uint32 now_ms) const;                // a world bot free to join a gathering or a chat now
+    // The bot holds a place in a show outside a gate (a gate duel, an onlooker, a campfire or standing ring, a street chat): the
+    // retire, idle-swap and passer drivers leave it alone while the show lasts.
+    bool AtGateShow(uint64 id) const;
     // Level range of the bots around this anchor: its zone's, lifted to MinLevel, except on Zephras Isle (Fleet/SkyborneIsle.h).
     void WindowFor(Anchor const& a, uint8& lo, uint8& hi) const;
     bool PlaceNear(Player* bot, Player* anchor);
