@@ -749,6 +749,17 @@ void Initialize()
 // kVarietyIlvlBand is in the header: a companion gear re-roll uses the same band (BotPopulationManager::RerollCompanionGear).
 constexpr int32 kVarietyScoreMargin = 40;
 
+// A hunter's ranged slot holds a bow, a gun or a crossbow: Auto Shot and every shot (Arcane, Serpent Sting, Concussive) need one, and a
+// thrown weapon or a wand in that slot fails them all with EQUIPPED_ITEM_CLASS (playtest 2026-12-20: a level 10 hunter with the thrown
+// Cheese Knife cast no shot in a whole duel, "[autoshot_held] ... check 34").
+static bool HunterRangedRefused(uint8 cls, uint8 slot, ItemTemplate const* tpl)
+{
+    if (cls != CLASS_HUNTER || slot != EQUIPMENT_SLOT_RANGED || !tpl) return false;
+    if (tpl->GetClass() != ITEM_CLASS_WEAPON) return true;
+    uint32 const sc = tpl->GetSubClass();
+    return sc != ITEM_SUBCLASS_WEAPON_BOW && sc != ITEM_SUBCLASS_WEAPON_GUN && sc != ITEM_SUBCLASS_WEAPON_CROSSBOW;
+}
+
 bool UsesThrownRanged(uint8 cls)
 {
     return (cls == CLASS_WARRIOR || cls == CLASS_ROGUE) && Services::Config().behavior_tank_ranged_weapon();
@@ -1256,6 +1267,8 @@ ItemTemplate const* PickLivePiece(GearGenerationContext const& ctx, uint8 slot, 
             continue;
         if (rules.thrown_only && slot == EQUIPMENT_SLOT_RANGED && tpl->GetSubClass() != ITEM_SUBCLASS_WEAPON_THROWN)
             continue;
+        if (HunterRangedRefused(ctx.cls, slot, tpl))
+            continue;
         if (rules.shield_tank && slot == EQUIPMENT_SLOT_MAINHAND && tpl->GetInventoryType() == INVTYPE_2HWEAPON)
             continue;
         if (rules.shield_tank && slot == EQUIPMENT_SLOT_OFFHAND && tpl->GetInventoryType() != INVTYPE_SHIELD)
@@ -1463,6 +1476,7 @@ std::vector<GearItem> GenerateGearFor(GearGenerationContext const& ctx)
             }
             // Warrior / rogue ranged slot: thrown only (a bow or gun needs ammo nobody restocks; thrown is its own ammo).
             if (thrown_only && slot == EQUIPMENT_SLOT_RANGED && tpl->GetSubClass() != ITEM_SUBCLASS_WEAPON_THROWN) continue;
+            if (HunterRangedRefused(ctx.cls, slot, tpl)) continue;
             if (ctx.wearer && (ctx.wearer->CanUseItem(tpl) != EQUIP_ERR_OK ||
                                (tpl->GetSkill() && !ctx.wearer->GetSkillValue(tpl->GetSkill()))))
                 continue;
@@ -1897,6 +1911,7 @@ std::vector<GearItem> GenerateGearFor(GearGenerationContext const& ctx)
                     // throws (Playerbot.Behavior.TankRangedWeapon) is refused here.
                     if ((tpl->GetInventoryType() == INVTYPE_RELIC && !RelicFitsClass(tpl->GetSubClass(), ctx.cls)) ||
                         (thrown_only && slot == EQUIPMENT_SLOT_RANGED && tpl->GetSubClass() != ITEM_SUBCLASS_WEAPON_THROWN) ||
+                        HunterRangedRefused(ctx.cls, slot, tpl) ||
                         (tpl->GetClass() == ITEM_CLASS_WEAPON && (tpl->GetSubClass() > 31 || !(WeaponMaskForClass(ctx.cls) & (1u << tpl->GetSubClass())))) ||
                         !::Playerbot::Gear::ClassMayWear(tpl, ctx.cls))
                     {
