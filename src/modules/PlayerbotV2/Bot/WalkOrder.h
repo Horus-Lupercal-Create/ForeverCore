@@ -16,10 +16,16 @@ struct WalkOrder
     std::atomic<std::uint8_t> kind{None};
     std::atomic<float> x{0.0f}, y{0.0f}, z{0.0f};
     std::atomic<bool> ride{false};       // mount up first if the bot has a mount (Playerbot.World.RideLikeLive), get down on arrival
+    // Progress watch (State_Idle): the best distance to the target so far and when it last shrank by 5 y. A walk that makes no
+    // progress for 45 s is given up (playtest 2026-12-20: bots walking in at the Stormwind gate went back and forth against the
+    // gate for many minutes, "[wedge] ... rule=idle:arrive_walk").
+    std::atomic<float> best_dist{-1.0f};
+    std::atomic<std::uint32_t> progress_ms{0};
 
     void Set(Kind k, float tx, float ty, float tz, bool mount = false)
     {
         x.store(tx); y.store(ty); z.store(tz); kind.store(k); ride.store(mount);
+        best_dist.store(-1.0f); progress_ms.store(0);
         active.store(true, std::memory_order_release);
     }
     void Clear() { active.store(false, std::memory_order_release); kind.store(None); }

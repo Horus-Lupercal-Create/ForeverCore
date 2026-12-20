@@ -23422,8 +23422,25 @@ void DispatchIdle(BotAI& ai,
             // Live players ride in and out of town (Playerbot.World.RideLikeLive): mount first when the walk is a long one. Tried once
             // per zone through the same lockout as the travel mount, so a no-mount place just walks.
             uint64 const ride_key = (uint64(0xFBu) << 48) | (uint64(s.raw().position.map_id) << 32) | uint64(s.raw().area.zone_id);
+            // Progress watch (WalkOrder::best_dist): 45 s without getting 5 y closer ends the walk where the bot stands.
+            bool stuck_walk = false;
+            {
+                float const d = std::sqrt(wdx * wdx + wdy * wdy);
+                uint32 const now_w = s.published_at_ms();
+                float const best = wo.best_dist.load();
+                if (best < 0.0f || d < best - 5.0f) { wo.best_dist.store(d); wo.progress_ms.store(now_w); }
+                else if (wo.progress_ms.load() != 0 && now_w - wo.progress_ms.load() > 45000u) stuck_walk = true;
+            }
             if (!s.is_alive() || s.in_combat() || s.in_group() || s.is_in_instance() || s.in_battleground() || s.on_transport())
                 wo.Clear();
+            else if (stuck_walk)
+            {
+                TC_LOG_INFO("playerbot.v2", "[walk_order] {} gives up its {} walk to ({:.0f},{:.0f}): no progress for 45 s at ({:.0f},{:.0f})",
+                            s.name(), wo.kind.load() == ::Playerbot::V2::WalkOrder::Arrive ? "arrive" : "leave", wo.x.load(), wo.y.load(),
+                            wbx, wby);
+                emit.stop_movement();
+                wo.Clear();   // an arriving bot is a resident from here; a leaving one waits where it is to be logged out
+            }
             else if (wo.ride.load() && !s.is_mounted() && !::Playerbot::V2::TravelForm::Active(s) && !s.is_swimming() && !s.is_casting()
                      && (s.best_mount_spell() != 0 || ::Playerbot::V2::TravelForm::Known(s) != 0)
                      && wdx * wdx + wdy * wdy > 40.0f * 40.0f
