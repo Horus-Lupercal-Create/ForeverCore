@@ -5276,7 +5276,13 @@ std::shared_ptr<BotSnapshot const> BotSnapshotBuilder::Build(Player* p, BotAI* b
                 if (IsDemoApDebuff(asi->Id))
                     NoteApDebuff(u, abase);
                 if (asi->Mechanic == MECHANIC_ROOT) u.root_caster = abase->GetCasterGUID();   // MarkCc: Entangling Roots up (not CC-locked)
-                if (asi->Mechanic == MECHANIC_ROOT || asi->Mechanic == MECHANIC_SNARE) u.snared = true;   // Concussive Shot, Wing Clip, Frostbolt: a hunter can step back
+                // Concussive Shot, Wing Clip, Frostbolt: a hunter can step back. The mechanic sits on the effect for most vanilla snares
+                // (Wing Clip, Frost Nova), not on the spell: playtest 2026-12-20, 104 kite slows and 5 steps back, the slow was never seen.
+                if (asi->Mechanic == MECHANIC_ROOT || asi->Mechanic == MECHANIC_SNARE
+                    || (asi->GetAllEffectsMechanicMask() & ((uint64(1) << MECHANIC_ROOT) | (uint64(1) << MECHANIC_SNARE)))
+                    || abase->HasEffectType(SPELL_AURA_MOD_DECREASE_SPEED) || abase->HasEffectType(SPELL_AURA_MOD_ROOT)
+                    || abase->HasEffectType(SPELL_AURA_MOD_ROOT_2))
+                    u.snared = true;
                 int pri = -1;
                 switch (asi->Mechanic)
                 {
@@ -6055,7 +6061,13 @@ std::shared_ptr<BotSnapshot const> BotSnapshotBuilder::Build(Player* p, BotAI* b
                 if (IsDemoApDebuff(asi->Id))
                     NoteApDebuff(u, abase);
                 if (asi->Mechanic == MECHANIC_ROOT) u.root_caster = abase->GetCasterGUID();   // MarkCc: Entangling Roots up (not CC-locked)
-                if (asi->Mechanic == MECHANIC_ROOT || asi->Mechanic == MECHANIC_SNARE) u.snared = true;   // Concussive Shot, Wing Clip, Frostbolt: a hunter can step back
+                // Concussive Shot, Wing Clip, Frostbolt: a hunter can step back. The mechanic sits on the effect for most vanilla snares
+                // (Wing Clip, Frost Nova), not on the spell: playtest 2026-12-20, 104 kite slows and 5 steps back, the slow was never seen.
+                if (asi->Mechanic == MECHANIC_ROOT || asi->Mechanic == MECHANIC_SNARE
+                    || (asi->GetAllEffectsMechanicMask() & ((uint64(1) << MECHANIC_ROOT) | (uint64(1) << MECHANIC_SNARE)))
+                    || abase->HasEffectType(SPELL_AURA_MOD_DECREASE_SPEED) || abase->HasEffectType(SPELL_AURA_MOD_ROOT)
+                    || abase->HasEffectType(SPELL_AURA_MOD_ROOT_2))
+                    u.snared = true;
                 int pri = -1;
                 switch (asi->Mechanic)
                 {
