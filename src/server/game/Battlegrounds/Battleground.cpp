@@ -540,9 +540,10 @@ Battleground::StartGateInfo const& Battleground::GetStartGate(TeamId teamId, Wor
     std::vector<GameObject*> doors;
     searcher->GetGameObjectListWithOptionsInGrid(doors, 150.0f, options);
 
-    // The closed doors by distance from the team's start position. The nearest one closes the room; a door pair is mirrored about
-    // the start, so a door within 25 y further out belongs to the same line, while the next line out (the vestibule beyond the
-    // inner doors in Warsong Gulch) is farther.
+    // The closed doors by distance from the team's start position. The nearest one closes the room; the leaves of the same gate
+    // stand within a few yards of it. A door further away is another exit: the Warsong Gulch start rooms have two, about 36 y
+    // apart, and averaging them put the gate in the wall between them (playtest, Horde start: every bot stood pressed against
+    // that wall through the countdown).
     std::vector<std::pair<float, GameObject const*>> closed;
     for (GameObject const* door : doors)
         if (door->GetGoState() == GO_STATE_READY)
@@ -553,10 +554,11 @@ Battleground::StartGateInfo const& Battleground::GetStartGate(TeamId teamId, Wor
 
     float sx = 0.0f, sy = 0.0f, sz = 0.0f;
     uint8 n = 0;
+    GameObject const* nearest = closed.front().second;
     for (auto const& [dist, door] : closed)
     {
-        if (dist > closed.front().first + 25.0f)
-            break;
+        if (door->GetExactDist2d(nearest) > 12.0f)
+            continue;
         sx += door->GetPositionX(); sy += door->GetPositionY(); sz += door->GetPositionZ();
         ++n;
     }
