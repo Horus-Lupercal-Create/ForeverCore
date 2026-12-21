@@ -9,6 +9,7 @@
 #include "Bot/Formation.h"                      // StableJitter / MeleeArcSpot (SpreadOut)
 #include "Bot/BotSnapshotView.h"
 #include "Bot/DuelPlay.h"                       // DuelCountdownPrep
+#include "Bot/Brain/DuelBrain.h"                // the scoring brain in duels (Playerbot.Brain.Duel.Enable)
 #include "Bot/SpellFamily.h"
 #include "Bot/CompanionLeash.h"
 #include "Bot/GroupControl.h"
@@ -3605,6 +3606,8 @@ bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bo
         return false;
     bool const duel = s.duel_in_progress();
     ObjectGuid const duel_foe = duel ? s.raw().social_events.duel_opponent : ObjectGuid::Empty;
+    // The scoring brain plays this duel (its class has a table): it also owns the interrupts, with a human reaction time.
+    bool const brain_duel = duel && Brain::DuelBrainActive(s);
     // In a duel only the opponent counts: a bot does not kick or chase a bystander.
     auto in_play = [&](NearbyUnit const& e)
     {
@@ -3636,7 +3639,7 @@ bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bo
         namespace Ik = Combat::Interrupt;
         Ik::Ability const a = Ik::ClassicAbility(s);
         uint32 const now = s.published_at_ms();
-        if (a.spell && Ik::Ready(s, a) && now - ai.last_interrupt_ms() >= 500)
+        if (!brain_duel && a.spell && Ik::Ready(s, a) && now - ai.last_interrupt_ms() >= 500)
         {
             NearbyUnit const* healer = nullptr;
             NearbyUnit const* on_us = nullptr;
@@ -3826,7 +3829,17 @@ bool PvpReflexes(BotAI& ai, BotSnapshotView const& s, BotIntentEmitter& emit, bo
                 if (in_play(e) && PvpDist2(s, e) < 40.0f * 40.0f) ++players;
             lone = lone && players >= 1 && players <= 2;
         }
-        if (lone && PvpDuelPlay(ai, s, emit, duel, duel_foe))
+        bool foe_seen = false;
+        if (brain_duel)
+            for (auto const& e : s.nearby_enemies())
+                if (e.guid == duel_foe && e.hp > 0) { foe_seen = true; break; }
+        if (brain_duel && foe_seen)
+        {
+            // Below its filler score the brain returns false and the class rotation plays (the safety net).
+            if (Brain::DuelBrainTick(ai, s, emit, duel_foe))
+                return true;
+        }
+        else if (lone && PvpDuelPlay(ai, s, emit, duel, duel_foe))   // also the brain's duel when the opponent vanished (reveal)
             return true;
     }
 

@@ -2246,3 +2246,18 @@ Playerbot.ClassicTalents.WalkBudgetMs = 250
 #        Default:     1
 
 Playerbot.ClassicTalents.RowsPerTab = 1
+
+#
+#  Playerbot.Brain.Duel.Enable  (default 1, on) The scoring brain plays the bots' duels for the classes that have a table
+#                               (Classic warrior and mage for now; the others keep the duel rules). Each tick it scores every
+#                               duel option (Pummel a heal, Frost Nova the melee, Polymorph to reset, Ice Block...), picks the
+#                               best and lets the class rotation play below the filler score. Log lines: [brain_duel].
+#  Playerbot.Brain.Level        (1-5, default 4) How human the brain plays: 1 beginner (700 ms reactions, 25 % missed),
+#                               3 average (350 ms, 8 %), 5 expert (180 ms, 2 %).
+#  Playerbot.Brain.LevelSpread  (0-2, default 1) Each bot drifts from the level by up to this many steps (from its guid).
+#  Playerbot.Brain.Log          (default 1) One [brain_duel] line per decision change (and every 3 s): choice and top 3 scores.
+#
+Playerbot.Brain.Duel.Enable = 1
+Playerbot.Brain.Level = 4
+Playerbot.Brain.LevelSpread = 1
+Playerbot.Brain.Log = 1
