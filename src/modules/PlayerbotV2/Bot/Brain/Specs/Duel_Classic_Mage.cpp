@@ -24,6 +24,17 @@ constexpr uint32 kFireBlast    = 2136;
 constexpr uint32 kColdSnap     = 12472;
 constexpr uint32 kEvocation    = 12051;
 constexpr uint32 kManaShield   = 1463;
+// Forever spells (LazyKeyMage.h ids): Ice Lance, instant, 8 s cooldown shared with Fire Blast, x3 damage on a frozen target;
+// Fingers of Frost, two charges that make the target count as frozen (a priest or shaman dispels them: spend them at once);
+// Winter's Chill, five stacks on the target that empower Cone of Cold.
+constexpr uint32 kIceLance     = 1312002;
+constexpr uint32 kFingers      = 400670;
+constexpr uint32 kFingersAlt   = 400669;
+constexpr uint32 kWintersChill = 12579;
+
+bool HasFingers(DuelView const& v) { return v.has(kFingers) || v.has(kFingersAlt); }
+// The shatter spell: Ice Lance where the mage has it, else Fire Blast (they share the cooldown).
+uint32 ShatterSpell(DuelView const& v) { return v.ok(kIceLance) ? kIceLance : (v.ok(kFireBlast) ? kFireBlast : 0u); }
 
 // A step straight away from the opponent to `range` yards, at most once every 1.2 s.
 bool StepAway(DuelView& v, BotIntentEmitter& e, float range)
@@ -63,9 +74,8 @@ bool A_FrostNova(DuelView&, BotIntentEmitter& e) { return e.cast(kFrostNova); }
 float S_Blink(DuelView const& v)
 {
     if (!v.ok(kBlink) || !v.foe_melee || v.dist > 8.f) return 0.f;
+    // Blink breaks stuns and roots, not slows (a slowed mage who blinks is still slowed): kept for the Intercept or Charge stun.
     if (v.stunned || v.rooted) return v.melee_reacted ? 0.88f : 0.f;
-    // Snared with the melee on us and no Nova: Blink is the way out.
-    if (v.snared && !v.ok(kFrostNova) && !v.foe_frozen) return 0.72f;
     return 0.f;
 }
 bool A_Blink(DuelView&, BotIntentEmitter& e) { return e.cast(kBlink); }
@@ -80,17 +90,26 @@ float S_StepOut(DuelView const& v)
 }
 bool A_StepOut(DuelView& v, BotIntentEmitter& e) { return StepAway(v, e, 22.f); }
 
+// Shatter: Ice Lance (or Fire Blast) into a frozen target or with a Fingers of Frost charge; never Ice Lance into an unfrozen one.
 float S_Shatter(DuelView const& v)
 {
-    if (!v.foe_frozen || !v.ok(kFireBlast) || !v.in_range(kFireBlast) || v.foe_immune) return 0.f;
-    return v.dist < 14.f ? 0.60f : 0.66f;   // out of reach first, then the shatter
+    uint32 const sp = ShatterSpell(v);
+    if (!sp || v.foe_immune || !v.in_range(sp)) return 0.f;
+    if (HasFingers(v)) return 0.70f;   // charges get dispelled: spend them promptly
+    if (!v.foe_frozen) return 0.f;
+    return v.dist < 14.f ? 0.60f : 0.68f;   // out of reach first, then the shatter
 }
-bool A_Shatter(DuelView& v, BotIntentEmitter& e) { return e.cast(kFireBlast, v.foe.guid); }
+bool A_Shatter(DuelView& v, BotIntentEmitter& e) { return e.cast(ShatterSpell(v), v.foe.guid); }
 
 float S_ConeOfCold(DuelView const& v)
 {
-    if (!v.foe_melee || v.dist > 10.f || v.foe_snared || v.foe_held || v.foe_immune || !v.ok(kConeOfCold)) return 0.f;
-    return 0.64f;
+    if (v.dist > 10.f || v.foe_held || v.foe_immune || !v.ok(kConeOfCold)) return 0.f;
+    // A built-up Winter's Chill (+20 % a stack) or a frozen target makes the cone a finisher; else it is the slow for a melee.
+    AuraEntry const* wc = v.s.find_aura_any_caster(kWintersChill, v.foe.guid);
+    uint8 const stacks = wc ? wc->stacks : 0;
+    if (stacks >= 4 || v.foe_frozen) return 0.67f;
+    if (v.foe_melee && !v.foe_snared) return 0.64f;
+    return 0.f;
 }
 bool A_ConeOfCold(DuelView& v, BotIntentEmitter& e)
 {
@@ -129,7 +148,11 @@ bool A_ColdSnap(DuelView&, BotIntentEmitter& e) { return e.cast(kColdSnap); }
 float S_Counterspell(DuelView const& v)
 {
     if (!v.cast_reacted || v.foe_cast_left < 300 || !v.ok(kCounterspell) || !v.in_range(kCounterspell)) return 0.f;
-    return v.foe_heal_cast ? 0.97f : v.foe_cc_cast ? 0.90f : 0.72f;
+    if (v.foe_heal_cast) return 0.97f;
+    if (v.foe_cc_cast) return 0.90f;
+    // Against a class that heals, keep Counterspell for the heal that matters instead of the first cast.
+    bool const healer = v.foe_cls == CLASS_PRIEST || v.foe_cls == CLASS_PALADIN || v.foe_cls == CLASS_SHAMAN || v.foe_cls == CLASS_DRUID;
+    return healer ? 0.40f : 0.72f;
 }
 bool A_Counterspell(DuelView& v, BotIntentEmitter& e) { return e.cast(kCounterspell, v.foe.guid); }
 

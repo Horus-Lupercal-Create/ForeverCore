@@ -36,6 +36,8 @@ constexpr uint32 kSweeping     = 12292;
 constexpr uint32 kFear         = 5782;   // warlock
 constexpr uint32 kScream       = 8122;   // priest (instant: Berserker Rage ahead of it when the priest closes in)
 constexpr uint32 kHowl         = 5484;
+constexpr uint32 kSunder       = 7386;
+constexpr uint32 kDemoShout    = 1160;
 
 // A melee opponent's burst running now (worth a Disarm).
 constexpr uint32 kFoeBurst[] = { 1719 /*Recklessness*/, 12328 /*Death Wish*/, 13877 /*Blade Flurry*/, 13750 /*Adrenaline Rush*/ };
@@ -83,7 +85,8 @@ float S_Hamstring(DuelView const& v)
     bool const kiter = v.foe_cls == CLASS_MAGE || v.foe_cls == CLASS_HUNTER || v.foe_cls == CLASS_PRIEST || v.foe_cls == CLASS_WARLOCK
                     || v.foe_cls == CLASS_DRUID || v.foe_cls == CLASS_SHAMAN;
     uint32 const stance = Stance(v, kBattle) || Stance(v, kBerserker) ? 0u : kBattle;
-    return (kiter ? 0.80f : 0.58f) - SwapCost(v, stance);
+    // Guides: Hamstring stays on the target at all times, it is what keeps the warrior on it.
+    return (kiter ? 0.80f : 0.64f) - SwapCost(v, stance);
 }
 bool A_Hamstring(DuelView& v, BotIntentEmitter& e)
 {
@@ -177,21 +180,41 @@ float S_MortalStrike(DuelView const& v)
     if (!MeleeReady(v) || v.rage < 30 || !v.ok(kMortalStrike)) return 0.f;
     // The healing cut matters most against the classes that heal themselves.
     bool const healer = v.foe_cls == CLASS_PRIEST || v.foe_cls == CLASS_PALADIN || v.foe_cls == CLASS_DRUID || v.foe_cls == CLASS_SHAMAN;
-    return healer ? 0.78f : 0.66f;
+    // Forever: Mortal Strike cuts healing by 50 % and hits at 150 % since the 15 December tuning: the warrior's main blow.
+    return healer ? 0.82f : 0.72f;
 }
 bool A_MortalStrike(DuelView& v, BotIntentEmitter& e) { return e.cast(kMortalStrike, v.foe.guid); }
 
+// Overpower on cooldown, with a swap to Battle Stance for it (the guides' stance macro).
 float S_Overpower(DuelView const& v)
 {
-    if (!MeleeReady(v) || !Stance(v, kBattle) || v.rage < 5 || !v.ok(kOverpower)) return 0.f;
-    return 0.68f;
+    if (!MeleeReady(v) || v.rage < 5 || !v.ok(kOverpower)) return 0.f;
+    return 0.68f - SwapCost(v, kBattle);
 }
-bool A_Overpower(DuelView& v, BotIntentEmitter& e) { return e.cast(kOverpower, v.foe.guid); }
+bool A_Overpower(DuelView& v, BotIntentEmitter& e) { return CastIn(v, e, kBattle, kOverpower); }
+
+// Filler: Sunder Armor to 3 stacks on plate and shield wearers.
+float S_Sunder(DuelView const& v)
+{
+    if (!MeleeReady(v) || v.rage < 15 || !v.ok(kSunder)) return 0.f;
+    if (v.foe_cls != CLASS_WARRIOR && v.foe_cls != CLASS_PALADIN && v.foe_cls != CLASS_SHAMAN) return 0.f;
+    AuraEntry const* a = v.s.find_aura_any_caster(kSunder, v.foe.guid);
+    return (!a || a->stacks < 3) ? 0.34f : 0.f;
+}
+bool A_Sunder(DuelView& v, BotIntentEmitter& e) { return e.cast(kSunder, v.foe.guid); }
+
+// Demoralizing Shout against a melee: less damage taken, in any stance.
+float S_DemoShout(DuelView const& v)
+{
+    if (!v.foe_melee || v.dist > 9.f || v.rage < 10 || v.foe.ap_debuff_ms > 3000 || !v.ok(kDemoShout)) return 0.f;
+    return 0.40f;
+}
+bool A_DemoShout(DuelView&, BotIntentEmitter& e) { return e.cast(kDemoShout); }
 
 float S_Rend(DuelView const& v)
 {
-    // On a rogue a bleed keeps Vanish from stealthing it again.
-    if (v.foe_cls != CLASS_ROGUE || !MeleeReady(v) || v.rage < 10 || !v.ok(kRend) || v.foe_has(kRend) || v.foe.bleed_immune) return 0.f;
+    // On a rogue or a druid a bleed keeps it from stealthing again (Vanish, Prowl).
+    if ((v.foe_cls != CLASS_ROGUE && v.foe_cls != CLASS_DRUID) || !MeleeReady(v) || v.rage < 10 || !v.ok(kRend) || v.foe_has(kRend) || v.foe.bleed_immune) return 0.f;
     if (Stance(v, kBerserker)) return 0.f;
     return 0.50f - SwapCost(v, kBattle);
 }
@@ -248,6 +271,8 @@ Option<DuelView> const kWarrior[] = {
     { "brain_duel:rend_rogue",     Kind::Offense,  false, S_Rend,          A_Rend },
     { "brain_duel:burst",          Kind::Offense,  false, S_Burst,         A_Burst },
     { "brain_duel:bloodrage",      Kind::Utility,  false, S_Bloodrage,     A_Bloodrage },
+    { "brain_duel:demo_shout",     Kind::Defense,  false, S_DemoShout,     A_DemoShout },
+    { "brain_duel:sunder",         Kind::Offense,  false, S_Sunder,        A_Sunder },
 };
 
 } // namespace
