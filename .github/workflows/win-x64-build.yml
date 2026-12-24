@@ -89,7 +89,7 @@ jobs:
 
     - name: Build
       run: |
-        cmake --build ${{ steps.strings.outputs.build-output-dir }}
+        cmake --build ${{ steps.strings.outputs.build-output-dir }} -- -k 0   # fork: list every error in one run
 
     - name: Copy Dependencies
       continue-on-error: true   # fork: the runner image has no MySQL 8.0 libmysql.dll; the repack ships the DLLs
