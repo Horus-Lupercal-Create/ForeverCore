@@ -237,7 +237,7 @@ TEST_CASE("Alterac Valley: the attack list goes node by node, graveyards include
     REQUIRE(a.size() == 1);
 }
 
-TEST_CASE("Alterac Valley: Snowfall gets 40 percent of the free bots early and 20 percent later", "[battleground][av]")
+TEST_CASE("Alterac Valley: Snowfall is left alone, stalemate and last-fort rules", "[battleground][av]")
 {
     CHECK(SnowfallDetail(2, 0) == 0);
     CHECK(SnowfallDetail(20, 60000) == 0);   // Snowfall is left alone (race play)
@@ -250,7 +250,7 @@ TEST_CASE("Alterac Valley: Snowfall gets 40 percent of the free bots early and 2
     CHECK(!IsLastFort(1, -572.f, -263.f));            // Iceblood Tower is not the Alliance's
     CHECK(LastStandGarrison(40) == 10);
     CHECK(AvEmergencyBudget(40, false) == 6);
-    CHECK(SnowfallDetail(3, 11u * 60u * 1000u) == 1);
+    CHECK(SnowfallDetail(3, 11u * 60u * 1000u) == 0);
 }
 
 TEST_CASE("Alterac Valley: ike3 and mod-playerbots rules (defender flip, general push, boss wait, aggro range)", "[battleground][av]")
