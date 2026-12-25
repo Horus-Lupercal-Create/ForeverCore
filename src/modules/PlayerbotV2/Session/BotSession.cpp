@@ -143,14 +143,14 @@ bool BotSession::BeginLogin(ObjectGuid characterGuid)
     // Mirrors WorldSession::HandleContinuePlayerLogin: stash the in-flight
     // guid, build a LoginQueryHolder, submit it, and let the callback run
     // the existing HandlePlayerLogin path which spawns the Player in-world.
-    m_playerLoading = characterGuid;
+    SetPlayerLoading(characterGuid);
 
     auto holder = std::make_shared<LoginQueryHolder>(GetAccountId(), characterGuid);
     if (!holder->Initialize())
     {
         TC_LOG_ERROR("playerbot.v2", "[BotSession] LoginQueryHolder::Initialize failed for character {}",
                      characterGuid.ToString());
-        m_playerLoading.Clear();
+        SetPlayerLoading(ObjectGuid::Empty);
         return false;
     }
 
@@ -206,33 +206,35 @@ bool BotSession::Update(uint32 /*diff*/, PacketFilter& updater)
     // login + any deferred work) and return true.
     ProcessQueryCallbacks();
 
-    if (_player && _player->IsInWorld() && !m_playerLogout && !forceExit && !_player->GetAELootView().empty())
-        CloseItemLootWindows(_player);
+    Player* player = GetPlayer();
+    if (player && player->IsInWorld() && !PlayerLogout() && !IsKickRequested() && !player->GetAELootView().empty())
+        CloseItemLootWindows(player);
 
     // Sign guild charters players offered to this bot (see SendPacket).
     if (!_offeredCharters.empty())
     {
         std::vector<ObjectGuid> charters;
         charters.swap(_offeredCharters);
-        if (_player && _player->IsInWorld() && !m_playerLogout && !forceExit)
+        if (player && player->IsInWorld() && !PlayerLogout() && !IsKickRequested())
             for (ObjectGuid const& charter : charters)
-                BotSignOfferedCharter(_player, charter);
+                BotSignOfferedCharter(player, charter);
     }
 
-    // Logout request: KickPlayer (our override) sets forceExit. We do the
+    // Logout request: KickPlayer (our override) calls RequestKick. We do the
     // standard logout dance here and return false so BotSessionMgr drops
     // the session. Mirrors what the base does in its cleanup block when an
     // open socket has been closed.
-    if (forceExit)
+    if (IsKickRequested())
     {
-        if (_player && !m_playerLogout)
+        player = GetPlayer();
+        if (player && !PlayerLogout())
         {
             // A bot that leaves the world must not stay on a battleground group's member list as an "Offline" ghost (the owner,
             // 2026-10-08: five logged-out BG bots shown Offline in his frames). Leave the BG group first.
-            if (Group* group = _player->GetGroup(); group && group->isBGGroup())
+            if (Group* group = player->GetGroup(); group && group->isBGGroup())
             {
-                TC_LOG_INFO("playerbot.v2", "[bot_logout] {} leaves its battleground group before logging out", _player->GetName());
-                group->RemoveMember(_player->GetGUID(), GROUP_REMOVEMETHOD_LEAVE);
+                TC_LOG_INFO("playerbot.v2", "[bot_logout] {} leaves its battleground group before logging out", player->GetName());
+                group->RemoveMember(player->GetGUID(), GROUP_REMOVEMETHOD_LEAVE);
             }
             LogoutPlayer(true);
         }
@@ -245,7 +247,7 @@ void BotSession::KickPlayer(std::string_view reason)
 {
     TC_LOG_INFO("playerbot.v2", "[BotSession] KickPlayer: account={} reason='{}'",
                 GetAccountId(), reason);
-    forceExit = true;
+    RequestKick();
 }
 
 } // namespace Playerbot::V2

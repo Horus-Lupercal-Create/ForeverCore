@@ -226,7 +226,7 @@ TEST_CASE("the parity scenarios are in the catalogue under unique names and stay
         CHECK(d.full_clear);   // `runall` without a filter skips full clears
         if (d.parity == 8)
         {
-            CHECK(d.name == "dps_scorecard_raid");
+            CHECK(std::string(d.name) == "dps_scorecard_raid");
             CHECK(d.squad.size() == std::size(kScorecardRaid));
             ++scorecard;
             continue;
