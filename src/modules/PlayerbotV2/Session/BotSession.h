@@ -1,8 +1,9 @@
 // BotSession - Headless WorldSession for V2 bots.
 //
 // Inherits WorldSession with a null socket. The `is_bot` constructor flag
-// enables the TRINITY_PLAYERBOT_V2 guards in the base (skip idle-disconnect,
-// skip socket close in dtor).
+// makes IsBot() true. The base's protected API for a session without a socket
+// (SetPlayerLoading, ProcessQueryCallbacks, RequestKick) is all it needs: no
+// friend access to WorldSession's privates.
 //
 // Lifecycle:
 //   1. .playerbot login <name> calls BotSessionMgr::LoginBot.
@@ -43,13 +44,13 @@ public:
     // base method dereferences m_Socket[REALM] in the cleanup block — and a
     // bot has no socket. Static dispatch via shared_ptr<BotSession> in the
     // mgr picks ours instead. Returns false only when KickPlayer was called
-    // (forceExit set) so BotSessionMgr can drop the session from its map.
+    // (IsKickRequested) so BotSessionMgr can drop the session from its map.
     bool Update(uint32 diff, class PacketFilter& updater);
 
     // KickPlayer override (non-virtual; static-dispatched by mgr). Base
     // implementation iterates m_Socket and sets forceExit only if it found
     // an open socket — bots have no socket, so the base is a no-op. We
-    // set forceExit directly so the next Update tick observes it, fires
+    // call RequestKick directly so the next Update tick observes it, fires
     // LogoutPlayer, and returns false to be reaped.
     void KickPlayer(std::string_view reason);
 
